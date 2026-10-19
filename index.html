@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNTHWAVE // Lyric Studio & Rhythm Matrix</title>
+    <style>
+        :root {
+            --bg-deep: #080a14;
+            --bg-card: rgba(14, 20, 38, 0.88);
+            --bg-card-hover: rgba(22, 32, 60, 0.95);
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff2a85;
+            --neon-purple: #9d4edd;
+            --neon-amber: #ffd9a8;
+            --neon-gold: #ffbe0b;
+            --border-glow: #2f4168;
+            --text-main: #e2edff;
+            --text-muted: #8d9bcc;
+            --font-mono: 'Courier New', Courier, monospace;
+            --font-ui: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.16) 0%, transparent 60%),
+                radial-gradient(circle at 85% 85%, rgba(255, 42, 133, 0.14) 0%, transparent 60%),
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            font-family: var(--font-ui);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Scanline CRT overlay */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 26, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .studio-container {
+            max-width: 1580px;
+            width: 100%;
+            background: rgba(10, 15, 30, 0.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid #2f3b5e;
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 240, 255, 0.08);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #253358;
+            padding-bottom: 1.4rem;
+            margin-bottom: 1.5rem;
+            gap: 1.2rem;
+        }
+
+        .brand-title h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #00f0ff 0%, #ff2a85 60%, #ffd9a8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 25px rgba(255, 42, 133, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-title .tagline {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 10px #00ff88;
+            display: inline-block;
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .btn {
+            background: #141c33;
+            color: #d8e5ff;
+            border: 1px solid #334875;
+            padding: 0.6rem 1.05rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            user-select: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--neon-cyan);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 240, 255, 0.25);
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, #ff2a85, #9d4edd);
+            border-color: #ff2a85;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 42, 133, 0.4);
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 6px 25px rgba(255, 42, 133, 0.7);
+            border-color: #fff;
+        }
+
+        .btn-accent {
+            border-color: #00f0ff;
+            color: #00f0ff;
+        }
+
+        .btn-accent:hover {
+            background: rgba(0, 240, 255, 0.15);
+        }
+
+        .btn-stage {
+            background: linear-gradient(135deg, #00f0ff, #0077ff);
+            color: #080a14;
+            font-weight: 800;
+            border-color: #00f0ff;
+            box-shadow: 0 4px 16px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-stage:hover {
+            color: #000;
+            box-shadow: 0 6px 25px rgba(0, 240, 255, 0.7);
+        }
+
+        /* METRIC LEGEND BAR & TOGGLES */
+        .legend-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.6rem;
+            background: #0f162a;
+            padding: 0.8rem 1.4rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #28375e;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            align-items: center;
+        }
+
+        .legend-bar b {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+            background: #18233f;
+            padding: 1px 7px;
+            border-radius: 6px;
+            margin-right: 6px;
+            border: 1px solid #364e82;
+        }
+
+        .toggles-group {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .toggle-btn {
+            background: #19274e;
+            border: 1px solid #3b5a99;
+            color: #9cbaff;
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .toggle-btn.active-rhyme {
+            background: var(--neon-amber);
+            color: #271a06;
+            border-color: #ffbe0b;
+            box-shadow: 0 0 12px rgba(255, 217, 168, 0.4);
+        }
+
+        .toggle-btn.active-rhythm {
+            background: var(--neon-cyan);
+            color: #080a14;
+            border-color: #ffffff;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+            font-weight: 700;
+        }
+
+        /* RHYTHM-TO-LYRICS SYNTHESIZER DECK */
+        .synth-deck {
+            background: linear-gradient(145deg, #101830 0%, #0a0f20 100%);
+            border: 2px solid #2c4475;
+            border-radius: 20px;
+            padding: 1.3rem 1.6rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(0, 240, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .deck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .deck-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .deck-pads {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .pad-btn {
+            background: #162445;
+            border: 1px solid #2e4b85;
+            color: #c9dcff;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .pad-btn:hover {
+            background: var(--neon-cyan);
+            color: #080a14;
+            border-color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+
+        .deck-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.72rem;
+            align-items: center;
+        }
+
+        .preset-badge {
+            background: #111e3b;
+            border: 1px solid #273e6e;
+            color: #8da4d8;
+            padding: 3px 9px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .preset-badge:hover {
+            border-color: var(--neon-magenta);
+            color: #fff;
+            background: #2b1735;
+        }
+
+        .deck-controls-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .deck-input {
+            background: #070b16;
+            border: 1px solid #2e4677;
+            border-radius: 10px;
+            padding: 0.55rem 0.9rem;
+            color: #00f0ff;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            outline: none;
+            width: 100%;
+        }
+
+        .deck-input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+        }
+
+        .deck-select {
+            background: #0d152a;
+            border: 1px solid #2e4677;
+            border-radius: 10px;
+            padding: 0.55rem 0.7rem;
+            color: #dbe7ff;
+            font-size: 0.8rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .deck-select:focus {
+            border-color: var(--neon-magenta);
+        }
+
+        .deck-output-wrap {
+            background: #080d1c;
+            border: 1px solid #1e3158;
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .deck-output-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        /* INTERLINEAR CADENCE & RHYME DISPLAY SYSTEM */
+        .interlinear-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            width: 100%;
+        }
+
+        .interlinear-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.65rem;
+            align-items: flex-start;
+            padding: 4px 0;
+            border-bottom: 1px dashed rgba(44, 65, 107, 0.4);
+        }
+
+        .interlinear-line:last-child {
+            border-bottom: none;
+        }
+
+        .word-unit {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 24px;
+        }
+
+        .word-unit .w-text {
+            font-size: 1.05rem;
+            color: #f1f6ff;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .w-cadence-sub {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            margin-top: 3px;
+        }
+
+        .w-cadence-sub .w-rhythm-badge {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            background: #0c1833;
+            padding: 1px 5px;
+            border-radius: 4px;
+            border: 1px solid #1c366e;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .w-cadence-sub .w-rime {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--neon-amber);
+            background: rgba(35, 28, 16, 0.85);
+            padding: 1px 5px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 217, 168, 0.35);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        /* TOGGLE VISIBILITY STYLES */
+        body.hide-rhymes .w-rime,
+        body.hide-rhymes .word-rime,
+        body.hide-rhymes .rhyme-pill-group {
+            display: none !important;
+        }
+
+        body.hide-rhythms .w-rhythm-badge,
+        body.hide-rhythms .word-rhythm,
+        body.hide-rhythms .rhythm-pill-group {
+            display: none !important;
+        }
+
+        body.hide-rhymes.hide-rhythms .w-cadence-sub {
+            display: none !important;
+        }
+
+        /* MAIN TWO COLUMN WORKSPACE */
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 2rem;
+        }
+
+        /* SECTIONS PANEL */
+        .sections-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.4rem;
+        }
+
+        .panel-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #a3c2ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .active-tracker {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 20px;
+            color: var(--neon-cyan);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+        }
+
+        .sections-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.3rem;
+        }
+
+        /* SECTION BOX */
+        .section-box {
+            background: #0d1428;
+            border: 1px solid #24355a;
+            border-radius: 20px;
+            padding: 1.2rem;
+            position: relative;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .section-box.dragging {
+            opacity: 0.4;
+            border-style: dashed;
+            border-color: var(--neon-magenta);
+        }
+
+        .section-box:focus-within, .section-box.active-box {
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 20px rgba(255, 42, 133, 0.25), inset 0 0 15px rgba(255, 42, 133, 0.05);
+        }
+
+        .section-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            gap: 0.6rem;
+        }
+
+        .section-badge-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drag-handle {
+            cursor: grab;
+            color: #5572a8;
+            font-size: 1.1rem;
+            user-select: none;
+            padding: 0 4px;
+        }
+        .drag-handle:active { cursor: grabbing; }
+
+        .section-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffe066;
+            background: #2b2512;
+            border: 1px solid #775f22;
+            padding: 3px 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-tools {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .btn-mini {
+            background: #111a33;
+            border: 1px solid #2c3f68;
+            color: var(--text-muted);
+            padding: 4px 8px;
+            font-size: 0.72rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-mini:hover {
+            color: #fff;
+            border-color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.15);
+        }
+
+        .btn-mini.btn-sec-random {
+            border-color: #ff2a85;
+            color: #ff99cc;
+            background: rgba(255, 42, 133, 0.1);
+        }
+
+        .btn-mini.btn-sec-random:hover {
+            background: var(--neon-magenta);
+            color: #fff;
+        }
+
+        .section-textarea {
+            width: 100%;
+            height: 95px;
+            background: #090e1d;
+            border: 1px solid #1c2949;
+            border-radius: 12px;
+            padding: 0.85rem;
+            color: #eaf1ff;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-textarea:focus {
+            border-color: #4a6cb3;
+        }
+
+        .section-live-cadence {
+            margin-top: 8px;
+            background: #080d1a;
+            border: 1px solid #1a2846;
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .section-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #6375a0;
+            font-family: var(--font-mono);
+            align-items: center;
+        }
+
+        /* DOCTOR ACCORDION */
+        .doctor-toggle {
+            cursor: pointer;
+            color: var(--neon-cyan);
+            text-decoration: underline;
+            font-size: 0.72rem;
+            background: none;
+            border: none;
+            font-family: var(--font-mono);
+        }
+
+        .doctor-tray {
+            margin-top: 10px;
+            background: #080d1a;
+            border: 1px solid #203154;
+            border-radius: 12px;
+            padding: 0.75rem;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .doctor-tray.open {
+            display: flex;
+        }
+
+        .tray-line-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #10182e;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #1b294a;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tray-words-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .token-chip {
+            background: #172445;
+            border: 1px solid #2c4275;
+            color: #e0ecff;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .token-chip:hover {
+            border-color: var(--neon-cyan);
+            color: #ffffff;
+            background: #25396d;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-line-reroll {
+            background: #1c152a;
+            border: 1px solid #753265;
+            color: #ff9bd0;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-line-reroll:hover {
+            background: var(--neon-magenta);
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* RIGHT PANEL: WORD MATRIX EXPLORER */
+        .matrix-panel {
+            background: #0b1122;
+            border: 1px solid #23355a;
+            border-radius: 24px;
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-height: 1200px;
+            overflow-y: auto;
+        }
+
+        /* FILTER CONTROLS */
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            background: #111a33;
+            padding: 1rem;
+            border-radius: 16px;
+            border: 1px solid #203154;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .search-input {
+            flex: 1;
+            background: #080c1a;
+            border: 1px solid #2e4372;
+            border-radius: 10px;
+            padding: 0.55rem 0.9rem;
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            background: #182444;
+            border: 1px solid #2c3f6e;
+            color: #9cb1e4;
+            font-size: 0.74rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-transform: capitalize;
+            user-select: none;
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: var(--neon-magenta);
+            border-color: var(--neon-magenta);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 42, 133, 0.4);
+        }
+
+        .filter-pill.rhythm-pill.active {
+            background: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            color: #080a14;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+            font-weight: 700;
+        }
+
+        /* WORD TILES GRID */
+        .words-count-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.7rem;
+            overflow-y: auto;
+            max-height: 720px;
+            padding-right: 4px;
+        }
+
+        .word-grid::-webkit-scrollbar, .matrix-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+        .word-grid::-webkit-scrollbar-thumb, .matrix-panel::-webkit-scrollbar-thumb {
+            background: #2a3c66;
+            border-radius: 4px;
+        }
+
+        .word-card {
+            background: #111a33;
+            border: 1px solid #233458;
+            border-radius: 12px;
+            padding: 0.65rem 0.8rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            position: relative;
+            user-select: none;
+        }
+
+        .word-card:hover {
+            border-color: var(--neon-cyan);
+            background: #19274e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .word-card:active {
+            transform: scale(0.97);
+        }
+
+        .word-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .word-text {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .word-rhythm {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--neon-cyan);
+            background: #0b1328;
+            padding: 1px 6px;
+            border-radius: 6px;
+            border: 1px solid #1e3362;
+            font-weight: bold;
+        }
+
+        .word-sub {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            align-items: center;
+        }
+
+        .word-rime {
+            font-family: var(--font-mono);
+            color: var(--neon-amber);
+            background: #231c10;
+            padding: 1px 6px;
+            border-radius: 4px;
+            border: 1px solid #57431e;
+        }
+
+        .word-type {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #7991c4;
+            max-width: 95px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* WORD REPLACEMENT MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(4, 7, 18, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #0d1428;
+            border: 1px solid #334d7d;
+            border-radius: 24px;
+            max-width: 650px;
+            width: 100%;
+            padding: 1.8rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 240, 255, 0.2);
+            position: relative;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #203154;
+            padding-bottom: 0.8rem;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #7e95c7;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .modal-close:hover { color: #fff; }
+
+        .modal-body {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .matches-cluster h4 {
+            font-size: 0.82rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .matches-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .sub-chip {
+            background: #141f3b;
+            border: 1px solid #283e6d;
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.15s;
+        }
+
+        .sub-chip:hover {
+            border-color: var(--neon-magenta);
+            background: #251633;
+            transform: translateY(-1px);
+        }
+
+        .sub-chip .sub-meta {
+            font-size: 0.7rem;
+            color: var(--neon-amber);
+            font-family: var(--font-mono);
+        }
+
+        /* BEAUTIFUL STAGE VIEW MODAL */
+        .stage-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(6, 8, 18, 0.94);
+            backdrop-filter: blur(16px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 2rem 1rem;
+        }
+
+        .stage-overlay.active {
+            display: flex;
+        }
+
+        .stage-content {
+            background: radial-gradient(circle at 50% 20%, #151a36 0%, #080b16 80%);
+            border: 2px solid #3c548a;
+            border-radius: 28px;
+            max-width: 900px;
+            width: 100%;
+            height: 90vh;
+            padding: 2.5rem;
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.25), inset 0 0 40px rgba(255, 42, 133, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-scroll {
+            overflow-y: auto;
+            padding-right: 1.5rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        .stage-section-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            background: rgba(14, 21, 40, 0.5);
+            padding: 1.2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(44, 68, 117, 0.3);
+        }
+
+        .stage-header-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            margin-bottom: 0.4rem;
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            padding: 4px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            align-self: flex-start;
+        }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #131c38;
+            border: 1px solid var(--neon-cyan);
+            color: #fff;
+            padding: 0.8rem 1.4rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 240, 255, 0.3);
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+            z-index: 4000;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #fileInput { display: none; }
+
+        @media (max-width: 1100px) {
+            .studio-grid {
+                grid-template-columns: 1fr;
+            }
+            .deck-controls-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .legend-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .toggles-group {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="studio-container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand-title">
+            <h1>⚡ SYNTHWAVE STUDIO</h1>
+            <div class="tagline">
+                <span class="status-dot"></span>
+                <span>METRIC CADENCE &bull; RIME &bull; SYNTH LYRIC FORGE</span>
+            </div>
+        </div>
+
+        <!-- MASTER CONTROLS -->
+        <div class="toolbar">
+            <button class="btn btn-stage" id="btnOpenStage">🌟 Full Lyrics View</button>
+            <button class="btn btn-neon" id="btnRandom">🎲 Random Song</button>
+            <button class="btn btn-accent" id="btnCopyAll">📋 Copy All</button>
+            <button class="btn" id="btnPaste">📥 Paste</button>
+            <button class="btn" id="btnSaveFile">💾 Save File</button>
+            <button class="btn" id="btnLoadFile">📂 Load File</button>
+            <button class="btn" id="btnAddSection">➕ Add Section</button>
+            <button class="btn" id="btnClearAll" style="border-color: #8b3232; color: #ff8c8c;">🧹 Clear</button>
+            <input type="file" id="fileInput" accept=".txt,.json">
+        </div>
+    </header>
+
+    <!-- METRIC LEGEND & INDEPENDENT TOGGLES -->
+    <div class="legend-bar">
+        <span><b>♩</b> Quarter</span>
+        <span><b>♪</b> Eighth</span>
+        <span><b>♬</b> Sixteenth</span>
+        <span><b>–</b> Held / Tied</span>
+        <span><b>•</b> Quick Pickup</span>
+        <span class="rhyme-pill-group"><b>rime</b> Stressed vowel + coda (IPA)</span>
+
+        <div class="toggles-group">
+            <!-- TOGGLE RHYMES BUTTON -->
+            <button class="toggle-btn active-rhyme" id="btnToggleRhymes">
+                <span id="rhymeToggleIcon">👁️</span> <span id="rhymeToggleText">Rhymes: VISIBLE</span>
+            </button>
+
+            <!-- TOGGLE RHYTHMS BUTTON -->
+            <button class="toggle-btn active-rhythm" id="btnToggleRhythms">
+                <span id="rhythmToggleIcon">⏱️</span> <span id="rhythmToggleText">Rhythms: VISIBLE</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- RHYTHM-TO-LYRICS SYNTHESIZER -->
+    <div class="synth-deck">
+        <div class="deck-header">
+            <div class="deck-title">🎹 RHYTHM-TO-LYRICS SYNTHESIZER</div>
+            <div class="deck-presets">
+                <span style="color:#718bbd;">PRESET BEATS:</span>
+                <span class="preset-badge" data-pattern="♩ ♩ ♩ ♩–">🚀 Straight Drive (♩ ♩ ♩ ♩–)</span>
+                <span class="preset-badge" data-pattern="♩ ♪ ♩ ♪ ♩–">⚡ Trochaic Pulse (♩ ♪ ♩ ♪ ♩–)</span>
+                <span class="preset-badge" data-pattern="♪ ♪ ♩ ♪ ♩–">🌊 Pickup Surge (♪ ♪ ♩ ♪ ♩–)</span>
+                <span class="preset-badge" data-pattern="♪ ♩ ♪ ♩ ♪ ♩–">🏎️ Arpeggio Run (♪ ♩ ♪ ♩ ♪ ♩–)</span>
+                <span class="preset-badge" data-pattern="♪ ♪ ♩– ♩–">🌃 Midnight Echo (♪ ♪ ♩– ♩–)</span>
+            </div>
+        </div>
+
+        <!-- SEQUENCER BUTTON PADS -->
+        <div class="deck-pads">
+            <span style="font-size:0.75rem; color:#718bbd; margin-right:4px;">ADD NOTE:</span>
+            <button class="pad-btn" data-note="♩">♩</button>
+            <button class="pad-btn" data-note="♩–">♩–</button>
+            <button class="pad-btn" data-note="♪">♪</button>
+            <button class="pad-btn" data-note="♩ ♪">♩ ♪</button>
+            <button class="pad-btn" data-note="♪ ♩">♪ ♩</button>
+            <button class="pad-btn" data-note="♪ ♩–">♪ ♩–</button>
+            <button class="pad-btn" data-note="♩ ♪ ♪">♩ ♪ ♪</button>
+            <button class="pad-btn" data-note="♬">♬</button>
+            <button class="pad-btn" id="btnBackNote" style="color:#ff9999;">⌫ Del</button>
+            <button class="pad-btn" id="btnClearNotes" style="color:#ff6666;">Clear</button>
+        </div>
+
+        <!-- CONTROLS & PARAMS -->
+        <div class="deck-controls-row">
+            <input type="text" id="rhythmInput" class="deck-input" placeholder="Pattern: e.g. ♪ ♪ ♩ ♩–" value="♪ ♪ ♩ ♩–">
+            
+            <select id="rhythmTargetRime" class="deck-select">
+                <option value="any">Rhyme: Any</option>
+                <option value="/aɪt/" selected>/aɪt/ (night, light)</option>
+                <option value="/eɪd/">/eɪd/ (arcade, fade)</option>
+                <option value="/oʊm/">/oʊm/ (chrome, home)</option>
+                <option value="/aɪv/">/aɪv/ (drive, alive)</option>
+                <option value="/iːm/">/iːm/ (dream, seem)</option>
+                <option value="/ɜːrn/">/ɜːrn/ (burn, turn)</option>
+                <option value="/eɪn/">/eɪn/ (rain, lane)</option>
+                <option value="/iːt/">/iːt/ (street, beat)</option>
+                <option value="/aɪn/">/aɪn/ (shine, line)</option>
+            </select>
+
+            <select id="rhythmStructure" class="deck-select">
+                <option value="1">1 Single Line</option>
+                <option value="2" selected>Couplet (2 lines A-A)</option>
+                <option value="4">Quatrain (4 lines A-A-B-B)</option>
+            </select>
+
+            <select id="rhythmTargetSection" class="deck-select">
+                <option value="active">Target: Active Box</option>
+                <option value="verse1">Verse 1</option>
+                <option value="chorus">Chorus</option>
+                <option value="verse2">Verse 2</option>
+                <option value="bridge">Bridge</option>
+                <option value="outro">Outro</option>
+            </select>
+
+            <button class="btn btn-neon" id="btnSynthesizeRhythm">✨ Synthesize Lyrics</button>
+        </div>
+
+        <!-- LIVE GENERATED OUTPUT -->
+        <div class="deck-output-wrap">
+            <div class="deck-output-head">
+                <span>CADENCE SYNTHESIZER PREVIEW (WORD + RHYTHM &amp; RHYME SUBLINES):</span>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn-mini" id="btnInsertRhythmOutput">⬇️ Send to Section</button>
+                    <button class="btn-mini" id="btnCopyRhythmOutput">📋 Copy Lines</button>
+                </div>
+            </div>
+            <div class="interlinear-block" id="rhythmOutputPreview"></div>
+        </div>
+    </div>
+
+    <!-- MAIN TWO COLUMN WORKSPACE -->
+    <div class="studio-grid">
+
+        <!-- LEFT COLUMN: SONG SECTIONS -->
+        <div class="sections-panel">
+            <div class="panel-header">
+                <div class="panel-title">🎛️ SONG SECTIONS (DRAG OR REARRANGE)</div>
+                <div class="active-tracker" id="activeIndicator">TARGET: VERSE 1</div>
+            </div>
+
+            <!-- DRAGGABLE SECTIONS CONTAINER -->
+            <div class="sections-list" id="sectionsContainer">
+
+                <!-- Verse 1 -->
+                <div class="section-box active-box" data-id="verse1" data-type="verse" draggable="true">
+                    <div class="section-meta">
+                        <div class="section-badge-group">
+                            <span class="drag-handle" title="Drag to rearrange">⠿</span>
+                            <span class="section-badge">⚡ Verse 1</span>
+                        </div>
+                        <div class="section-tools">
+                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-move-up" title="Move Up">▲</button>
+                            <button class="btn-mini btn-move-down" title="Move Down">▼</button>
+                            <button class="btn-mini btn-copy-sec">Copy</button>
+                            <button class="btn-mini btn-clear-sec">Clear</button>
+                        </div>
+                    </div>
+                    <textarea class="section-textarea" spellcheck="false" placeholder="Select words from the right or write synth lines..."></textarea>
+                    
+                    <div class="section-live-cadence">
+                        <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
+                        <div class="interlinear-block section-interlinear"></div>
+                    </div>
+
+                    <div class="section-stats">
+                        <span class="stats-counter">0 words &bull; 0 lines</span>
+                        <button class="doctor-toggle">🔬 Doctor Lines &amp; Words</button>
+                    </div>
+                    <div class="doctor-tray"></div>
+                </div>
+
+                <!-- Chorus -->
+                <div class="section-box" data-id="chorus" data-type="chorus" draggable="true">
+                    <div class="section-meta">
+                        <div class="section-badge-group">
+                            <span class="drag-handle" title="Drag to rearrange">⠿</span>
+                            <span class="section-badge" style="color: #ff99cc; background: #331526; border-color: #772b53;">✨ Chorus</span>
+                        </div>
+                        <div class="section-tools">
+                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-move-up" title="Move Up">▲</button>
+                            <button class="btn-mini btn-move-down" title="Move Down">▼</button>
+                            <button class="btn-mini btn-copy-sec">Copy</button>
+                            <button class="btn-mini btn-clear-sec">Clear</button>
+                        </div>
+                    </div>
+                    <textarea class="section-textarea" spellcheck="false" placeholder="Anthemic hook with held rhymes (♩–)..."></textarea>
+                    
+                    <div class="section-live-cadence">
+                        <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
+                        <div class="interlinear-block section-interlinear"></div>
+                    </div>
+
+                    <div class="section-stats">
+                        <span class="stats-counter">0 words &bull; 0 lines</span>
+                        <button class="doctor-toggle">🔬 Doctor Lines &amp; Words</button>
+                    </div>
+                    <div class="doctor-tray"></div>
+                </div>
+
+                <!-- Verse 2 -->
+                <div class="section-box" data-id="verse2" data-type="verse" draggable="true">
+                    <div class="section-meta">
+                        <div class="section-badge-group">
+                            <span class="drag-handle" title="Drag to rearrange">⠿</span>
+                            <span class="section-badge">⚡ Verse 2</span>
+                        </div>
+                        <div class="section-tools">
+                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-move-up" title="Move Up">▲</button>
+                            <button class="btn-mini btn-move-down" title="Move Down">▼</button>
+                            <button class="btn-mini btn-copy-sec">Copy</button>
+                            <button class="btn-mini btn-clear-sec">Clear</button>
+                        </div>
+                    </div>
+                    <textarea class="section-textarea" spellcheck="false" placeholder="Narrative progression, highway lights..."></textarea>
+                    
+                    <div class="section-live-cadence">
+                        <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
+                        <div class="interlinear-block section-interlinear"></div>
+                    </div>
+
+                    <div class="section-stats">
+                        <span class="stats-counter">0 words &bull; 0 lines</span>
+                        <button class="doctor-toggle">🔬 Doctor Lines &amp; Words</button>
+                    </div>
+                    <div class="doctor-tray"></div>
+                </div>
+
+                <!-- Bridge -->
+                <div class="section-box" data-id="bridge" data-type="bridge" draggable="true">
+                    <div class="section-meta">
+                        <div class="section-badge-group">
+                            <span class="drag-handle" title="Drag to rearrange">⠿</span>
+                            <span class="section-badge" style="color: #a0c4ff; background: #16243d; border-color: #2b4f88;">🌊 Bridge</span>
+                        </div>
+                        <div class="section-tools">
+                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-move-up" title="Move Up">▲</button>
+                            <button class="btn-mini btn-move-down" title="Move Down">▼</button>
+                            <button class="btn-mini btn-copy-sec">Copy</button>
+                            <button class="btn-mini btn-clear-sec">Clear</button>
+                        </div>
+                    </div>
+                    <textarea class="section-textarea" spellcheck="false" placeholder="Arpeggiated mood shift..."></textarea>
+                    
+                    <div class="section-live-cadence">
+                        <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
+                        <div class="interlinear-block section-interlinear"></div>
+                    </div>
+
+                    <div class="section-stats">
+                        <span class="stats-counter">0 words &bull; 0 lines</span>
+                        <button class="doctor-toggle">🔬 Doctor Lines &amp; Words</button>
+                    </div>
+                    <div class="doctor-tray"></div>
+                </div>
+
+                <!-- Outro -->
+                <div class="section-box" data-id="outro" data-type="outro" draggable="true">
+                    <div class="section-meta">
+                        <div class="section-badge-group">
+                            <span class="drag-handle" title="Drag to rearrange">⠿</span>
+                            <span class="section-badge" style="color: #bbf7d0; background: #12281c; border-color: #235839;">🏁 Outro</span>
+                        </div>
+                        <div class="section-tools">
+                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-move-up" title="Move Up">▲</button>
+                            <button class="btn-mini btn-move-down" title="Move Down">▼</button>
+                            <button class="btn-mini btn-copy-sec">Copy</button>
+                            <button class="btn-mini btn-clear-sec">Clear</button>
+                        </div>
+                    </div>
+                    <textarea class="section-textarea" spellcheck="false" placeholder="Echoing cadence, fade into the sunrise..."></textarea>
+                    
+                    <div class="section-live-cadence">
+                        <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
+                        <div class="interlinear-block section-interlinear"></div>
+                    </div>
+
+                    <div class="section-stats">
+                        <span class="stats-counter">0 words &bull; 0 lines</span>
+                        <button class="doctor-toggle">🔬 Doctor Lines &amp; Words</button>
+                    </div>
+                    <div class="doctor-tray"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: INTERACTIVE WORD MATRIX -->
+        <div class="matrix-panel">
+            <div class="panel-header">
+                <div class="panel-title">🎹 SYNTH CADENCE &amp; RHYME MATRIX</div>
+            </div>
+
+            <!-- Filter Hub -->
+            <div class="filter-group">
+                <div class="search-row">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search word, IPA rime (/aɪt/) or meter (♩)...">
+                    <button class="btn btn-mini" id="btnResetFilters" style="padding: 0 12px;">Reset</button>
+                </div>
+
+                <!-- Part of Speech -->
+                <div class="filter-pills" id="posFilterContainer">
+                    <span class="filter-pill active" data-pos="all">All Classes</span>
+                    <span class="filter-pill" data-pos="noun">Nouns</span>
+                    <span class="filter-pill" data-pos="verb">Verbs</span>
+                    <span class="filter-pill" data-pos="adj">Adjectives</span>
+                    <span class="filter-pill" data-pos="adv">Adverbs</span>
+                    <span class="filter-pill" data-pos="pron">Pronouns</span>
+                    <span class="filter-pill" data-pos="prep">Prepositions</span>
+                    <span class="filter-pill" data-pos="det">Articles/Det</span>
+                    <span class="filter-pill" data-pos="conj">Conjunctions</span>
+                </div>
+
+                <!-- Rhythm filter -->
+                <div class="filter-pills rhythm-pill-group" id="rhythmFilterContainer">
+                    <span class="filter-pill rhythm-pill active" data-rhythm="all">All Rhythms</span>
+                    <span class="filter-pill rhythm-pill" data-rhythm="♩–">♩– (Held)</span>
+                    <span class="filter-pill rhythm-pill" data-rhythm="♩">♩ (Quarter)</span>
+                    <span class="filter-pill rhythm-pill" data-rhythm="♪">♪ (Eighth)</span>
+                    <span class="filter-pill rhythm-pill" data-rhythm="♩ ♪">♩ ♪ (Trochee)</span>
+                    <span class="filter-pill rhythm-pill" data-rhythm="♪ ♩">♪ ♩ (Iambic)</span>
+                    <span class="filter-pill rhythm-pill" data-rhythm="♪ ♩–">♪ ♩– (Held Accent)</span>
+                    <span class="filter-pill rhythm-pill" data-rhythm="♩ ♪ ♪">♩ ♪ ♪ (Dactyl)</span>
+                </div>
+
+                <!-- Rhymes filter -->
+                <div class="filter-pills rhyme-pill-group" id="rhymeFilterContainer">
+                    <span class="filter-pill active" data-rime="all">All Rhymes</span>
+                    <span class="filter-pill" data-rime="/aɪt/">/aɪt/ (night/light)</span>
+                    <span class="filter-pill" data-rime="/eɪd/">/eɪd/ (arcade/fade)</span>
+                    <span class="filter-pill" data-rime="/oʊm/">/oʊm/ (chrome/home)</span>
+                    <span class="filter-pill" data-rime="/aɪv/">/aɪv/ (drive/alive)</span>
+                    <span class="filter-pill" data-rime="/iːm/">/iːm/ (dream/seem)</span>
+                    <span class="filter-pill" data-rime="/ɜːrn/">/ɜːrn/ (burn/turn)</span>
+                    <span class="filter-pill" data-rime="/ɛt/">/ɛt/ (silhouette)</span>
+                    <span class="filter-pill" data-rime="/æs/">/æs/ (glass/overpass)</span>
+                    <span class="filter-pill" data-rime="/aɪn/">/aɪn/ (shine/line)</span>
+                </div>
+            </div>
+
+            <!-- Words List Count -->
+            <div class="words-count-label">
+                <span id="wordsCountDisplay">Loading vocabulary...</span>
+                <span>Click tile to insert at cursor</span>
+            </div>
+
+            <!-- Words Card Grid -->
+            <div class="word-grid" id="wordGrid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- WORD REPLACEMENT POPUP MODAL -->
+<div class="modal-overlay" id="wordModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title">⚡ Word Replacement Doctor</div>
+            <button class="modal-close" id="btnCloseWordModal">&times;</button>
+        </div>
+        <div class="modal-body" id="wordModalBody"></div>
+    </div>
+</div>
+
+<!-- BEAUTIFUL FULL LYRICS STAGE MODAL -->
+<div class="stage-overlay" id="stageModal">
+    <div class="stage-content">
+        <div class="modal-header">
+            <div class="modal-title" style="color: var(--neon-cyan); letter-spacing: 2px;">
+                📼 SYNTHWAVE MASTER LYRICS SHEET
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-mini" id="btnStageCopy">📋 Copy Clean Lyrics</button>
+                <button class="modal-close" id="btnCloseStage">&times;</button>
+            </div>
+        </div>
+        <div class="stage-scroll" id="stageLyricsOutput"></div>
+    </div>
+</div>
+
+<!-- TOAST ALERT -->
+<div class="toast" id="toast">Notice</div>
+
+<!-- =====================================================================
+     LOAD EXTERNAL DATA ENGINES (OFFLINE & FILE:// SAFE)
+     ===================================================================== -->
+<script src="synthwave_vocabulary.js"></script>
+<script src="synthwave_linepool.js"></script>
+
+<script>
+    /* =====================================================================
+       VERIFY EXTERNAL SCRIPTS LOADED GRACEFULLY
+       ===================================================================== */
+    if (typeof window.SYNTH_WORDS === 'undefined') {
+        console.warn("Notice: 'synthwave_vocabulary.js' was not detected in the directory. Ensure it is saved in the same folder.");
+    }
+    if (typeof window.SynthLineEngine === 'undefined') {
+        console.warn("Notice: 'synthwave_linepool.js' was not detected in the directory. Ensure it is saved in the same folder.");
+    }
+
+    const Cadence = window.SynthCadenceEngine || {
+        getAllWords: () => window.SYNTH_WORDS || [],
+        findWord: (w) => (window.SYNTH_WORDS || []).find(item => item.word.toLowerCase() === String(w).toLowerCase().replace(/[^a-z0-9'\-]/g, '')),
+        getWordRime: (w) => {
+            const e = (window.SYNTH_WORDS || []).find(item => item.word.toLowerCase() === String(w).toLowerCase().replace(/[^a-z0-9'\-]/g, ''));
+            return e ? e.rime : '–';
+        },
+        getWordRhythm: (w) => {
+            const e = (window.SYNTH_WORDS || []).find(item => item.word.toLowerCase() === String(w).toLowerCase().replace(/[^a-z0-9'\-]/g, ''));
+            return e ? e.rhythm : '–';
+        },
+        filterWords: (opts) => (window.SYNTH_WORDS || []),
+        renderInterlinearHTML: (text) => text
+    };
+
+    const LineEngine = window.SynthLineEngine || {
+        getLine: (type) => "Midnight chrome through the haze of the night",
+        getSectionLines: (type, count) => [
+            "Midnight chrome through the haze of the night",
+            "Cold red laser cut through the lost light",
+            "We drive fast down the neon arcade",
+            "Chasing shadows till memories fade"
+        ],
+        mutateLine: (l) => l
+    };
+
+    /* =====================================================================
+       STATE & UI REFS
+       ===================================================================== */
+    let activeSectionBox = document.querySelector('.section-box[data-id="verse1"]');
+    let rhymesVisible = true;
+    let rhythmsVisible = true;
+    let currentFilter = { pos: 'all', rhythm: 'all', rime: 'all', query: '' };
+
+    const wordGrid = document.getElementById('wordGrid');
+    const wordsCountDisplay = document.getElementById('wordsCountDisplay');
+    const activeIndicator = document.getElementById('activeIndicator');
+    const toast = document.getElementById('toast');
+    const sectionsContainer = document.getElementById('sectionsContainer');
+
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 2200);
+    }
+
+    function escapeHtml(text) {
+        return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    /* =====================================================================
+       INTERLINEAR CADENCE SYNCHRONIZATION
+       ===================================================================== */
+    function syncSectionInterlinear(box) {
+        const textarea = box.querySelector('.section-textarea');
+        const container = box.querySelector('.section-interlinear');
+        if (container) {
+            container.innerHTML = Cadence.renderInterlinearHTML(textarea.value);
+        }
+    }
+
+    /* =====================================================================
+       TOGGLES: RHYMES VISIBLE & RHYTHMS VISIBLE
+       ===================================================================== */
+    const btnToggleRhymes = document.getElementById('btnToggleRhymes');
+    const rhymeToggleIcon = document.getElementById('rhymeToggleIcon');
+    const rhymeToggleText = document.getElementById('rhymeToggleText');
+
+    btnToggleRhymes.addEventListener('click', () => {
+        rhymesVisible = !rhymesVisible;
+        if (rhymesVisible) {
+            document.body.classList.remove('hide-rhymes');
+            btnToggleRhymes.classList.add('active-rhyme');
+            rhymeToggleIcon.textContent = '👁️';
+            rhymeToggleText.textContent = 'Rhymes: VISIBLE';
+            showToast('Word rhymes displayed under each line.');
+        } else {
+            document.body.classList.add('hide-rhymes');
+            btnToggleRhymes.classList.remove('active-rhyme');
+            rhymeToggleIcon.textContent = '🕶️';
+            rhymeToggleText.textContent = 'Rhymes: HIDDEN';
+            showToast('Word rhymes hidden.');
+        }
+    });
+
+    const btnToggleRhythms = document.getElementById('btnToggleRhythms');
+    const rhythmToggleIcon = document.getElementById('rhythmToggleIcon');
+    const rhythmToggleText = document.getElementById('rhythmToggleText');
+
+    btnToggleRhythms.addEventListener('click', () => {
+        rhythmsVisible = !rhythmsVisible;
+        if (rhythmsVisible) {
+            document.body.classList.remove('hide-rhythms');
+            btnToggleRhythms.classList.add('active-rhythm');
+            rhythmToggleIcon.textContent = '⏱️';
+            rhythmToggleText.textContent = 'Rhythms: VISIBLE';
+            showToast('Word rhythms displayed under each line.');
+        } else {
+            document.body.classList.add('hide-rhythms');
+            btnToggleRhythms.classList.remove('active-rhythm');
+            rhythmToggleIcon.textContent = '⏳';
+            rhythmToggleText.textContent = 'Rhythms: HIDDEN';
+            showToast('Word rhythms hidden.');
+        }
+    });
+
+    /* =====================================================================
+       RHYTHM-TO-LYRICS SYNTHESIZER ENGINE
+       ===================================================================== */
+    const rhythmInput = document.getElementById('rhythmInput');
+    const rhythmTargetRime = document.getElementById('rhythmTargetRime');
+    const rhythmStructure = document.getElementById('rhythmStructure');
+    const rhythmTargetSection = document.getElementById('rhythmTargetSection');
+    const rhythmOutputPreview = document.getElementById('rhythmOutputPreview');
+    let lastGeneratedRhythmText = "";
+
+    document.querySelectorAll('.deck-pads .pad-btn[data-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const note = btn.dataset.note;
+            const current = rhythmInput.value.trim();
+            rhythmInput.value = (current ? current + " " : "") + note;
+        });
+    });
+
+    document.getElementById('btnBackNote').addEventListener('click', () => {
+        const parts = rhythmInput.value.trim().split(/\s+/);
+        parts.pop();
+        rhythmInput.value = parts.join(' ');
+    });
+
+    document.getElementById('btnClearNotes').addEventListener('click', () => {
+        rhythmInput.value = '';
+    });
+
+    document.querySelectorAll('.preset-badge').forEach(badge => {
+        badge.addEventListener('click', () => {
+            rhythmInput.value = badge.dataset.pattern;
+            generateFromRhythm();
+        });
+    });
+
+    function generateFromRhythm() {
+        const vocab = Cadence.getAllWords();
+        const patternRaw = rhythmInput.value.trim();
+        if (!patternRaw) {
+            showToast("Enter a rhythm pattern first (e.g. ♪ ♪ ♩ ♩–)");
+            return;
+        }
+
+        const tokens = patternRaw.split(/\s+/);
+        const count = parseInt(rhythmStructure.value, 10);
+        let targetRime = rhythmTargetRime.value;
+
+        if (targetRime === 'any') {
+            const rimes = ["/aɪt/", "/eɪd/", "/oʊm/", "/aɪv/", "/iːm/", "/ɜːrn/", "/aɪn/", "/iːt/"];
+            targetRime = rimes[Math.floor(Math.random() * rimes.length)];
+        }
+
+        const lines = [];
+
+        for (let i = 0; i < count; i++) {
+            let lineRime = targetRime;
+            if (count === 4 && i >= 2) {
+                const altRimes = ["/eɪd/", "/aɪt/", "/oʊm/", "/ɜːrn/", "/iːt/"].filter(r => r !== targetRime);
+                lineRime = altRimes[0] || "/eɪd/";
+            }
+
+            const lineWords = [];
+
+            tokens.forEach((tok, idx) => {
+                const isLast = (idx === tokens.length - 1);
+                let candidates = [];
+
+                if (isLast) {
+                    candidates = vocab.filter(w => w.rime === lineRime && (w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1));
+                    if (candidates.length === 0) {
+                        candidates = vocab.filter(w => w.rime === lineRime);
+                    }
+                } else if (idx === 0) {
+                    candidates = vocab.filter(w => 
+                        (w.pos === 'pron' || w.pos === 'prep' || w.pos === 'det' || w.pos === 'adj' || w.pos === 'noun') &&
+                        (w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1)
+                    );
+                } else {
+                    candidates = vocab.filter(w => 
+                        (w.pos === 'verb' || w.pos === 'adj' || w.pos === 'noun' || w.pos === 'adv') &&
+                        (w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1)
+                    );
+                }
+
+                if (candidates.length === 0) {
+                    candidates = vocab.filter(w => w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1);
+                }
+                if (candidates.length === 0) {
+                    candidates = vocab;
+                }
+
+                let chosen = candidates[Math.floor(Math.random() * candidates.length)].word;
+                if (lineWords.length > 0 && lineWords[lineWords.length - 1].toLowerCase() === chosen.toLowerCase()) {
+                    chosen = candidates[(Math.floor(Math.random() * candidates.length) + 1) % candidates.length].word;
+                }
+                lineWords.push(chosen);
+            });
+
+            if (lineWords.length > 0) {
+                lineWords[0] = lineWords[0].charAt(0).toUpperCase() + lineWords[0].slice(1);
+            }
+            lines.push(lineWords.join(' '));
+        }
+
+        lastGeneratedRhythmText = lines.join('\n');
+        rhythmOutputPreview.innerHTML = Cadence.renderInterlinearHTML(lastGeneratedRhythmText);
+        showToast("Cadence synthesized!");
+    }
+
+    document.getElementById('btnSynthesizeRhythm').addEventListener('click', generateFromRhythm);
+
+    document.getElementById('btnInsertRhythmOutput').addEventListener('click', () => {
+        if (!lastGeneratedRhythmText) {
+            showToast("Generate cadence lyrics first!");
+            return;
+        }
+
+        let targetId = rhythmTargetSection.value;
+        let box = (targetId === 'active') ? (activeSectionBox || document.querySelector('.section-box')) : document.querySelector(`.section-box[data-id="${targetId}"]`);
+
+        if (box) {
+            const ta = box.querySelector('.section-textarea');
+            ta.value = (ta.value ? ta.value.trim() + "\n" : "") + lastGeneratedRhythmText;
+            updateSectionStats(ta, box.querySelector('.stats-counter'));
+            syncSectionInterlinear(box);
+            buildDoctorTray(box);
+            setActiveSection(box);
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`Added to ${box.querySelector('.section-badge').textContent.trim()}`);
+        }
+    });
+
+    document.getElementById('btnCopyRhythmOutput').addEventListener('click', () => {
+        if (!lastGeneratedRhythmText) {
+            showToast("No generated lines to copy!");
+            return;
+        }
+        navigator.clipboard.writeText(lastGeneratedRhythmText).then(() => {
+            showToast("Synthesized lines copied!");
+        });
+    });
+
+    /* =====================================================================
+       SECTION REARRANGE, DRAG & DROP & EVENT BINDINGS
+       ===================================================================== */
+    function setActiveSection(box) {
+        document.querySelectorAll('.section-box').forEach(b => b.classList.remove('active-box'));
+        box.classList.add('active-box');
+        activeSectionBox = box;
+        const name = box.querySelector('.section-badge').textContent.trim();
+        activeIndicator.textContent = `TARGET: ${name.toUpperCase()}`;
+    }
+
+    function updateSectionStats(textarea, counterElem) {
+        const text = textarea.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const lines = text ? text.split('\n').filter(l => l.trim().length > 0).length : 0;
+        counterElem.textContent = `${words} words • ${lines} lines`;
+    }
+
+    function bindSectionEvents(box) {
+        const textarea = box.querySelector('.section-textarea');
+        const counter = box.querySelector('.stats-counter');
+        const doctorBtn = box.querySelector('.doctor-toggle');
+        const doctorTray = box.querySelector('.doctor-tray');
+
+        box.addEventListener('click', (e) => {
+            if (!e.target.closest('.section-tools') && !e.target.closest('.doctor-tray')) {
+                setActiveSection(box);
+            }
+        });
+
+        textarea.addEventListener('focus', () => setActiveSection(box));
+        textarea.addEventListener('input', () => {
+            updateSectionStats(textarea, counter);
+            syncSectionInterlinear(box);
+            if (doctorTray.classList.contains('open')) {
+                buildDoctorTray(box);
+            }
+        });
+
+        doctorBtn.onclick = (e) => {
+            e.stopPropagation();
+            doctorTray.classList.toggle('open');
+            if (doctorTray.classList.contains('open')) {
+                buildDoctorTray(box);
+                doctorBtn.textContent = '✕ Close Doctor';
+            } else {
+                doctorBtn.textContent = '🔬 Doctor Lines & Words';
+            }
+        };
+
+        // Section Individual Random Button with Smart Word Replacement
+        const secRandBtn = box.querySelector('.btn-sec-random');
+        if (secRandBtn) {
+            secRandBtn.onclick = (e) => {
+                e.stopPropagation();
+                randomizeSingleSection(box);
+            };
+        }
+
+        const moveUpBtn = box.querySelector('.btn-move-up');
+        if (moveUpBtn) {
+            moveUpBtn.onclick = (e) => {
+                e.stopPropagation();
+                const prev = box.previousElementSibling;
+                if (prev) {
+                    sectionsContainer.insertBefore(box, prev);
+                    showToast('Section moved up');
+                }
+            };
+        }
+
+        const moveDownBtn = box.querySelector('.btn-move-down');
+        if (moveDownBtn) {
+            moveDownBtn.onclick = (e) => {
+                e.stopPropagation();
+                const next = box.nextElementSibling;
+                if (next) {
+                    sectionsContainer.insertBefore(next, box);
+                    showToast('Section moved down');
+                }
+            };
+        }
+
+        const copyBtn = box.querySelector('.btn-copy-sec');
+        if (copyBtn) {
+            copyBtn.onclick = (e) => {
+                e.stopPropagation();
+                if (!textarea.value.trim()) {
+                    showToast('Section is empty!');
+                    return;
+                }
+                navigator.clipboard.writeText(textarea.value).then(() => {
+                    showToast(`${box.querySelector('.section-badge').innerText} copied!`);
+                });
+            };
+        }
+
+        const clearBtn = box.querySelector('.btn-clear-sec');
+        if (clearBtn) {
+            clearBtn.onclick = (e) => {
+                e.stopPropagation();
+                textarea.value = '';
+                updateSectionStats(textarea, counter);
+                syncSectionInterlinear(box);
+                buildDoctorTray(box);
+                showToast('Section cleared.');
+            };
+        }
+
+        box.addEventListener('dragstart', () => box.classList.add('dragging'));
+        box.addEventListener('dragend', () => box.classList.remove('dragging'));
+
+        syncSectionInterlinear(box);
+    }
+
+    sectionsContainer.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        const afterElement = getDragAfterElement(sectionsContainer, e.clientY);
+        const dragging = document.querySelector('.dragging');
+        if (!dragging) return;
+        if (afterElement == null) {
+            sectionsContainer.appendChild(dragging);
+        } else {
+            sectionsContainer.insertBefore(dragging, afterElement);
+        }
+    });
+
+    function getDragAfterElement(container, y) {
+        const draggableElements = [...container.querySelectorAll('.section-box:not(.dragging)')];
+        return draggableElements.reduce((closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+            if (offset < 0 && offset > closest.offset) {
+                return { offset: offset, element: child };
+            } else {
+                return closest;
+            }
+        }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    document.querySelectorAll('.section-box').forEach(bindSectionEvents);
+
+    /* =====================================================================
+       LINE DOCTOR & SMART REROLL
+       ===================================================================== */
+    function buildDoctorTray(box) {
+        const tray = box.querySelector('.doctor-tray');
+        const textarea = box.querySelector('.section-textarea');
+        const lines = textarea.value.split('\n');
+
+        tray.innerHTML = '';
+
+        if (!textarea.value.trim()) {
+            tray.innerHTML = `<div style="color: #6375a0; font-size: 0.8rem; font-style:italic;">No lines written yet. Type or click words to populate.</div>`;
+            return;
+        }
+
+        lines.forEach((lineText, lineIdx) => {
+            if (!lineText.trim()) return;
+
+            const row = document.createElement('div');
+            row.className = 'tray-line-row';
+
+            const wordsWrap = document.createElement('div');
+            wordsWrap.className = 'tray-words-wrap';
+
+            const words = lineText.trim().split(/\s+/);
+            words.forEach((wordToken, wordIdx) => {
+                const chip = document.createElement('span');
+                chip.className = 'token-chip';
+                chip.textContent = wordToken;
+                chip.title = `Click to replace "${wordToken}" with matching rhythm & rhyme`;
+
+                chip.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openWordReplacementModal(box, lineIdx, wordIdx, wordToken);
+                });
+
+                wordsWrap.appendChild(chip);
+            });
+
+            // Single line reroll uses LineEngine with smart word mutation
+            const rerollBtn = document.createElement('button');
+            rerollBtn.className = 'btn-line-reroll';
+            rerollBtn.innerHTML = `🔄 Reroll Line`;
+            rerollBtn.title = "Replace this line with an authentic mutated synthwave line";
+            rerollBtn.onclick = (e) => {
+                e.stopPropagation();
+                rerollSingleLine(box, lineIdx);
+            };
+
+            row.appendChild(wordsWrap);
+            row.appendChild(rerollBtn);
+            tray.appendChild(row);
+        });
+    }
+
+    function rerollSingleLine(box, targetLineIdx) {
+        const textarea = box.querySelector('.section-textarea');
+        const lines = textarea.value.split('\n');
+        const secType = box.dataset.type || 'verse';
+
+        // Pulls a line from the external LineEngine, with smart word mutations applied!
+        const randomLine = LineEngine.getLine(secType, { mutate: true, chance: 0.85 });
+
+        lines[targetLineIdx] = randomLine;
+        textarea.value = lines.join('\n');
+        updateSectionStats(textarea, box.querySelector('.stats-counter'));
+        syncSectionInterlinear(box);
+        buildDoctorTray(box);
+        showToast('Line rerolled with smart word variation!');
+    }
+
+    const wordModal = document.getElementById('wordModal');
+    const wordModalBody = document.getElementById('wordModalBody');
+    document.getElementById('btnCloseWordModal').onclick = () => wordModal.classList.remove('active');
+
+    function openWordReplacementModal(box, lineIdx, wordIdx, rawWord) {
+        const currentEntry = Cadence.findWord(rawWord);
+        const cleanWord = rawWord.toLowerCase().replace(/[^a-z0-9'\-]/g, '');
+
+        wordModalBody.innerHTML = `
+            <div style="font-size: 0.95rem; color: #cbd5e1; border-bottom: 1px solid #1c2b4d; padding-bottom: 8px;">
+                Target word: <b style="color:var(--neon-cyan); font-size:1.15rem;">"${escapeHtml(rawWord)}"</b>
+                ${currentEntry ? `<span style="font-size: 0.8rem; margin-left: 10px; color: var(--neon-amber);">[${currentEntry.pos} &bull; ${currentEntry.rhythm} &bull; ${currentEntry.rime}]</span>` : `<span style="color:#788db3; font-size:0.75rem;">(Custom / non-catalog word)</span>`}
+            </div>
+        `;
+
+        const subs = Cadence.findSubstitutes ? Cadence.findSubstitutes(rawWord) : { sameRhyme: [], sameRhythm: [], sameClass: [] };
+
+        const rhymeSec = document.createElement('div');
+        rhymeSec.className = 'matches-cluster';
+        rhymeSec.innerHTML = `<h4>🎵 Matching Rhyme Family ${currentEntry ? `(${currentEntry.rime})` : ''}</h4>`;
+        const rhymeGrid = document.createElement('div');
+        rhymeGrid.className = 'matches-grid';
+
+        if (subs.sameRhyme && subs.sameRhyme.length > 0) {
+            subs.sameRhyme.slice(0, 16).forEach(item => {
+                const chip = createSubChip(item, () => replaceWordInBox(box, lineIdx, wordIdx, item.word));
+                rhymeGrid.appendChild(chip);
+            });
+        } else {
+            rhymeGrid.innerHTML = `<span style="font-size:0.8rem; color:#627499;">No other words in dictionary with exact rime.</span>`;
+        }
+        rhymeSec.appendChild(rhymeGrid);
+        wordModalBody.appendChild(rhymeSec);
+
+        if (currentEntry) {
+            const rhythmSec = document.createElement('div');
+            rhythmSec.className = 'matches-cluster';
+            rhythmSec.innerHTML = `<h4>⏱️ Same Rhythm (${currentEntry.rhythm}) & Class (${currentEntry.pos})</h4>`;
+            const rhythmGrid = document.createElement('div');
+            rhythmGrid.className = 'matches-grid';
+
+            subs.sameRhythm.slice(0, 16).forEach(item => {
+                const chip = createSubChip(item, () => replaceWordInBox(box, lineIdx, wordIdx, item.word));
+                rhythmGrid.appendChild(chip);
+            });
+            rhythmSec.appendChild(rhythmGrid);
+            wordModalBody.appendChild(rhythmSec);
+        }
+
+        wordModal.classList.add('active');
+    }
+
+    function createSubChip(item, onClick) {
+        const chip = document.createElement('span');
+        chip.className = 'sub-chip';
+        chip.innerHTML = `<b>${item.word}</b> <span class="sub-meta">${item.rhythm} ${item.rime}</span>`;
+        chip.onclick = () => {
+            onClick();
+            wordModal.classList.remove('active');
+        };
+        return chip;
+    }
+
+    function replaceWordInBox(box, lineIdx, wordIdx, newWord) {
+        const textarea = box.querySelector('.section-textarea');
+        const lines = textarea.value.split('\n');
+        if (!lines[lineIdx]) return;
+
+        const words = lines[lineIdx].split(/\s+/);
+        const original = words[wordIdx];
+        const trailingPunct = original.match(/[.,!?;:]+$/) ? original.match(/[.,!?;:]+$/)[0] : '';
+
+        words[wordIdx] = newWord + trailingPunct;
+        lines[lineIdx] = words.join(' ');
+        textarea.value = lines.join('\n');
+
+        updateSectionStats(textarea, box.querySelector('.stats-counter'));
+        syncSectionInterlinear(box);
+        buildDoctorTray(box);
+        showToast(`Replaced with "${newWord}"`);
+    }
+
+    /* =====================================================================
+       RANDOM TRACK & SMART SECTION GENERATION
+       ===================================================================== */
+    function randomizeSingleSection(box) {
+        const secType = box.dataset.type || 'verse';
+        // Generates 4 lines with smart word replacement executed by LineEngine
+        const lines = LineEngine.getSectionLines(secType, 4, { mutate: true, chance: 0.8 });
+
+        const ta = box.querySelector('.section-textarea');
+        ta.value = lines.join('\n');
+        updateSectionStats(ta, box.querySelector('.stats-counter'));
+        syncSectionInterlinear(box);
+        buildDoctorTray(box);
+        showToast(`Randomized ${box.querySelector('.section-badge').textContent.trim()}!`);
+    }
+
+    function randomizeFullTrack() {
+        document.querySelectorAll('.section-box').forEach(box => {
+            randomizeSingleSection(box);
+        });
+        showToast("⚡ Full Synthwave track generated with smart variations!");
+    }
+
+    document.getElementById('btnRandom').addEventListener('click', randomizeFullTrack);
+
+    /* =====================================================================
+       STAGE VIEW MODAL
+       ===================================================================== */
+    const stageModal = document.getElementById('stageModal');
+    const stageLyricsOutput = document.getElementById('stageLyricsOutput');
+    const btnOpenStage = document.getElementById('btnOpenStage');
+    const btnCloseStage = document.getElementById('btnCloseStage');
+    const btnStageCopy = document.getElementById('btnStageCopy');
+
+    btnOpenStage.addEventListener('click', () => {
+        stageLyricsOutput.innerHTML = '';
+        const sections = document.querySelectorAll('.section-box');
+        let count = 0;
+
+        sections.forEach(box => {
+            const title = box.querySelector('.section-badge').textContent.trim();
+            const text = box.querySelector('.section-textarea').value.trim();
+            if (text) {
+                count++;
+                const block = document.createElement('div');
+                block.className = 'stage-section-block';
+                block.innerHTML = `
+                    <div class="stage-header-title">${escapeHtml(title)}</div>
+                    <div class="interlinear-block">${Cadence.renderInterlinearHTML(text)}</div>
+                `;
+                stageLyricsOutput.appendChild(block);
+            }
+        });
+
+        if (count === 0) {
+            stageLyricsOutput.innerHTML = `<div style="color:#788db3; font-style:italic; margin-top:3rem;">No lyrics composed yet. Generate random lyrics or write some in the sections!</div>`;
+        }
+
+        stageModal.classList.add('active');
+    });
+
+    btnCloseStage.addEventListener('click', () => stageModal.classList.remove('active'));
+
+    btnStageCopy.addEventListener('click', () => {
+        const full = getFullSongLyrics();
+        if (!full) {
+            showToast("No lyrics to copy!");
+            return;
+        }
+        navigator.clipboard.writeText(full).then(() => {
+            showToast("Stage lyrics copied to clipboard!");
+        });
+    });
+
+    /* =====================================================================
+       WORD MATRIX RENDERING & INSERTION
+       ===================================================================== */
+    function renderWordGrid() {
+        wordGrid.innerHTML = '';
+        const filtered = Cadence.filterWords(currentFilter);
+
+        wordsCountDisplay.textContent = `Showing ${filtered.length} of ${Cadence.getAllWords().length} words`;
+
+        filtered.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'word-card';
+            card.innerHTML = `
+                <div class="word-head">
+                    <span class="word-text">${item.word}</span>
+                    <span class="word-rhythm">${item.rhythm}</span>
+                </div>
+                <div class="word-sub">
+                    <span class="word-type">${item.type}</span>
+                    <span class="word-rime">${item.rime}</span>
+                </div>
+            `;
+
+            card.addEventListener('click', () => {
+                insertWordIntoActive(item.word);
+            });
+
+            wordGrid.appendChild(card);
+        });
+    }
+
+    function insertWordIntoActive(word) {
+        if (!activeSectionBox) {
+            setActiveSection(document.querySelector('.section-box'));
+        }
+        const textarea = activeSectionBox.querySelector('.section-textarea');
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const val = textarea.value;
+
+        const needsLeadingSpace = (start > 0 && !/\s$/.test(val.substring(0, start)));
+        const toInsert = (needsLeadingSpace ? ' ' : '') + word + ' ';
+
+        textarea.value = val.substring(0, start) + toInsert + val.substring(end);
+        textarea.selectionStart = textarea.selectionEnd = start + toInsert.length;
+        textarea.focus();
+
+        const counter = activeSectionBox.querySelector('.stats-counter');
+        updateSectionStats(textarea, counter);
+        syncSectionInterlinear(activeSectionBox);
+        buildDoctorTray(activeSectionBox);
+    }
+
+    document.querySelectorAll('#posFilterContainer .filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('#posFilterContainer .filter-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            currentFilter.pos = pill.dataset.pos;
+            renderWordGrid();
+        });
+    });
+
+    document.querySelectorAll('#rhythmFilterContainer .filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('#rhythmFilterContainer .filter-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            currentFilter.rhythm = pill.dataset.rhythm;
+            renderWordGrid();
+        });
+    });
+
+    document.querySelectorAll('#rhymeFilterContainer .filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('#rhymeFilterContainer .filter-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            currentFilter.rime = pill.dataset.rime;
+            renderWordGrid();
+        });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        currentFilter.query = e.target.value;
+        renderWordGrid();
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+        currentFilter = { pos: 'all', rhythm: 'all', rime: 'all', query: '' };
+        document.getElementById('searchInput').value = '';
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        document.querySelector('#posFilterContainer [data-pos="all"]').classList.add('active');
+        document.querySelector('#rhythmFilterContainer [data-rhythm="all"]').classList.add('active');
+        document.querySelector('#rhymeFilterContainer [data-rime="all"]').classList.add('active');
+        renderWordGrid();
+    });
+
+    /* =====================================================================
+       FILE & CLIPBOARD OPERATIONS
+       ===================================================================== */
+    function getFullSongLyrics() {
+        const sections = document.querySelectorAll('.section-box');
+        let full = "";
+        sections.forEach(box => {
+            const title = box.querySelector('.section-badge').textContent.trim();
+            const text = box.querySelector('.section-textarea').value.trim();
+            if (text) {
+                full += `[${title.toUpperCase()}]\n${text}\n\n`;
+            }
+        });
+        return full.trim();
+    }
+
+    document.getElementById('btnCopyAll').addEventListener('click', () => {
+        const full = getFullSongLyrics();
+        if (!full) {
+            showToast("No lyrics to copy!");
+            return;
+        }
+        navigator.clipboard.writeText(full).then(() => {
+            showToast("📋 Entire song copied to clipboard!");
+        });
+    });
+
+    document.getElementById('btnPaste').addEventListener('click', async () => {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (!text) {
+                showToast("Clipboard is empty!");
+                return;
+            }
+            if (activeSectionBox) {
+                const ta = activeSectionBox.querySelector('.section-textarea');
+                ta.value = (ta.value ? ta.value + "\n" : "") + text;
+                updateSectionStats(ta, activeSectionBox.querySelector('.stats-counter'));
+                syncSectionInterlinear(activeSectionBox);
+                buildDoctorTray(activeSectionBox);
+                showToast("Pasted into active section!");
+            }
+        } catch (err) {
+            showToast("Clipboard access denied or unsupported.");
+        }
+    });
+
+    document.getElementById('btnSaveFile').addEventListener('click', () => {
+        const content = getFullSongLyrics();
+        if (!content) {
+            showToast("Write some lyrics first before saving!");
+            return;
+        }
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `synthwave_lyrics_${new Date().toISOString().slice(0, 10)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("💾 Lyrics saved to file!");
+    });
+
+    const fileInput = document.getElementById('fileInput');
+    document.getElementById('btnLoadFile').addEventListener('click', () => {
+        fileInput.value = '';
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            parseAndPopulateLyrics(event.target.result);
+            showToast("📂 Lyrics loaded successfully!");
+        };
+        reader.readAsText(file);
+    });
+
+    function parseAndPopulateLyrics(raw) {
+        const sectionRegex = /\[(.*?)\]([\s\S]*?)(?=\n\[|$)/g;
+        let match;
+        let foundAny = false;
+
+        while ((match = sectionRegex.exec(raw)) !== null) {
+            foundAny = true;
+            const header = match[1].toLowerCase();
+            const body = match[2].trim();
+
+            let targetBox = null;
+            document.querySelectorAll('.section-box').forEach(b => {
+                if (b.querySelector('.section-badge').textContent.toLowerCase().includes(header)) {
+                    targetBox = b;
+                }
+            });
+
+            if (!targetBox) {
+                targetBox = createSectionBox(match[1].toUpperCase(), 'verse');
+            }
+
+            const ta = targetBox.querySelector('.section-textarea');
+            ta.value = body;
+            updateSectionStats(ta, targetBox.querySelector('.stats-counter'));
+            syncSectionInterlinear(targetBox);
+            buildDoctorTray(targetBox);
+        }
+
+        if (!foundAny && activeSectionBox) {
+            const ta = activeSectionBox.querySelector('.section-textarea');
+            ta.value = raw.trim();
+            updateSectionStats(ta, activeSectionBox.querySelector('.stats-counter'));
+            syncSectionInterlinear(activeSectionBox);
+            buildDoctorTray(activeSectionBox);
+        }
+    }
+
+    let customCount = 1;
+    function createSectionBox(badgeName, type = 'verse') {
+        const newBox = document.createElement('div');
+        newBox.className = 'section-box';
+        newBox.dataset.id = `custom_${customCount++}`;
+        newBox.dataset.type = type;
+        newBox.draggable = true;
+        newBox.innerHTML = `
+            <div class="section-meta">
+                <div class="section-badge-group">
+                    <span class="drag-handle" title="Drag to rearrange">⠿</span>
+                    <span class="section-badge" style="color: #ffd166; background: #2c2108; border-color: #6e5015;">⚡ ${badgeName}</span>
+                </div>
+                <div class="section-tools">
+                    <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                    <button class="btn-mini btn-move-up" title="Move Up">▲</button>
+                    <button class="btn-mini btn-move-down" title="Move Down">▼</button>
+                    <button class="btn-mini btn-copy-sec">Copy</button>
+                    <button class="btn-mini btn-clear-sec">Clear</button>
+                    <button class="btn-mini btn-del-sec" style="color:#ff8080;">✕</button>
+                </div>
+            </div>
+            <textarea class="section-textarea" spellcheck="false" placeholder="Write synth lyrics..."></textarea>
+            <div class="section-live-cadence">
+                <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
+                <div class="interlinear-block section-interlinear"></div>
+            </div>
+            <div class="section-stats">
+                <span class="stats-counter">0 words • 0 lines</span>
+                <button class="doctor-toggle">🔬 Doctor Lines &amp; Words</button>
+            </div>
+            <div class="doctor-tray"></div>
+        `;
+
+        sectionsContainer.appendChild(newBox);
+        bindSectionEvents(newBox);
+
+        newBox.querySelector('.btn-del-sec').onclick = () => {
+            newBox.remove();
+            showToast("Section removed.");
+        };
+
+        setActiveSection(newBox);
+        return newBox;
+    }
+
+    document.getElementById('btnAddSection').addEventListener('click', () => {
+        const box = createSectionBox(`Part ${customCount}`, 'verse');
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast("New section added!");
+    });
+
+    document.getElementById('btnClearAll').addEventListener('click', () => {
+        if (confirm("Clear all section text?")) {
+            document.querySelectorAll('.section-textarea').forEach(ta => {
+                ta.value = '';
+                const box = ta.closest('.section-box');
+                updateSectionStats(ta, box.querySelector('.stats-counter'));
+                syncSectionInterlinear(box);
+                buildDoctorTray(box);
+            });
+            showToast("All lyrics cleared.");
+        }
+    });
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            wordModal.classList.remove('active');
+            stageModal.classList.remove('active');
+        }
+    });
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    renderWordGrid();
+    randomizeFullTrack();
+    generateFromRhythm();
+</script>
+</body>
+</html>
