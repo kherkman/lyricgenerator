@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,7 +42,6 @@
             align-items: center;
         }
 
-        /* Scanline CRT overlay */
         body::before {
             content: " ";
             display: block;
@@ -160,14 +160,8 @@
             border-color: #fff;
         }
 
-        .btn-accent {
-            border-color: #00f0ff;
-            color: #00f0ff;
-        }
-
-        .btn-accent:hover {
-            background: rgba(0, 240, 255, 0.15);
-        }
+        .btn-accent { border-color: #00f0ff; color: #00f0ff; }
+        .btn-accent:hover { background: rgba(0, 240, 255, 0.15); }
 
         .btn-stage {
             background: linear-gradient(135deg, #00f0ff, #0077ff);
@@ -266,6 +260,117 @@
             font-weight: 700;
         }
 
+        /* SONG SECTIONS ARRANGEMENT & REPETITION DECK */
+        .arrangement-deck {
+            background: linear-gradient(145deg, #0e162e 0%, #141129 100%);
+            border: 2px solid #425394;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(0, 240, 255, 0.05);
+        }
+
+        .arr-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .arr-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--neon-gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .arr-presets-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+        .arr-timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background: #080d1b;
+            border: 1px solid #243763;
+            border-radius: 14px;
+            padding: 0.85rem;
+            min-height: 58px;
+            align-items: center;
+        }
+
+        .arr-slot {
+            background: #131e3b;
+            border: 1px solid #38518c;
+            border-radius: 12px;
+            padding: 6px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: grab;
+            transition: all 0.15s;
+            user-select: none;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .arr-slot:hover { border-color: var(--neon-cyan); background: #1a2952; }
+        .arr-slot.arr-dragging { opacity: 0.4; border-style: dashed; border-color: var(--neon-magenta); }
+
+        .arr-slot-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--neon-cyan);
+            background: #091124;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .arr-slot-name { font-size: 0.82rem; font-weight: 700; color: #eef4ff; cursor: pointer; }
+
+        .arr-slot-rep {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: #ff99cc;
+            background: #331526;
+            border: 1px solid #772b53;
+            padding: 0 5px;
+            border-radius: 6px;
+        }
+
+        .arr-slot-btns { display: inline-flex; gap: 3px; align-items: center; }
+
+        .arr-mini-btn {
+            background: #0c1428;
+            border: 1px solid #2e4475;
+            color: #a9c2f5;
+            font-size: 0.68rem;
+            padding: 2px 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            line-height: 1.1;
+        }
+
+        .arr-mini-btn:hover { border-color: var(--neon-cyan); color: #fff; background: #1f3363; }
+        .arr-mini-btn.del:hover { border-color: #ff4d6d; color: #ff9eb0; background: #38121f; }
+        .arr-mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .arr-quick-add-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
         /* SPELL & PREPOSITION DIAGNOSTIC BARS */
         .spell-report-bar,
         .section-spell-bar {
@@ -280,9 +385,7 @@
         }
 
         body.spell-check-on .spell-report-bar,
-        body.spell-check-on .section-spell-bar {
-            display: flex;
-        }
+        body.spell-check-on .section-spell-bar { display: flex; }
 
         .spell-report-head {
             display: flex;
@@ -295,11 +398,7 @@
             flex-wrap: wrap;
         }
 
-        .spell-issues-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
+        .spell-issues-list { display: flex; flex-wrap: wrap; gap: 6px; }
 
         .spell-issue-chip {
             display: inline-flex;
@@ -334,10 +433,7 @@
             transition: all 0.15s;
         }
 
-        .spell-fix-btn:hover {
-            background: #00ff88;
-            color: #041810;
-        }
+        .spell-fix-btn:hover { background: #00ff88; color: #041810; }
 
         .spell-ignore-btn {
             background: #18223d;
@@ -349,10 +445,7 @@
             cursor: pointer;
         }
 
-        .spell-ignore-btn:hover {
-            color: #fff;
-            border-color: var(--neon-cyan);
-        }
+        .spell-ignore-btn:hover { color: #fff; border-color: var(--neon-cyan); }
 
         body.spell-check-on .word-unit.spell-err .w-text {
             text-decoration: underline wavy #ff4d6d;
@@ -381,9 +474,7 @@
         }
 
         body.melody-mode-on .section-melody-panel,
-        body.melody-mode-on .master-melody-panel {
-            display: flex;
-        }
+        body.melody-mode-on .master-melody-panel { display: flex; }
 
         .melody-panel-header {
             display: flex;
@@ -404,11 +495,7 @@
             gap: 6px;
         }
 
-        .melody-lines-list {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
+        .melody-lines-list { display: flex; flex-direction: column; gap: 5px; }
 
         .melody-line-row {
             display: flex;
@@ -428,13 +515,7 @@
             box-shadow: 0 0 12px rgba(255, 42, 133, 0.35);
         }
 
-        .melody-line-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex: 1;
-            min-width: 0;
-        }
+        .melody-line-label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
 
         .melody-line-num {
             font-family: var(--font-mono);
@@ -456,12 +537,7 @@
             text-overflow: ellipsis;
         }
 
-        .melody-note-controls {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-        }
+        .melody-note-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
         .melody-note-select {
             background: #171230;
@@ -487,19 +563,10 @@
             font-family: var(--font-mono);
         }
 
-        .melody-step-btn:hover {
-            border-color: var(--neon-cyan);
-            color: #fff;
-            background: #233463;
-        }
+        .melody-step-btn:hover { border-color: var(--neon-cyan); color: #fff; background: #233463; }
 
-        .melody-global-only {
-            display: none;
-        }
-
-        body.melody-mode-on .melody-global-only {
-            display: inline-flex;
-        }
+        .melody-global-only { display: none; }
+        body.melody-mode-on .melody-global-only { display: inline-flex; }
 
         /* VOICE SYNTHESIZER (TEXT-TO-SPEECH) DECK */
         .tts-deck {
@@ -590,13 +657,7 @@
             box-shadow: 0 4px 16px rgba(255, 42, 133, 0.5);
         }
 
-        .tts-field-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
+        .tts-field-group { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-muted); }
 
         .tts-slider-group {
             display: flex;
@@ -610,11 +671,7 @@
             border: 1px solid #253966;
         }
 
-        .tts-slider-group input[type="range"] {
-            width: 75px;
-            accent-color: var(--neon-cyan);
-            cursor: pointer;
-        }
+        .tts-slider-group input[type="range"] { width: 75px; accent-color: var(--neon-cyan); cursor: pointer; }
 
         .tts-start-row {
             display: flex;
@@ -663,10 +720,7 @@
             gap: 4px;
         }
 
-        .tts-word-chip .chip-num {
-            font-size: 0.65rem;
-            color: #6781b8;
-        }
+        .tts-word-chip .chip-num { font-size: 0.65rem; color: #6781b8; }
 
         .tts-word-chip .chip-note {
             font-size: 0.64rem;
@@ -677,15 +731,9 @@
             display: none;
         }
 
-        body.melody-mode-on .tts-word-chip .chip-note {
-            display: inline;
-        }
+        body.melody-mode-on .tts-word-chip .chip-note { display: inline; }
 
-        .tts-word-chip:hover {
-            border-color: var(--neon-cyan);
-            background: #1c2d57;
-            color: #ffffff;
-        }
+        .tts-word-chip:hover { border-color: var(--neon-cyan); background: #1c2d57; color: #ffffff; }
 
         .tts-word-chip.start-selected {
             border-color: var(--neon-gold);
@@ -695,9 +743,7 @@
             font-weight: 700;
         }
 
-        .tts-word-chip.start-selected .chip-num {
-            color: var(--neon-gold);
-        }
+        .tts-word-chip.start-selected .chip-num { color: var(--neon-gold); }
 
         .tts-word-chip.currently-speaking {
             border-color: var(--neon-magenta);
@@ -708,9 +754,7 @@
             font-weight: 700;
         }
 
-        .tts-word-chip.currently-speaking .chip-num {
-            color: #ffe4f0;
-        }
+        .tts-word-chip.currently-speaking .chip-num { color: #ffe4f0; }
 
         /* MASTER / FULL LYRICS BREAKDOWN CARD */
         .master-lyrics-deck {
@@ -759,9 +803,7 @@
             outline: none;
         }
 
-        .master-textarea:focus {
-            border-color: var(--neon-cyan);
-        }
+        .master-textarea:focus { border-color: var(--neon-cyan); }
 
         /* RHYTHM-TO-LYRICS SYNTHESIZER DECK */
         .synth-deck {
@@ -776,13 +818,7 @@
             gap: 1rem;
         }
 
-        .deck-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
+        .deck-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
 
         .deck-title {
             font-size: 1.1rem;
@@ -806,12 +842,7 @@
             flex-wrap: wrap;
         }
 
-        .deck-pads {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            align-items: center;
-        }
+        .deck-pads { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
         .pad-btn {
             background: #162445;
@@ -833,13 +864,7 @@
             box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
         }
 
-        .deck-presets {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            font-size: 0.72rem;
-            align-items: center;
-        }
+        .deck-presets { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.72rem; align-items: center; }
 
         .preset-badge {
             background: #111e3b;
@@ -851,11 +876,7 @@
             transition: all 0.15s;
         }
 
-        .preset-badge:hover {
-            border-color: var(--neon-magenta);
-            color: #fff;
-            background: #2b1735;
-        }
+        .preset-badge:hover { border-color: var(--neon-magenta); color: #fff; background: #2b1735; }
 
         .deck-controls-row {
             display: grid;
@@ -877,10 +898,7 @@
             width: 100%;
         }
 
-        .deck-input:focus {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
-        }
+        .deck-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.3); }
 
         .deck-select {
             background: #0d152a;
@@ -913,12 +931,7 @@
         }
 
         /* INTERLINEAR CADENCE & RHYME DISPLAY SYSTEM */
-        .interlinear-block {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            width: 100%;
-        }
+        .interlinear-block { display: flex; flex-direction: column; gap: 0.85rem; width: 100%; }
 
         .interlinear-line {
             display: flex;
@@ -942,24 +955,10 @@
             transition: background 0.15s;
         }
 
-        .word-unit:hover {
-            background: rgba(0, 240, 255, 0.12);
-        }
+        .word-unit:hover { background: rgba(0, 240, 255, 0.12); }
+        .word-unit .w-text { font-size: 1.05rem; color: #f1f6ff; font-weight: 600; letter-spacing: 0.3px; }
 
-        .word-unit .w-text {
-            font-size: 1.05rem;
-            color: #f1f6ff;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-        }
-
-        .w-cadence-sub {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            margin-top: 3px;
-        }
+        .w-cadence-sub { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 3px; }
 
         .w-cadence-sub .w-rhythm-badge {
             font-family: var(--font-mono);
@@ -985,35 +984,19 @@
             white-space: nowrap;
         }
 
-        /* TOGGLE VISIBILITY STYLES */
         body.hide-rhymes .w-rime,
         body.hide-rhymes .word-rime,
-        body.hide-rhymes .rhyme-pill-group {
-            display: none !important;
-        }
+        body.hide-rhymes .rhyme-pill-group { display: none !important; }
 
         body.hide-rhythms .w-rhythm-badge,
         body.hide-rhythms .word-rhythm,
-        body.hide-rhythms .rhythm-pill-group {
-            display: none !important;
-        }
+        body.hide-rhythms .rhythm-pill-group { display: none !important; }
 
-        body.hide-rhymes.hide-rhythms .w-cadence-sub {
-            display: none !important;
-        }
+        body.hide-rhymes.hide-rhythms .w-cadence-sub { display: none !important; }
 
         /* MAIN TWO COLUMN WORKSPACE */
-        .studio-grid {
-            display: grid;
-            grid-template-columns: 1.12fr 0.88fr;
-            gap: 2rem;
-        }
-
-        .sections-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 1.4rem;
-        }
+        .studio-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 2rem; }
+        .sections-panel { display: flex; flex-direction: column; gap: 1.4rem; }
 
         .panel-header {
             display: flex;
@@ -1046,11 +1029,7 @@
             letter-spacing: 0.5px;
         }
 
-        .sections-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.3rem;
-        }
+        .sections-list { display: flex; flex-direction: column; gap: 1.3rem; }
 
         .section-box {
             background: #0d1428;
@@ -1062,11 +1041,7 @@
             box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
         }
 
-        .section-box.dragging {
-            opacity: 0.4;
-            border-style: dashed;
-            border-color: var(--neon-magenta);
-        }
+        .section-box.dragging { opacity: 0.4; border-style: dashed; border-color: var(--neon-magenta); }
 
         .section-box:focus-within, .section-box.active-box {
             border-color: var(--neon-magenta);
@@ -1082,19 +1057,9 @@
             gap: 0.6rem;
         }
 
-        .section-badge-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .section-badge-group { display: flex; align-items: center; gap: 8px; }
 
-        .drag-handle {
-            cursor: grab;
-            color: #5572a8;
-            font-size: 1.1rem;
-            user-select: none;
-            padding: 0 4px;
-        }
+        .drag-handle { cursor: grab; color: #5572a8; font-size: 1.1rem; user-select: none; padding: 0 4px; }
         .drag-handle:active { cursor: grabbing; }
 
         .section-badge {
@@ -1112,12 +1077,7 @@
             gap: 6px;
         }
 
-        .section-tools {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-        }
+        .section-tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
         .btn-mini {
             background: #111a33;
@@ -1133,22 +1093,9 @@
             gap: 4px;
         }
 
-        .btn-mini:hover {
-            color: #fff;
-            border-color: var(--neon-cyan);
-            background: rgba(0, 240, 255, 0.15);
-        }
-
-        .btn-mini.btn-sec-random {
-            border-color: #ff2a85;
-            color: #ff99cc;
-            background: rgba(255, 42, 133, 0.1);
-        }
-
-        .btn-mini.btn-sec-random:hover {
-            background: var(--neon-magenta);
-            color: #fff;
-        }
+        .btn-mini:hover { color: #fff; border-color: var(--neon-cyan); background: rgba(0, 240, 255, 0.15); }
+        .btn-mini.btn-sec-random { border-color: #ff2a85; color: #ff99cc; background: rgba(255, 42, 133, 0.1); }
+        .btn-mini.btn-sec-random:hover { background: var(--neon-magenta); color: #fff; }
 
         .section-textarea {
             width: 100%;
@@ -1225,13 +1172,7 @@
             flex-wrap: wrap;
         }
 
-        .tray-words-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            align-items: center;
-            flex: 1;
-        }
+        .tray-words-wrap { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; flex: 1; }
 
         .token-chip {
             background: #172445;
@@ -1266,11 +1207,7 @@
             gap: 4px;
         }
 
-        .btn-line-reroll:hover {
-            background: var(--neon-magenta);
-            color: #fff;
-            border-color: #fff;
-        }
+        .btn-line-reroll:hover { background: var(--neon-magenta); color: #fff; border-color: #fff; }
 
         /* MATRIX PANEL */
         .matrix-panel {
@@ -1309,10 +1246,7 @@
             outline: none;
         }
 
-        .search-input:focus {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
-        }
+        .search-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
 
         .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 
@@ -1466,22 +1400,9 @@
             gap: 8px;
         }
 
-        .modal-close {
-            background: none;
-            border: none;
-            color: #7e95c7;
-            font-size: 1.5rem;
-            cursor: pointer;
-            line-height: 1;
-        }
+        .modal-close { background: none; border: none; color: #7e95c7; font-size: 1.5rem; cursor: pointer; line-height: 1; }
         .modal-close:hover { color: #fff; }
-
-        .modal-body {
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
+        .modal-body { overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
 
         .matches-cluster h4 {
             font-size: 0.82rem;
@@ -1510,17 +1431,8 @@
             transition: 0.15s;
         }
 
-        .sub-chip:hover {
-            border-color: var(--neon-magenta);
-            background: #251633;
-            transform: translateY(-1px);
-        }
-
-        .sub-chip .sub-meta {
-            font-size: 0.7rem;
-            color: var(--neon-amber);
-            font-family: var(--font-mono);
-        }
+        .sub-chip:hover { border-color: var(--neon-magenta); background: #251633; transform: translateY(-1px); }
+        .sub-chip .sub-meta { font-size: 0.7rem; color: var(--neon-amber); font-family: var(--font-mono); }
 
         /* LRC RECORDER STUDIO MODAL */
         .lrc-overlay {
@@ -1596,16 +1508,8 @@
             transition: all 0.15s;
         }
 
-        .lrc-row.active-stamp-row {
-            border-color: var(--neon-cyan);
-            background: #17274f;
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-        }
-
-        .lrc-row.stamped-row {
-            border-color: #276846;
-            background: #0c1c17;
-        }
+        .lrc-row.active-stamp-row { border-color: var(--neon-cyan); background: #17274f; box-shadow: 0 0 15px rgba(0, 240, 255, 0.3); }
+        .lrc-row.stamped-row { border-color: #276846; background: #0c1c17; }
 
         .lrc-tag-badge {
             font-family: var(--font-mono);
@@ -1748,6 +1652,11 @@
         <div class="toolbar">
             <button class="btn btn-stage" id="btnOpenStage">🌟 Full Lyrics View</button>
             <button class="btn btn-lrc" id="btnOpenLrcRecorder">🎙️ Record LRC File</button>
+            <select id="randomSchemeSelect" class="deck-select" title="Rhyme &amp; Rhythm pattern used when pressing Random buttons">
+                <option value="auto" selected>🎲 Scheme: Auto (AAAA/ABAB)</option>
+                <option value="AAAA">🎲 Scheme: AAAA</option>
+                <option value="ABAB">🎲 Scheme: ABAB</option>
+            </select>
             <button class="btn btn-neon" id="btnRandom">🎲 Random Song</button>
             <button class="btn btn-accent" id="btnCopyAll">📋 Copy All</button>
             <button class="btn" id="btnPaste">📥 Paste</button>
@@ -1784,9 +1693,7 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         ENGLISH TEXT-TO-SPEECH / VOICE SYNTHESIZER DECK
-         ===================================================================== -->
+    <!-- ENGLISH TEXT-TO-SPEECH / VOICE SYNTHESIZER DECK -->
     <div class="tts-deck">
         <div class="tts-header">
             <div class="tts-title">
@@ -1806,7 +1713,7 @@
                 <span>Source:</span>
                 <select id="ttsSourceSelect" class="deck-select">
                     <option value="master" selected>Master Lyrics Box</option>
-                    <option value="sections">All Song Sections</option>
+                    <option value="sections">Arranged Song Sections</option>
                     <option value="active">Active Section Box</option>
                 </select>
             </div>
@@ -1867,23 +1774,20 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         GENERAL SONG / FULL LYRICS BREAKDOWN SECTION
-         ===================================================================== -->
+    <!-- GENERAL SONG / FULL LYRICS BREAKDOWN SECTION -->
     <div class="master-lyrics-deck">
         <div class="master-deck-header">
             <div class="master-deck-title">
                 <span>📻 GENERAL SONG / FULL LYRICS CADENCE BREAKDOWN</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn-mini" id="btnPullFromSections">⬇️ Pull from Section Boxes</button>
+                <button class="btn-mini" id="btnPullFromSections">⬇️ Pull Arranged Sections</button>
                 <button class="btn-mini" id="btnPushToSections">⬆️ Parse to Section Boxes</button>
                 <button class="btn-mini btn-sec-random" id="btnMasterBreakdown">⚡ Update Cadence Breakdown</button>
             </div>
         </div>
         <textarea class="master-textarea" id="masterLyricsInput" spellcheck="true" placeholder="Paste or type any full lyrics here. The app will break down all words into rhythmic meters (♩, ♪, ♩–) and IPA rimes (/aɪt/, /eɪd/) line-by-line below..."></textarea>
 
-        <!-- Master Spell & Preposition Diagnostics (powered by synthwave_vocabulary.js) -->
         <div class="spell-report-bar" id="masterSpellReportBar">
             <div class="spell-report-head">
                 <span id="masterSpellSummary">✅ Spell &amp; Preposition Check: Scanning...</span>
@@ -1892,13 +1796,12 @@
             <div class="spell-issues-list" id="masterSpellIssues"></div>
         </div>
 
-        <!-- Master Line Melody Panel (Visible when Line Melody is ON) -->
         <div class="master-melody-panel" id="masterMelodyPanel">
             <div class="melody-panel-header">
                 <span class="melody-panel-title">🎼 MASTER LYRICS LINE MELODY (SPEECH PITCH PER LINE)</span>
                 <div style="display:flex; gap:6px;">
                     <button class="btn-mini btn-sec-random" id="btnMasterMelodyRandom">🎲 Random</button>
-                    <button class="btn-mini" id="btnMasterMelodySyncSections" title="Sync line notes from section boxes">🔄 Sync from Sections</button>
+                    <button class="btn-mini" id="btnMasterMelodySyncSections" title="Sync line notes from arranged section boxes">🔄 Sync from Sections</button>
                 </div>
             </div>
             <div class="melody-lines-list" id="masterMelodyLinesList"></div>
@@ -1913,9 +1816,7 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         RHYTHM-TO-LYRICS SYNTHESIZER (WITH LINE-TO-RHYTHM EXTRACTOR)
-         ===================================================================== -->
+    <!-- RHYTHM-TO-LYRICS SYNTHESIZER -->
     <div class="synth-deck">
         <div class="deck-header">
             <div class="deck-title">🎹 RHYTHM-TO-LYRICS SYNTHESIZER</div>
@@ -1929,14 +1830,12 @@
             </div>
         </div>
 
-        <!-- EXTRACT RHYTHM DIRECTLY FROM A LYRIC LINE -->
         <div class="extract-line-row">
             <span style="font-size:0.75rem; color:var(--neon-cyan); font-weight:700;">🔤 EXTRACT FROM LYRIC LINE:</span>
             <input type="text" id="lineCadenceInput" class="deck-input" style="flex:1;" placeholder="Type or paste any lyric line (e.g. Midnight chrome through the haze of the night)...">
             <button class="btn btn-accent btn-mini" id="btnExtractLineRhythm" style="padding:0.45rem 1rem;">⚡ Extract Rhythm &amp; Generate</button>
         </div>
 
-        <!-- SEQUENCER BUTTON PADS -->
         <div class="deck-pads">
             <span style="font-size:0.75rem; color:#718bbd; margin-right:4px;">ADD NOTE:</span>
             <button class="pad-btn" data-note="♩">♩</button>
@@ -1951,7 +1850,6 @@
             <button class="pad-btn" id="btnClearNotes" style="color:#ff6666;">Clear</button>
         </div>
 
-        <!-- CONTROLS & PARAMS -->
         <div class="deck-controls-row">
             <input type="text" id="rhythmInput" class="deck-input" placeholder="Pattern: e.g. ♪ ♪ ♩ ♩–" value="♪ ♪ ♩ ♩–">
             
@@ -1962,7 +1860,6 @@
                 <option value="/oʊm/">/oʊm/ (chrome, home)</option>
                 <option value="/aɪv/">/aɪv/ (drive, alive)</option>
                 <option value="/iːm/">/iːm/ (dream, seem)</option>
-                <option value="/ɜːrn/">/ɜːrn/ (burn, turn)</option>
                 <option value="/eɪn/">/eɪn/ (rain, lane)</option>
                 <option value="/iːt/">/iːt/ (street, beat)</option>
                 <option value="/aɪn/">/aɪn/ (shine, line)</option>
@@ -1971,7 +1868,8 @@
             <select id="rhythmStructure" class="deck-select">
                 <option value="1">1 Single Line</option>
                 <option value="2" selected>Couplet (2 lines A-A)</option>
-                <option value="4">Quatrain (4 lines A-A-B-B)</option>
+                <option value="4-AAAA">Quatrain (4 lines A-A-A-A)</option>
+                <option value="4-ABAB">Quatrain (4 lines A-B-A-B)</option>
             </select>
 
             <select id="rhythmTargetSection" class="deck-select">
@@ -1986,7 +1884,6 @@
             <button class="btn btn-neon" id="btnSynthesizeRhythm">✨ Synthesize Lyrics</button>
         </div>
 
-        <!-- LIVE GENERATED OUTPUT -->
         <div class="deck-output-wrap">
             <div class="deck-output-head">
                 <span>CADENCE SYNTHESIZER PREVIEW (WORD + RHYTHM &amp; RHYME SUBLINES):</span>
@@ -1999,17 +1896,37 @@
         </div>
     </div>
 
+    <!-- SONG SECTIONS: ARRANGEMENT, ORDER & REPETITION TIMELINE -->
+    <div class="arrangement-deck" id="arrangementDeck">
+        <div class="arr-header">
+            <div class="arr-title">
+                <span>🎼 SONG SECTIONS — ORDER &amp; REPETITIONS (FULL LYRICS TIMELINE)</span>
+            </div>
+            <div class="arr-presets-bar">
+                <span style="font-size:0.72rem; color:#718bbd;">PRESETS:</span>
+                <button class="btn-mini" id="btnArrPresetPop" title="Verse 1 → Chorus → Verse 2 → Chorus → Bridge → Chorus → Outro">🎵 V1-C-V2-C-Br-C-Out</button>
+                <button class="btn-mini" id="btnArrPresetDoubleChorus" title="Verse 1 → Chorus ×2 → Verse 2 → Chorus ×2 → Outro">🔥 Double Chorus</button>
+                <button class="btn-mini" id="btnArrPresetLinear" title="One of each section in box order">📋 1:1 Box Order</button>
+            </div>
+        </div>
+
+        <div class="arr-timeline" id="arrangementTimeline"></div>
+
+        <div class="arr-quick-add-row" id="arrangementQuickAdd">
+            <span style="color:#8ea2cf; font-weight:700;">➕ REPEAT / ADD TO TIMELINE:</span>
+        </div>
+    </div>
+
     <!-- MAIN TWO COLUMN WORKSPACE -->
     <div class="studio-grid">
 
         <!-- LEFT COLUMN: SONG SECTIONS -->
         <div class="sections-panel">
             <div class="panel-header">
-                <div class="panel-title">🎛️ MODULAR SONG SECTIONS (DRAG OR REARRANGE)</div>
+                <div class="panel-title">🎛️ MODULAR SONG SECTIONS (EDIT CONTENT)</div>
                 <div class="active-tracker" id="activeIndicator">TARGET: VERSE 1</div>
             </div>
 
-            <!-- DRAGGABLE SECTIONS CONTAINER -->
             <div class="sections-list" id="sectionsContainer">
 
                 <!-- Verse 1 -->
@@ -2020,7 +1937,7 @@
                             <span class="section-badge">⚡ Verse 1</span>
                         </div>
                         <div class="section-tools">
-                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-sec-random" title="Randomize AAAA/ABAB matching Line 1 &amp; 2">🎲 Random</button>
                             <button class="btn-mini btn-move-up" title="Move Up">▲</button>
                             <button class="btn-mini btn-move-down" title="Move Down">▼</button>
                             <button class="btn-mini btn-copy-sec">Copy</button>
@@ -2030,9 +1947,7 @@
                     <textarea class="section-textarea" spellcheck="true" placeholder="Select words from the right or write synth lines..."></textarea>
 
                     <div class="section-spell-bar">
-                        <div class="spell-report-head">
-                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
-                        </div>
+                        <div class="spell-report-head"><span class="sec-spell-summary">✅ Spell &amp; Prep OK</span></div>
                         <div class="spell-issues-list sec-spell-issues"></div>
                     </div>
 
@@ -2040,7 +1955,7 @@
                         <div class="melody-panel-header">
                             <span class="melody-panel-title">🎼 VERSE 1 LINE MELODY (SPEECH PITCH)</span>
                             <div style="display:flex; gap:5px;">
-                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes">🎲 Random</button>
                                 <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
                             </div>
                         </div>
@@ -2067,7 +1982,7 @@
                             <span class="section-badge" style="color: #ff99cc; background: #331526; border-color: #772b53;">✨ Chorus</span>
                         </div>
                         <div class="section-tools">
-                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-sec-random" title="Randomize AAAA/ABAB matching Line 1 &amp; 2">🎲 Random</button>
                             <button class="btn-mini btn-move-up" title="Move Up">▲</button>
                             <button class="btn-mini btn-move-down" title="Move Down">▼</button>
                             <button class="btn-mini btn-copy-sec">Copy</button>
@@ -2077,9 +1992,7 @@
                     <textarea class="section-textarea" spellcheck="true" placeholder="Anthemic hook with held rhymes (♩–)..."></textarea>
 
                     <div class="section-spell-bar">
-                        <div class="spell-report-head">
-                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
-                        </div>
+                        <div class="spell-report-head"><span class="sec-spell-summary">✅ Spell &amp; Prep OK</span></div>
                         <div class="spell-issues-list sec-spell-issues"></div>
                     </div>
 
@@ -2087,7 +2000,7 @@
                         <div class="melody-panel-header">
                             <span class="melody-panel-title">🎼 CHORUS LINE MELODY (SPEECH PITCH)</span>
                             <div style="display:flex; gap:5px;">
-                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes">🎲 Random</button>
                                 <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
                             </div>
                         </div>
@@ -2114,7 +2027,7 @@
                             <span class="section-badge">⚡ Verse 2</span>
                         </div>
                         <div class="section-tools">
-                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-sec-random" title="Randomize AAAA/ABAB matching Line 1 &amp; 2">🎲 Random</button>
                             <button class="btn-mini btn-move-up" title="Move Up">▲</button>
                             <button class="btn-mini btn-move-down" title="Move Down">▼</button>
                             <button class="btn-mini btn-copy-sec">Copy</button>
@@ -2124,9 +2037,7 @@
                     <textarea class="section-textarea" spellcheck="true" placeholder="Narrative progression, highway lights..."></textarea>
 
                     <div class="section-spell-bar">
-                        <div class="spell-report-head">
-                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
-                        </div>
+                        <div class="spell-report-head"><span class="sec-spell-summary">✅ Spell &amp; Prep OK</span></div>
                         <div class="spell-issues-list sec-spell-issues"></div>
                     </div>
 
@@ -2134,7 +2045,7 @@
                         <div class="melody-panel-header">
                             <span class="melody-panel-title">🎼 VERSE 2 LINE MELODY (SPEECH PITCH)</span>
                             <div style="display:flex; gap:5px;">
-                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes">🎲 Random</button>
                                 <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
                             </div>
                         </div>
@@ -2161,7 +2072,7 @@
                             <span class="section-badge" style="color: #a0c4ff; background: #16243d; border-color: #2b4f88;">🌊 Bridge</span>
                         </div>
                         <div class="section-tools">
-                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-sec-random" title="Randomize AAAA/ABAB matching Line 1 &amp; 2">🎲 Random</button>
                             <button class="btn-mini btn-move-up" title="Move Up">▲</button>
                             <button class="btn-mini btn-move-down" title="Move Down">▼</button>
                             <button class="btn-mini btn-copy-sec">Copy</button>
@@ -2171,9 +2082,7 @@
                     <textarea class="section-textarea" spellcheck="true" placeholder="Arpeggiated mood shift..."></textarea>
 
                     <div class="section-spell-bar">
-                        <div class="spell-report-head">
-                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
-                        </div>
+                        <div class="spell-report-head"><span class="sec-spell-summary">✅ Spell &amp; Prep OK</span></div>
                         <div class="spell-issues-list sec-spell-issues"></div>
                     </div>
 
@@ -2181,7 +2090,7 @@
                         <div class="melody-panel-header">
                             <span class="melody-panel-title">🎼 BRIDGE LINE MELODY (SPEECH PITCH)</span>
                             <div style="display:flex; gap:5px;">
-                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes">🎲 Random</button>
                                 <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
                             </div>
                         </div>
@@ -2208,7 +2117,7 @@
                             <span class="section-badge" style="color: #bbf7d0; background: #12281c; border-color: #235839;">🏁 Outro</span>
                         </div>
                         <div class="section-tools">
-                            <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                            <button class="btn-mini btn-sec-random" title="Randomize AAAA/ABAB matching Line 1 &amp; 2">🎲 Random</button>
                             <button class="btn-mini btn-move-up" title="Move Up">▲</button>
                             <button class="btn-mini btn-move-down" title="Move Down">▼</button>
                             <button class="btn-mini btn-copy-sec">Copy</button>
@@ -2218,9 +2127,7 @@
                     <textarea class="section-textarea" spellcheck="true" placeholder="Echoing cadence, fade into the sunrise..."></textarea>
 
                     <div class="section-spell-bar">
-                        <div class="spell-report-head">
-                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
-                        </div>
+                        <div class="spell-report-head"><span class="sec-spell-summary">✅ Spell &amp; Prep OK</span></div>
                         <div class="spell-issues-list sec-spell-issues"></div>
                     </div>
 
@@ -2228,7 +2135,7 @@
                         <div class="melody-panel-header">
                             <span class="melody-panel-title">🎼 OUTRO LINE MELODY (SPEECH PITCH)</span>
                             <div style="display:flex; gap:5px;">
-                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes">🎲 Random</button>
                                 <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
                             </div>
                         </div>
@@ -2256,14 +2163,12 @@
                 <div class="panel-title">🎹 SYNTH CADENCE &amp; RHYME MATRIX</div>
             </div>
 
-            <!-- Filter Hub -->
             <div class="filter-group">
                 <div class="search-row">
                     <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search word, IPA rime (/aɪt/) or meter (♩)...">
                     <button class="btn btn-mini" id="btnResetFilters" style="padding: 0 12px;">Reset</button>
                 </div>
 
-                <!-- Part of Speech -->
                 <div class="filter-pills" id="posFilterContainer">
                     <span class="filter-pill active" data-pos="all">All Classes</span>
                     <span class="filter-pill" data-pos="noun">Nouns</span>
@@ -2276,7 +2181,6 @@
                     <span class="filter-pill" data-pos="conj">Conjunctions</span>
                 </div>
 
-                <!-- Rhythm filter -->
                 <div class="filter-pills rhythm-pill-group" id="rhythmFilterContainer">
                     <span class="filter-pill rhythm-pill active" data-rhythm="all">All Rhythms</span>
                     <span class="filter-pill rhythm-pill" data-rhythm="♩–">♩– (Held)</span>
@@ -2288,7 +2192,6 @@
                     <span class="filter-pill rhythm-pill" data-rhythm="♩ ♪ ♪">♩ ♪ ♪ (Dactyl)</span>
                 </div>
 
-                <!-- Rhymes filter -->
                 <div class="filter-pills rhyme-pill-group" id="rhymeFilterContainer">
                     <span class="filter-pill active" data-rime="all">All Rhymes</span>
                     <span class="filter-pill" data-rime="/aɪt/">/aɪt/ (night/light)</span>
@@ -2303,27 +2206,21 @@
                 </div>
             </div>
 
-            <!-- Words List Count -->
             <div class="words-count-label">
                 <span id="wordsCountDisplay">Loading vocabulary...</span>
                 <span>Click tile to insert at cursor</span>
             </div>
 
-            <!-- Words Card Grid -->
             <div class="word-grid" id="wordGrid"></div>
         </div>
     </div>
 </div>
 
-<!-- =====================================================================
-     LRC TIMESTAMP RECORDER & EXPORTER MODAL
-     ===================================================================== -->
+<!-- LRC TIMESTAMP RECORDER & EXPORTER MODAL -->
 <div class="lrc-overlay" id="lrcModal">
     <div class="lrc-box">
         <div class="modal-header">
-            <div class="modal-title" style="color:var(--neon-gold);">
-                🎙️ LRC KARAOKE TIMESTAMP RECORDER
-            </div>
+            <div class="modal-title" style="color:var(--neon-gold);">🎙️ LRC KARAOKE TIMESTAMP RECORDER</div>
             <div style="display:flex; gap:8px;">
                 <button class="btn btn-mini" id="btnSaveLrcFile">💾 Download .LRC File</button>
                 <button class="btn btn-mini" id="btnCopyLrc">📋 Copy LRC</button>
@@ -2352,9 +2249,7 @@
             <button class="btn-stamp-big" id="btnStampLine">🎯 STAMP LINE (SPACEBAR)</button>
         </div>
 
-        <div class="lrc-lines-scroll" id="lrcLinesContainer">
-            <!-- Stamped lines will appear here -->
-        </div>
+        <div class="lrc-lines-scroll" id="lrcLinesContainer"></div>
 
         <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#6f86b6; font-family:var(--font-mono);">
             <span>Press <b>SPACEBAR</b> or click the big Stamp button while running to timestamp active line.</span>
@@ -2374,13 +2269,11 @@
     </div>
 </div>
 
-<!-- BEAUTIFUL FULL LYRICS STAGE MODAL -->
+<!-- FULL LYRICS STAGE MODAL -->
 <div class="stage-overlay" id="stageModal">
     <div class="stage-content">
         <div class="modal-header">
-            <div class="modal-title" style="color: var(--neon-cyan); letter-spacing: 2px;">
-                📼 SYNTHWAVE MASTER LYRICS SHEET
-            </div>
+            <div class="modal-title" style="color: var(--neon-cyan); letter-spacing: 2px;">📼 SYNTHWAVE MASTER LYRICS SHEET</div>
             <div style="display: flex; gap: 8px;">
                 <button class="btn btn-mini" id="btnStageCopy">📋 Copy Clean Lyrics</button>
                 <button class="modal-close" id="btnCloseStage">&times;</button>
@@ -2390,24 +2283,17 @@
     </div>
 </div>
 
-<!-- TOAST ALERT -->
 <div class="toast" id="toast">Notice</div>
 
-<!-- =====================================================================
-     LOAD EXTERNAL DATA ENGINES (OFFLINE & FILE:// SAFE)
-     ===================================================================== -->
 <script src="synthwave_vocabulary.js"></script>
 <script src="synthwave_linepool.js"></script>
 
 <script>
-    /* =====================================================================
-       VERIFY EXTERNAL SCRIPTS LOADED
-       ===================================================================== */
     if (typeof window.SYNTH_WORDS === 'undefined') {
-        console.warn("Notice: 'synthwave_vocabulary.js' was not detected in the directory. Ensure it is saved in the same folder.");
+        console.warn("Notice: 'synthwave_vocabulary.js' was not detected in the directory.");
     }
     if (typeof window.SynthLineEngine === 'undefined') {
-        console.warn("Notice: 'synthwave_linepool.js' was not detected in the directory. Ensure it is saved in the same folder.");
+        console.warn("Notice: 'synthwave_linepool.js' was not detected in the directory.");
     }
 
     const Cadence = window.SynthCadenceEngine || {
@@ -2441,6 +2327,7 @@
             "We drive fast down the neon arcade",
             "Chasing shadows till memories fade"
         ],
+        rerollMatchingLine: (anchor) => anchor,
         mutateLine: (l) => l
     };
 
@@ -2453,6 +2340,7 @@
     let spellCheckEnabled = true;
     let melodyModeEnabled = false;
     let currentFilter = { pos: 'all', rhythm: 'all', rime: 'all', query: '' };
+    let songArrangement = ['verse1', 'chorus', 'verse2', 'chorus', 'bridge', 'chorus', 'outro'];
 
     const wordGrid = document.getElementById('wordGrid');
     const wordsCountDisplay = document.getElementById('wordsCountDisplay');
@@ -2462,6 +2350,7 @@
     const masterLyricsInput = document.getElementById('masterLyricsInput');
     const masterInterlinearOutput = document.getElementById('masterInterlinearOutput');
     const masterStatsCounter = document.getElementById('masterStatsCounter');
+    const randomSchemeSelect = document.getElementById('randomSchemeSelect');
 
     function showToast(msg) {
         toast.textContent = msg;
@@ -2474,7 +2363,197 @@
     }
 
     /* =====================================================================
-       SPELLCHECK & PREPOSITION UI BINDINGS (USES window.SynthSpellEngine)
+       SONG ARRANGEMENT (ORDER & REPETITION MANAGER)
+       ===================================================================== */
+    const arrangementTimeline = document.getElementById('arrangementTimeline');
+    const arrangementQuickAdd = document.getElementById('arrangementQuickAdd');
+    let arrDragIndex = null;
+
+    function getBoxById(secId) {
+        return document.querySelector(`.section-box[data-id="${secId}"]`);
+    }
+
+    function getArrangedSectionBoxes() {
+        const boxes = [];
+        songArrangement.forEach(secId => {
+            const box = getBoxById(secId);
+            if (box) boxes.push(box);
+        });
+        return boxes;
+    }
+
+    function renderArrangementUI() {
+        songArrangement = songArrangement.filter(id => !!getBoxById(id));
+        arrangementTimeline.innerHTML = '';
+        const seenCounts = {};
+
+        if (songArrangement.length === 0) {
+            arrangementTimeline.innerHTML = `<span style="font-size:0.8rem; color:#697fae; font-style:italic;">Timeline is empty. Click a section button below to add sections...</span>`;
+        } else {
+            songArrangement.forEach((secId, idx) => {
+                const box = getBoxById(secId);
+                if (!box) return;
+                const badgeText = box.querySelector('.section-badge').textContent.trim();
+                seenCounts[secId] = (seenCounts[secId] || 0) + 1;
+                const repNum = seenCounts[secId];
+
+                const slot = document.createElement('div');
+                slot.className = 'arr-slot';
+                slot.draggable = true;
+                slot.dataset.arrIdx = String(idx);
+
+                const numSpan = document.createElement('span');
+                numSpan.className = 'arr-slot-num';
+                numSpan.textContent = String(idx + 1);
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'arr-slot-name';
+                nameSpan.textContent = badgeText;
+                nameSpan.title = `Click to jump to "${badgeText}" editor`;
+                nameSpan.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setActiveSection(box);
+                    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+
+                slot.appendChild(numSpan);
+                slot.appendChild(nameSpan);
+
+                if (repNum > 1) {
+                    const repBadge = document.createElement('span');
+                    repBadge.className = 'arr-slot-rep';
+                    repBadge.textContent = `×${repNum}`;
+                    slot.appendChild(repBadge);
+                }
+
+                const btns = document.createElement('div');
+                btns.className = 'arr-slot-btns';
+
+                const btnLeft = document.createElement('button');
+                btnLeft.className = 'arr-mini-btn';
+                btnLeft.textContent = '◀';
+                btnLeft.title = 'Move earlier';
+                btnLeft.disabled = (idx === 0);
+                btnLeft.onclick = (e) => {
+                    e.stopPropagation();
+                    if (idx > 0) {
+                        const tmp = songArrangement[idx - 1];
+                        songArrangement[idx - 1] = songArrangement[idx];
+                        songArrangement[idx] = tmp;
+                        renderArrangementUI();
+                        refreshTtsWordList();
+                    }
+                };
+
+                const btnRight = document.createElement('button');
+                btnRight.className = 'arr-mini-btn';
+                btnRight.textContent = '▶';
+                btnRight.title = 'Move later';
+                btnRight.disabled = (idx === songArrangement.length - 1);
+                btnRight.onclick = (e) => {
+                    e.stopPropagation();
+                    if (idx < songArrangement.length - 1) {
+                        const tmp = songArrangement[idx + 1];
+                        songArrangement[idx + 1] = songArrangement[idx];
+                        songArrangement[idx] = tmp;
+                        renderArrangementUI();
+                        refreshTtsWordList();
+                    }
+                };
+
+                const btnDup = document.createElement('button');
+                btnDup.className = 'arr-mini-btn';
+                btnDup.textContent = '➕';
+                btnDup.title = `Repeat "${badgeText}" after this slot`;
+                btnDup.onclick = (e) => {
+                    e.stopPropagation();
+                    songArrangement.splice(idx + 1, 0, secId);
+                    renderArrangementUI();
+                    refreshTtsWordList();
+                    showToast(`Repeated ${badgeText} at position ${idx + 2}`);
+                };
+
+                const btnDel = document.createElement('button');
+                btnDel.className = 'arr-mini-btn del';
+                btnDel.textContent = '✕';
+                btnDel.title = 'Remove this occurrence from timeline';
+                btnDel.onclick = (e) => {
+                    e.stopPropagation();
+                    songArrangement.splice(idx, 1);
+                    renderArrangementUI();
+                    refreshTtsWordList();
+                };
+
+                btns.appendChild(btnLeft);
+                btns.appendChild(btnRight);
+                btns.appendChild(btnDup);
+                btns.appendChild(btnDel);
+                slot.appendChild(btns);
+
+                slot.addEventListener('dragstart', (e) => {
+                    arrDragIndex = idx;
+                    slot.classList.add('arr-dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+                slot.addEventListener('dragend', () => {
+                    slot.classList.remove('arr-dragging');
+                    arrDragIndex = null;
+                });
+                slot.addEventListener('dragover', (e) => e.preventDefault());
+                slot.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    if (arrDragIndex === null || arrDragIndex === idx) return;
+                    const moved = songArrangement.splice(arrDragIndex, 1)[0];
+                    songArrangement.splice(idx, 0, moved);
+                    renderArrangementUI();
+                    refreshTtsWordList();
+                });
+
+                arrangementTimeline.appendChild(slot);
+            });
+        }
+
+        arrangementQuickAdd.innerHTML = `<span style="color:#8ea2cf; font-weight:700;">➕ REPEAT / ADD TO TIMELINE:</span>`;
+        document.querySelectorAll('.section-box').forEach(box => {
+            const secId = box.dataset.id;
+            const badgeText = box.querySelector('.section-badge').textContent.trim();
+            const addBtn = document.createElement('button');
+            addBtn.className = 'btn-mini';
+            addBtn.textContent = `+ ${badgeText}`;
+            addBtn.title = `Append "${badgeText}" to end of song timeline`;
+            addBtn.onclick = () => {
+                songArrangement.push(secId);
+                renderArrangementUI();
+                refreshTtsWordList();
+                showToast(`Added ${badgeText} to timeline`);
+            };
+            arrangementQuickAdd.appendChild(addBtn);
+        });
+    }
+
+    document.getElementById('btnArrPresetPop').addEventListener('click', () => {
+        songArrangement = ['verse1', 'chorus', 'verse2', 'chorus', 'bridge', 'chorus', 'outro'].filter(id => !!getBoxById(id));
+        renderArrangementUI();
+        refreshTtsWordList();
+        showToast('Applied Pop/Synthwave structure (V1-C-V2-C-Br-C-Out)');
+    });
+
+    document.getElementById('btnArrPresetDoubleChorus').addEventListener('click', () => {
+        songArrangement = ['verse1', 'chorus', 'chorus', 'verse2', 'chorus', 'chorus', 'outro'].filter(id => !!getBoxById(id));
+        renderArrangementUI();
+        refreshTtsWordList();
+        showToast('Applied Double Chorus structure');
+    });
+
+    document.getElementById('btnArrPresetLinear').addEventListener('click', () => {
+        songArrangement = Array.from(document.querySelectorAll('.section-box')).map(b => b.dataset.id);
+        renderArrangementUI();
+        refreshTtsWordList();
+        showToast('Synced timeline 1:1 with section boxes');
+    });
+
+    /* =====================================================================
+       SPELLCHECK & PREPOSITION UI BINDINGS
        ===================================================================== */
     function applySpellFix(textarea, issue, replacement) {
         const lines = textarea.value.split('\n');
@@ -2717,31 +2796,22 @@
         try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return;
-            if (!synthAudioCtx) {
-                synthAudioCtx = new AudioCtx();
-            }
-            if (synthAudioCtx.state === 'suspended') {
-                synthAudioCtx.resume();
-            }
+            if (!synthAudioCtx) synthAudioCtx = new AudioCtx();
+            if (synthAudioCtx.state === 'suspended') synthAudioCtx.resume();
             const info = getNoteInfo(noteName);
             const now = synthAudioCtx.currentTime;
-
             const osc = synthAudioCtx.createOscillator();
             const gain = synthAudioCtx.createGain();
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(info.hz, now);
-
             gain.gain.setValueAtTime(0.001, now);
             gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
             gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
-
             osc.connect(gain);
             gain.connect(synthAudioCtx.destination);
             osc.start(now);
             osc.stop(now + durationSec + 0.02);
-        } catch (err) {
-            // AudioContext unavailable
-        }
+        } catch (err) {}
     }
 
     function getDefaultNotesForType(type) {
@@ -2753,9 +2823,7 @@
         if (Math.random() < 0.45) {
             const base = SYNTHWAVE_MELODY_SCALES[Math.floor(Math.random() * SYNTHWAVE_MELODY_SCALES.length)];
             const res = [];
-            for (let i = 0; i < count; i++) {
-                res.push(base[i % base.length]);
-            }
+            for (let i = 0; i < count; i++) res.push(base[i % base.length]);
             return res;
         }
         const res = [];
@@ -2771,8 +2839,7 @@
     function stepNoteName(noteName, delta) {
         const idx = MELODY_NOTES.findIndex(n => n.name === noteName);
         if (idx === -1) return 'E3';
-        const nextIdx = Math.max(0, Math.min(MELODY_NOTES.length - 1, idx + delta));
-        return MELODY_NOTES[nextIdx].name;
+        return MELODY_NOTES[Math.max(0, Math.min(MELODY_NOTES.length - 1, idx + delta))].name;
     }
 
     function renderMelodyRows(container, linesTextArray, notesArray, onNoteChange) {
@@ -2888,15 +2955,12 @@
         }
 
         renderMelodyRows(listEl, nonEmptyLines, box._lineNotes, () => {
-            if (typeof refreshTtsWordList === 'function') {
-                refreshTtsWordList();
-            }
+            if (typeof refreshTtsWordList === 'function') refreshTtsWordList();
         });
     }
 
     function syncMasterNotesFromSectionsIfMatched() {
-        const raw = masterLyricsInput.value;
-        const lines = raw.split('\n');
+        const lines = masterLyricsInput.value.split('\n');
         const sectionBoxes = Array.from(document.querySelectorAll('.section-box'));
         let activeBoxMatch = null;
         let lineInSecIdx = 0;
@@ -2909,7 +2973,7 @@
             const headerMatch = tr.match(/^\[(.*?)\]$/);
             if (headerMatch) {
                 anyHeaderFound = true;
-                const hName = headerMatch[1].toLowerCase();
+                const hName = headerMatch[1].toLowerCase().replace(/\s*\(repeat.*?\)$/i, '').trim();
                 activeBoxMatch = sectionBoxes.find(b => b.querySelector('.section-badge').textContent.toLowerCase().includes(hName)) || null;
                 lineInSecIdx = 0;
                 return;
@@ -2938,18 +3002,14 @@
         }
 
         renderMelodyRows(listEl, nonEmptyLines, masterLineNotes, () => {
-            if (typeof refreshTtsWordList === 'function') {
-                refreshTtsWordList();
-            }
+            if (typeof refreshTtsWordList === 'function') refreshTtsWordList();
         });
     }
 
     function previewMelodySequence(notesArray, count) {
         const len = Math.min(count, notesArray.length);
         for (let i = 0; i < len; i++) {
-            setTimeout(() => {
-                playSynthGuideTone(notesArray[i], 0.35, 0.14);
-            }, i * 360);
+            setTimeout(() => playSynthGuideTone(notesArray[i], 0.35, 0.14), i * 360);
         }
     }
 
@@ -2978,10 +3038,7 @@
 
     document.getElementById('btnRandomAllMelodies').addEventListener('click', () => {
         document.querySelectorAll('.section-box').forEach(box => {
-            const lines = box.querySelector('.section-textarea').value
-                .split('\n')
-                .map(l => l.trim())
-                .filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
+            const lines = box.querySelector('.section-textarea').value.split('\n').map(l => l.trim()).filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
             box._lineNotes = generateRandomMelodyArray(Math.max(4, lines.length));
             syncSectionMelodyUI(box);
         });
@@ -3027,9 +3084,7 @@
             box.querySelector('.sec-spell-issues'),
             container
         );
-        if (typeof refreshTtsWordList === 'function') {
-            refreshTtsWordList();
-        }
+        if (typeof refreshTtsWordList === 'function') refreshTtsWordList();
     }
 
     /* =====================================================================
@@ -3202,7 +3257,7 @@
         }
 
         if (mode === 'sections') {
-            document.querySelectorAll('.section-box').forEach(box => {
+            getArrangedSectionBoxes().forEach(box => {
                 const notes = box._lineNotes || getDefaultNotesForType(box.dataset.type || 'verse');
                 const rawLines = box.querySelector('.section-textarea').value.split('\n');
                 let lIdx = 0;
@@ -3343,15 +3398,10 @@
         ttsTokens = data.tokens;
         ttsLineEntries = data.lineEntries;
 
-        if (ttsStartWordIndex >= ttsTokens.length) {
-            ttsStartWordIndex = 0;
-        }
-        if (ttsCurrentSpokenIndex >= ttsTokens.length) {
-            ttsCurrentSpokenIndex = ttsStartWordIndex;
-        }
+        if (ttsStartWordIndex >= ttsTokens.length) ttsStartWordIndex = 0;
+        if (ttsCurrentSpokenIndex >= ttsTokens.length) ttsCurrentSpokenIndex = ttsStartWordIndex;
 
         ttsWordCountLabel.textContent = `${ttsTokens.length} words • ${ttsLineEntries.length} lines`;
-
         ttsStartWordSelect.innerHTML = '';
         ttsWordStrip.innerHTML = '';
 
@@ -3376,9 +3426,7 @@
             chip.dataset.idx = String(tok.index);
             chip.title = `Click to start speaking from word #${tok.index + 1}: "${tok.word}"${melodyModeEnabled ? ` [Note: ${tok.note}]` : ''}`;
             chip.innerHTML = `<span class="chip-num">${tok.index + 1}</span><span>${escapeHtml(tok.word)}</span><span class="chip-note">${tok.note}</span>`;
-            chip.addEventListener('click', () => {
-                setTtsStartWord(tok.index, ttsState === 'playing');
-            });
+            chip.addEventListener('click', () => setTtsStartWord(tok.index, ttsState === 'playing'));
             ttsWordStrip.appendChild(chip);
         });
 
@@ -3440,14 +3488,11 @@
 
         ttsCurrentSpokenLineIdx = lineIdx;
         const firstTokOnSlice = ttsTokens.find(t => t.lineIndex === lineIdx && t.charStart >= sliceStart);
-        if (firstTokOnSlice) {
-            ttsCurrentSpokenIndex = firstTokOnSlice.index;
-        }
+        if (firstTokOnSlice) ttsCurrentSpokenIndex = firstTokOnSlice.index;
 
         const utterance = new SpeechSynthesisUtterance(lineSubtext);
         const sliderPitch = parseFloat(ttsPitch.value) || 1.0;
-        const notePitch = noteToUtterancePitch(lineEntry.note);
-        applyVoiceAndRate(utterance, notePitch * sliderPitch);
+        applyVoiceAndRate(utterance, noteToUtterancePitch(lineEntry.note) * sliderPitch);
 
         if (ttsGuideSynthToggle && ttsGuideSynthToggle.checked) {
             playSynthGuideTone(lineEntry.note, 0.55, 0.10);
@@ -3467,11 +3512,8 @@
                         foundIdx = i;
                         break;
                     }
-                    if (ttsTokens[i].charStart <= absChar) {
-                        foundIdx = i;
-                    } else {
-                        break;
-                    }
+                    if (ttsTokens[i].charStart <= absChar) foundIdx = i;
+                    else break;
                 }
                 if (foundIdx !== ttsCurrentSpokenIndex) {
                     ttsCurrentSpokenIndex = foundIdx;
@@ -3558,11 +3600,8 @@
                         foundIdx = i;
                         break;
                     }
-                    if (ttsTokens[i].charStart <= absChar) {
-                        foundIdx = i;
-                    } else {
-                        break;
-                    }
+                    if (ttsTokens[i].charStart <= absChar) foundIdx = i;
+                    else break;
                 }
                 if (foundIdx !== ttsCurrentSpokenIndex) {
                     ttsCurrentSpokenIndex = foundIdx;
@@ -3574,8 +3613,7 @@
         };
 
         utterance.onend = () => {
-            if (myId !== ttsCurrentUtteranceId) return;
-            if (ttsManualPaused) return;
+            if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
             ttsState = 'idle';
             ttsCurrentSpokenIndex = ttsStartWordIndex;
             ttsCurrentSpokenLineIdx = -1;
@@ -3584,8 +3622,7 @@
         };
 
         utterance.onerror = () => {
-            if (myId !== ttsCurrentUtteranceId) return;
-            if (ttsManualPaused) return;
+            if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
             ttsState = 'idle';
             ttsCurrentSpokenLineIdx = -1;
             highlightTtsChips();
@@ -3598,9 +3635,7 @@
     function stopTtsSpeech() {
         ttsManualPaused = false;
         ttsCurrentUtteranceId++;
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-        }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         ttsState = 'idle';
         ttsCurrentSpokenIndex = ttsStartWordIndex;
         ttsCurrentSpokenLineIdx = -1;
@@ -3613,7 +3648,6 @@
             showToast("Web Speech Synthesis is not supported in this browser.");
             return;
         }
-
         if (ttsState === 'idle') {
             speakTtsFromIndex(ttsStartWordIndex);
         } else if (ttsState === 'playing') {
@@ -3659,9 +3693,7 @@
         setTtsStartWord(idx, ttsState === 'playing');
     });
 
-    btnTtsResetStart.addEventListener('click', () => {
-        setTtsStartWord(0, ttsState === 'playing');
-    });
+    btnTtsResetStart.addEventListener('click', () => setTtsStartWord(0, ttsState === 'playing'));
 
     btnTtsFromCursor.addEventListener('click', () => {
         let targetTextarea = null;
@@ -3687,17 +3719,13 @@
 
         let chosenIdx = 0;
         for (let i = 0; i < ttsTokens.length; i++) {
-            if (ttsTokens[i].charStart <= cleanPos) {
-                chosenIdx = i;
-            } else {
-                break;
-            }
+            if (ttsTokens[i].charStart <= cleanPos) chosenIdx = i;
+            else break;
         }
         setTtsStartWord(chosenIdx, false);
     });
 
     ttsStylePreset.addEventListener('change', () => {
-        const preset = ttsStylePreset.value;
         const map = {
             natural: { rate: 1.0, pitch: 1.0 },
             deep: { rate: 0.9, pitch: 0.72 },
@@ -3706,42 +3734,26 @@
             slow: { rate: 0.72, pitch: 1.0 },
             fast: { rate: 1.28, pitch: 1.05 }
         };
-        const cfg = map[preset] || map.natural;
+        const cfg = map[ttsStylePreset.value] || map.natural;
         ttsRate.value = cfg.rate;
         ttsPitch.value = cfg.pitch;
         ttsRateVal.textContent = cfg.rate.toFixed(2) + 'x';
         ttsPitchVal.textContent = cfg.pitch.toFixed(2);
-        if (ttsState === 'playing') {
-            speakTtsFromIndex(ttsCurrentSpokenIndex);
-        }
-    });
-
-    ttsRate.addEventListener('input', () => {
-        ttsRateVal.textContent = parseFloat(ttsRate.value).toFixed(2) + 'x';
-    });
-    ttsRate.addEventListener('change', () => {
         if (ttsState === 'playing') speakTtsFromIndex(ttsCurrentSpokenIndex);
     });
 
-    ttsPitch.addEventListener('input', () => {
-        ttsPitchVal.textContent = parseFloat(ttsPitch.value).toFixed(2);
-    });
-    ttsPitch.addEventListener('change', () => {
-        if (ttsState === 'playing') speakTtsFromIndex(ttsCurrentSpokenIndex);
-    });
-
+    ttsRate.addEventListener('input', () => { ttsRateVal.textContent = parseFloat(ttsRate.value).toFixed(2) + 'x'; });
+    ttsRate.addEventListener('change', () => { if (ttsState === 'playing') speakTtsFromIndex(ttsCurrentSpokenIndex); });
+    ttsPitch.addEventListener('input', () => { ttsPitchVal.textContent = parseFloat(ttsPitch.value).toFixed(2); });
+    ttsPitch.addEventListener('change', () => { if (ttsState === 'playing') speakTtsFromIndex(ttsCurrentSpokenIndex); });
     ttsVoiceSelect.addEventListener('change', () => {
-        if (ttsState === 'playing') {
-            speakTtsFromIndex(ttsCurrentSpokenIndex);
-        } else {
-            showToast("Voice option updated!");
-        }
+        if (ttsState === 'playing') speakTtsFromIndex(ttsCurrentSpokenIndex);
+        else showToast("Voice option updated!");
     });
 
     document.addEventListener('click', (e) => {
         const wordUnit = e.target.closest('.interlinear-block .word-unit');
         if (!wordUnit) return;
-
         const block = wordUnit.closest('.interlinear-block');
         if (!block) return;
 
@@ -3750,11 +3762,8 @@
                 ttsSourceSelect.value = 'master';
                 refreshTtsWordList();
             }
-            const allUnits = Array.from(block.querySelectorAll('.word-unit'));
-            const unitIdx = allUnits.indexOf(wordUnit);
-            if (unitIdx >= 0 && unitIdx < ttsTokens.length) {
-                setTtsStartWord(unitIdx, ttsState === 'playing');
-            }
+            const unitIdx = Array.from(block.querySelectorAll('.word-unit')).indexOf(wordUnit);
+            if (unitIdx >= 0 && unitIdx < ttsTokens.length) setTtsStartWord(unitIdx, ttsState === 'playing');
         } else if (block.classList.contains('section-interlinear')) {
             const box = block.closest('.section-box');
             if (box) {
@@ -3763,11 +3772,8 @@
                     ttsSourceSelect.value = 'active';
                     refreshTtsWordList();
                 }
-                const allUnits = Array.from(block.querySelectorAll('.word-unit'));
-                const unitIdx = allUnits.indexOf(wordUnit);
-                if (unitIdx >= 0 && unitIdx < ttsTokens.length) {
-                    setTtsStartWord(unitIdx, ttsState === 'playing');
-                }
+                const unitIdx = Array.from(block.querySelectorAll('.word-unit')).indexOf(wordUnit);
+                if (unitIdx >= 0 && unitIdx < ttsTokens.length) setTtsStartWord(unitIdx, ttsState === 'playing');
             }
         }
     });
@@ -3791,9 +3797,7 @@
             document.getElementById('masterSpellIssues'),
             masterInterlinearOutput
         );
-        if (typeof refreshTtsWordList === 'function') {
-            refreshTtsWordList();
-        }
+        if (typeof refreshTtsWordList === 'function') refreshTtsWordList();
     }
 
     masterLyricsInput.addEventListener('input', updateMasterCadenceBreakdown);
@@ -3810,7 +3814,7 @@
         }
         masterLyricsInput.value = fullLyrics;
         updateMasterCadenceBreakdown();
-        showToast("Pulled lyrics from all section boxes!");
+        showToast("Pulled arranged song sections into Master box!");
     });
 
     document.getElementById('btnPushToSections').addEventListener('click', () => {
@@ -3819,7 +3823,7 @@
             return;
         }
         parseAndPopulateLyrics(masterLyricsInput.value);
-        showToast("Parsed master lyrics into section boxes!");
+        showToast("Parsed master lyrics into section boxes & timeline!");
     });
 
     /* =====================================================================
@@ -3831,13 +3835,9 @@
     function estimateWordRhythm(cleanWord) {
         if (!cleanWord) return '♩';
         const entry = Cadence.findWord(cleanWord);
-        if (entry && entry.rhythm && entry.rhythm !== '–') {
-            return entry.rhythm.split('/')[0].trim();
-        }
+        if (entry && entry.rhythm && entry.rhythm !== '–') return entry.rhythm.split('/')[0].trim();
         const rhythm = Cadence.getWordRhythm(cleanWord);
-        if (rhythm && rhythm !== '–') {
-            return rhythm.split('/')[0].trim();
-        }
+        if (rhythm && rhythm !== '–') return rhythm.split('/')[0].trim();
         return '♩';
     }
 
@@ -3847,38 +3847,30 @@
             showToast("Enter a line of lyrics to extract rhythm!");
             return;
         }
-
         const words = line.split(/\s+/);
         const extractedRhythms = [];
         let detectedRime = 'any';
 
         words.forEach((w, idx) => {
             const clean = w.toLowerCase().replace(/[^a-z0-9'\-]/g, '');
-            const rhythm = estimateWordRhythm(clean);
-            extractedRhythms.push(rhythm);
-
+            extractedRhythms.push(estimateWordRhythm(clean));
             if (idx === words.length - 1) {
                 const entry = Cadence.findWord(clean);
-                if (entry && entry.rime && entry.rime !== '–') {
-                    detectedRime = entry.rime;
-                }
+                if (entry && entry.rime && entry.rime !== '–') detectedRime = entry.rime;
             }
         });
 
         rhythmInput.value = extractedRhythms.join(' ');
         if (detectedRime !== 'any') {
             const opt = rhythmTargetRime.querySelector(`option[value="${detectedRime}"]`);
-            if (opt) {
-                rhythmTargetRime.value = detectedRime;
-            }
+            if (opt) rhythmTargetRime.value = detectedRime;
         }
-
         generateFromRhythm();
         showToast(`Extracted meter (${extractedRhythms.length} notes) and synthesized cadence!`);
     });
 
     /* =====================================================================
-       RHYTHM-TO-LYRICS SYNTHESIZER ENGINE
+       RHYTHM-TO-LYRICS SYNTHESIZER ENGINE (NO DUPLICATE RHYME WORDS)
        ===================================================================== */
     const rhythmInput = document.getElementById('rhythmInput');
     const rhythmTargetRime = document.getElementById('rhythmTargetRime');
@@ -3901,9 +3893,7 @@
         rhythmInput.value = parts.join(' ');
     });
 
-    document.getElementById('btnClearNotes').addEventListener('click', () => {
-        rhythmInput.value = '';
-    });
+    document.getElementById('btnClearNotes').addEventListener('click', () => { rhythmInput.value = ''; });
 
     document.querySelectorAll('.preset-badge').forEach(badge => {
         badge.addEventListener('click', () => {
@@ -3920,24 +3910,35 @@
             return;
         }
 
-        const tokens = patternRaw.split(/\s+/);
-        const count = parseInt(rhythmStructure.value, 10);
-        let targetRime = rhythmTargetRime.value;
+        const tokensA = patternRaw.split(/\s+/);
+        const structVal = rhythmStructure.value;
+        const count = (structVal === '1') ? 1 : (structVal === '2' ? 2 : 4);
+        const isABAB = (structVal === '4-ABAB');
 
-        if (targetRime === 'any') {
-            const rimes = ["/aɪt/", "/eɪd/", "/oʊm/", "/aɪv/", "/iːm/", "/ɜːrn/", "/aɪn/", "/iːt/"];
-            targetRime = rimes[Math.floor(Math.random() * rimes.length)];
+        const richRimes = ["/aɪt/", "/eɪd/", "/oʊm/", "/aɪv/", "/iːm/", "/eɪn/", "/iːt/", "/aɪn/", "/eɪz/", "/aɪd/", "/eɪs/", "/oʊn/", "/uː/", "/oʊ/"];
+        let rimeA = rhythmTargetRime.value;
+        if (rimeA === 'any') {
+            const pool4 = richRimes.filter(r => vocab.filter(w => w.rime === r).length >= (count === 4 && !isABAB ? 4 : 2));
+            rimeA = pool4[Math.floor(Math.random() * pool4.length)] || "/aɪt/";
         }
 
+        const altCandidates = richRimes.filter(r => r !== rimeA && vocab.filter(w => w.rime === r).length >= 2);
+        const rimeB = altCandidates[Math.floor(Math.random() * altCandidates.length)] || "/eɪd/";
+
+        // Secondary rhythm variation for B lines in ABAB (or mirror tokensA if short)
+        const tokensB = tokensA.slice();
+        if (isABAB && tokensB.length >= 3) {
+            // Subtle rhythmic shift on middle beat for natural B contrast while preserving meter feel
+            tokensB[1] = (tokensB[1] === '♩') ? '♪' : '♩';
+        }
+
+        const usedEndWords = new Set();
         const lines = [];
 
         for (let i = 0; i < count; i++) {
-            let lineRime = targetRime;
-            if (count === 4 && i >= 2) {
-                const altRimes = ["/eɪd/", "/aɪt/", "/oʊm/", "/ɜːrn/", "/iːt/"].filter(r => r !== targetRime);
-                lineRime = altRimes[0] || "/eɪd/";
-            }
-
+            const useB = isABAB && (i % 2 === 1);
+            const lineRime = useB ? rimeB : rimeA;
+            const tokens = useB ? tokensB : tokensA;
             const lineWords = [];
 
             tokens.forEach((tok, idx) => {
@@ -3945,34 +3946,41 @@
                 let candidates = [];
 
                 if (isLast) {
-                    candidates = vocab.filter(w => w.rime === lineRime && (w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1));
+                    candidates = vocab.filter(w =>
+                        w.rime === lineRime &&
+                        !usedEndWords.has(w.word.toLowerCase()) &&
+                        (w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1)
+                    );
                     if (candidates.length === 0) {
-                        candidates = vocab.filter(w => w.rime === lineRime);
+                        candidates = vocab.filter(w => w.rime === lineRime && !usedEndWords.has(w.word.toLowerCase()));
+                    }
+                    if (candidates.length === 0) {
+                        // Switch to another unused rime word so we NEVER repeat an end word
+                        candidates = vocab.filter(w => !usedEndWords.has(w.word.toLowerCase()));
                     }
                 } else if (idx === 0) {
-                    candidates = vocab.filter(w => 
+                    candidates = vocab.filter(w =>
                         (w.pos === 'pron' || w.pos === 'prep' || w.pos === 'det' || w.pos === 'adj' || w.pos === 'noun') &&
                         (w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1)
                     );
                 } else {
-                    candidates = vocab.filter(w => 
+                    candidates = vocab.filter(w =>
                         (w.pos === 'verb' || w.pos === 'adj' || w.pos === 'noun' || w.pos === 'adv') &&
                         (w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1)
                     );
                 }
 
                 if (candidates.length === 0) {
-                    candidates = vocab.filter(w => w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1);
+                    candidates = vocab.filter(w => (!isLast || !usedEndWords.has(w.word.toLowerCase())) && (w.rhythm.indexOf(tok) !== -1 || tok.indexOf(w.rhythm) !== -1));
                 }
-                if (candidates.length === 0) {
-                    candidates = vocab;
-                }
+                if (candidates.length === 0) candidates = vocab;
 
                 if (candidates.length > 0) {
                     let chosen = candidates[Math.floor(Math.random() * candidates.length)].word;
                     if (lineWords.length > 0 && lineWords[lineWords.length - 1].toLowerCase() === chosen.toLowerCase()) {
                         chosen = candidates[(Math.floor(Math.random() * candidates.length) + 1) % candidates.length].word;
                     }
+                    if (isLast) usedEndWords.add(chosen.toLowerCase());
                     lineWords.push(chosen);
                 }
             });
@@ -3995,10 +4003,8 @@
             showToast("Generate cadence lyrics first!");
             return;
         }
-
-        let targetId = rhythmTargetSection.value;
-        let box = (targetId === 'active') ? (activeSectionBox || document.querySelector('.section-box')) : document.querySelector(`.section-box[data-id="${targetId}"]`);
-
+        const targetId = rhythmTargetSection.value;
+        const box = (targetId === 'active') ? (activeSectionBox || document.querySelector('.section-box')) : document.querySelector(`.section-box[data-id="${targetId}"]`);
         if (box) {
             const ta = box.querySelector('.section-textarea');
             ta.value = (ta.value ? ta.value.trim() + "\n" : "") + lastGeneratedRhythmText;
@@ -4016,9 +4022,7 @@
             showToast("No generated lines to copy!");
             return;
         }
-        navigator.clipboard.writeText(lastGeneratedRhythmText).then(() => {
-            showToast("Synthesized lines copied!");
-        });
+        navigator.clipboard.writeText(lastGeneratedRhythmText).then(() => showToast("Synthesized lines copied!"));
     });
 
     /* =====================================================================
@@ -4055,12 +4059,8 @@
     }
 
     function getLrcCurrentSeconds() {
-        if (lrcHasAudioFile) {
-            return lrcAudioPlayer.currentTime;
-        }
-        if (lrcIsRunning) {
-            return (Date.now() - lrcStartTime + lrcElapsedTime) / 1000;
-        }
+        if (lrcHasAudioFile) return lrcAudioPlayer.currentTime;
+        if (lrcIsRunning) return (Date.now() - lrcStartTime + lrcElapsedTime) / 1000;
         return lrcElapsedTime / 1000;
     }
 
@@ -4073,22 +4073,16 @@
     }
 
     function startLrcTimer() {
-        if (lrcHasAudioFile) {
-            lrcAudioPlayer.play();
-        } else {
-            lrcStartTime = Date.now();
-        }
+        if (lrcHasAudioFile) lrcAudioPlayer.play();
+        else lrcStartTime = Date.now();
         lrcIsRunning = true;
         btnLrcPlayPause.textContent = "⏸ Pause";
         lrcTimerInterval = setInterval(updateLrcTimerDisplay, 30);
     }
 
     function pauseLrcTimer() {
-        if (lrcHasAudioFile) {
-            lrcAudioPlayer.pause();
-        } else if (lrcIsRunning) {
-            lrcElapsedTime += Date.now() - lrcStartTime;
-        }
+        if (lrcHasAudioFile) lrcAudioPlayer.pause();
+        else if (lrcIsRunning) lrcElapsedTime += Date.now() - lrcStartTime;
         lrcIsRunning = false;
         btnLrcPlayPause.textContent = "▶ Play / Run";
         clearInterval(lrcTimerInterval);
@@ -4098,9 +4092,7 @@
     function resetLrcTimer() {
         pauseLrcTimer();
         lrcElapsedTime = 0;
-        if (lrcHasAudioFile) {
-            lrcAudioPlayer.currentTime = 0;
-        }
+        if (lrcHasAudioFile) lrcAudioPlayer.currentTime = 0;
         updateLrcTimerDisplay();
         lrcCurrentIndex = 0;
         renderLrcRows();
@@ -4116,35 +4108,23 @@
     lrcAudioFileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const url = URL.createObjectURL(file);
-        lrcAudioPlayer.src = url;
+        lrcAudioPlayer.src = URL.createObjectURL(file);
         lrcHasAudioFile = true;
         lrcAudioTrackName.textContent = `Track: ${file.name}`;
         resetLrcTimer();
         showToast("Audio track loaded for LRC sync!");
     });
 
-    lrcAudioPlayer.addEventListener('timeupdate', () => {
-        if (lrcHasAudioFile) updateLrcTimerDisplay();
-    });
-
+    lrcAudioPlayer.addEventListener('timeupdate', () => { if (lrcHasAudioFile) updateLrcTimerDisplay(); });
     lrcAudioPlayer.addEventListener('ended', pauseLrcTimer);
 
     function initLrcStudio() {
-        let raw = masterLyricsInput.value.trim() || getFullSongLyrics();
+        let raw = getFullSongLyrics() || masterLyricsInput.value.trim();
         if (!raw) {
             raw = LineEngine.getSectionLines('verse', 4).join('\n') + "\n\n" + LineEngine.getSectionLines('chorus', 4).join('\n');
         }
-
-        const lines = raw.split('\n')
-            .map(l => l.trim())
-            .filter(l => l.length > 0 && !/^\[.*?\]$/.test(l));
-
-        lrcLinesData = lines.map(line => ({
-            text: line,
-            timestamp: null
-        }));
-
+        const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0 && !/^\[.*?\]$/.test(l));
+        lrcLinesData = lines.map(line => ({ text: line, timestamp: null }));
         lrcCurrentIndex = 0;
         renderLrcRows();
         resetLrcTimer();
@@ -4157,7 +4137,6 @@
             row.className = 'lrc-row';
             if (idx === lrcCurrentIndex) row.classList.add('active-stamp-row');
             if (item.timestamp !== null) row.classList.add('stamped-row');
-
             row.innerHTML = `
                 <div style="display:flex; align-items:center; gap:10px;">
                     <span class="lrc-tag-badge">${item.timestamp !== null ? formatLrcTimestamp(item.timestamp) : '[--:--.--]'}</span>
@@ -4169,11 +4148,8 @@
         });
 
         lrcProgressIndicator.textContent = `Line ${Math.min(lrcCurrentIndex + 1, lrcLinesData.length)} of ${lrcLinesData.length}`;
-
         const activeElem = lrcLinesContainer.querySelector('.active-stamp-row');
-        if (activeElem) {
-            activeElem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
+        if (activeElem) activeElem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     window.stampSpecificLrcRow = function(idx) {
@@ -4187,15 +4163,11 @@
     };
 
     function stampCurrentLrcLine() {
-        if (!lrcIsRunning) {
-            startLrcTimer();
-        }
+        if (!lrcIsRunning) startLrcTimer();
         if (lrcCurrentIndex < lrcLinesData.length) {
             const sec = getLrcCurrentSeconds();
             lrcLinesData[lrcCurrentIndex].timestamp = sec;
-            if (lrcCurrentIndex < lrcLinesData.length - 1) {
-                lrcCurrentIndex++;
-            }
+            if (lrcCurrentIndex < lrcLinesData.length - 1) lrcCurrentIndex++;
             renderLrcRows();
         } else {
             showToast("All lines stamped!");
@@ -4205,11 +4177,9 @@
     btnStampLine.addEventListener('click', stampCurrentLrcLine);
 
     window.addEventListener('keydown', (e) => {
-        if (lrcModal.classList.contains('active')) {
-            if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
-                e.preventDefault();
-                stampCurrentLrcLine();
-            }
+        if (lrcModal.classList.contains('active') && e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            stampCurrentLrcLine();
         }
     });
 
@@ -4247,10 +4217,7 @@
     });
 
     btnCopyLrc.addEventListener('click', () => {
-        const lrc = generateLrcContent();
-        navigator.clipboard.writeText(lrc).then(() => {
-            showToast("📋 LRC text copied to clipboard!");
-        });
+        navigator.clipboard.writeText(generateLrcContent()).then(() => showToast("📋 LRC text copied to clipboard!"));
     });
 
     /* =====================================================================
@@ -4262,9 +4229,7 @@
         activeSectionBox = box;
         const name = box.querySelector('.section-badge').textContent.trim();
         activeIndicator.textContent = `TARGET: ${name.toUpperCase()}`;
-        if (typeof refreshTtsWordList === 'function' && ttsSourceSelect.value === 'active') {
-            refreshTtsWordList();
-        }
+        if (typeof refreshTtsWordList === 'function' && ttsSourceSelect.value === 'active') refreshTtsWordList();
     }
 
     function updateSectionStats(textarea, counterElem) {
@@ -4280,9 +4245,7 @@
         const doctorBtn = box.querySelector('.doctor-toggle');
         const doctorTray = box.querySelector('.doctor-tray');
 
-        if (!box._lineNotes) {
-            box._lineNotes = getDefaultNotesForType(box.dataset.type || 'verse');
-        }
+        if (!box._lineNotes) box._lineNotes = getDefaultNotesForType(box.dataset.type || 'verse');
 
         box.addEventListener('click', (e) => {
             if (!e.target.closest('.section-tools') && !e.target.closest('.doctor-tray') && !e.target.closest('.section-melody-panel') && !e.target.closest('.section-spell-bar')) {
@@ -4294,9 +4257,7 @@
         textarea.addEventListener('input', () => {
             updateSectionStats(textarea, counter);
             syncSectionInterlinear(box);
-            if (doctorTray.classList.contains('open')) {
-                buildDoctorTray(box);
-            }
+            if (doctorTray.classList.contains('open')) buildDoctorTray(box);
         });
 
         doctorBtn.onclick = (e) => {
@@ -4377,9 +4338,7 @@
                     showToast('Section is empty!');
                     return;
                 }
-                navigator.clipboard.writeText(textarea.value).then(() => {
-                    showToast(`${box.querySelector('.section-badge').innerText} copied!`);
-                });
+                navigator.clipboard.writeText(textarea.value).then(() => showToast(`${box.querySelector('.section-badge').innerText} copied!`));
             };
         }
 
@@ -4409,11 +4368,8 @@
         const afterElement = getDragAfterElement(sectionsContainer, e.clientY);
         const dragging = document.querySelector('.dragging');
         if (!dragging) return;
-        if (afterElement == null) {
-            sectionsContainer.appendChild(dragging);
-        } else {
-            sectionsContainer.insertBefore(dragging, afterElement);
-        }
+        if (afterElement == null) sectionsContainer.appendChild(dragging);
+        else sectionsContainer.insertBefore(dragging, afterElement);
     });
 
     function getDragAfterElement(container, y) {
@@ -4421,24 +4377,20 @@
         return draggableElements.reduce((closest, child) => {
             const box = child.getBoundingClientRect();
             const offset = y - box.top - box.height / 2;
-            if (offset < 0 && offset > closest.offset) {
-                return { offset: offset, element: child };
-            } else {
-                return closest;
-            }
+            if (offset < 0 && offset > closest.offset) return { offset: offset, element: child };
+            return closest;
         }, { offset: Number.NEGATIVE_INFINITY }).element;
     }
 
     document.querySelectorAll('.section-box').forEach(bindSectionEvents);
 
     /* =====================================================================
-       LINE DOCTOR & SMART REROLL
+       LINE DOCTOR & SMART REROLL (NO REPEATED RHYME WORDS)
        ===================================================================== */
     function buildDoctorTray(box) {
         const tray = box.querySelector('.doctor-tray');
         const textarea = box.querySelector('.section-textarea');
         const lines = textarea.value.split('\n');
-
         tray.innerHTML = '';
 
         if (!textarea.value.trim()) {
@@ -4448,32 +4400,27 @@
 
         lines.forEach((lineText, lineIdx) => {
             if (!lineText.trim()) return;
-
             const row = document.createElement('div');
             row.className = 'tray-line-row';
-
             const wordsWrap = document.createElement('div');
             wordsWrap.className = 'tray-words-wrap';
 
-            const words = lineText.trim().split(/\s+/);
-            words.forEach((wordToken, wordIdx) => {
+            lineText.trim().split(/\s+/).forEach((wordToken, wordIdx) => {
                 const chip = document.createElement('span');
                 chip.className = 'token-chip';
                 chip.textContent = wordToken;
                 chip.title = `Click to replace "${wordToken}" with matching rhythm & rhyme`;
-
                 chip.addEventListener('click', (e) => {
                     e.stopPropagation();
                     openWordReplacementModal(box, lineIdx, wordIdx, wordToken);
                 });
-
                 wordsWrap.appendChild(chip);
             });
 
             const rerollBtn = document.createElement('button');
             rerollBtn.className = 'btn-line-reroll';
             rerollBtn.innerHTML = `🔄 Reroll Line`;
-            rerollBtn.title = "Replace this line with an authentic mutated synthwave line";
+            rerollBtn.title = "Replace this line matching section rhythm & rhyme without repeating rhyme word";
             rerollBtn.onclick = (e) => {
                 e.stopPropagation();
                 rerollSingleLine(box, lineIdx);
@@ -4490,14 +4437,31 @@
         const lines = textarea.value.split('\n');
         const secType = box.dataset.type || 'verse';
 
-        const randomLine = LineEngine.getLine(secType, { mutate: true, chance: 0.85 });
+        const usedEndWords = new Set();
+        lines.forEach((l, idx) => {
+            if (idx !== targetLineIdx && l.trim()) {
+                const toks = l.trim().split(/\s+/);
+                const endClean = toks[toks.length - 1].toLowerCase().replace(/[^a-z0-9'\-]/g, '');
+                if (endClean) usedEndWords.add(endClean);
+            }
+        });
 
-        lines[targetLineIdx] = randomLine;
+        let newLine = '';
+        const anchorIdx = (targetLineIdx % 2 === 1 && lines[1] && lines[1].trim() && targetLineIdx !== 1) ? 1 : 0;
+        const anchorLine = (targetLineIdx !== anchorIdx && lines[anchorIdx] && lines[anchorIdx].trim()) ? lines[anchorIdx] : null;
+
+        if (anchorLine && LineEngine.rerollMatchingLine) {
+            newLine = LineEngine.rerollMatchingLine(anchorLine, usedEndWords);
+        } else {
+            newLine = LineEngine.getLine(secType, { mutate: true, chance: 0.85, excludeEndWords: usedEndWords });
+        }
+
+        lines[targetLineIdx] = newLine;
         textarea.value = lines.join('\n');
         updateSectionStats(textarea, box.querySelector('.stats-counter'));
         syncSectionInterlinear(box);
         buildDoctorTray(box);
-        showToast('Line rerolled with smart word variation!');
+        showToast('Line rerolled matching cadence & rhyme (unique end word)!');
     }
 
     const wordModal = document.getElementById('wordModal');
@@ -4524,8 +4488,7 @@
 
         if (subs.sameRhyme && subs.sameRhyme.length > 0) {
             subs.sameRhyme.slice(0, 16).forEach(item => {
-                const chip = createSubChip(item, () => replaceWordInBox(box, lineIdx, wordIdx, item.word));
-                rhymeGrid.appendChild(chip);
+                rhymeGrid.appendChild(createSubChip(item, () => replaceWordInBox(box, lineIdx, wordIdx, item.word)));
             });
         } else {
             rhymeGrid.innerHTML = `<span style="font-size:0.8rem; color:#627499;">No other words in dictionary with exact rime.</span>`;
@@ -4539,10 +4502,8 @@
             rhythmSec.innerHTML = `<h4>⏱️ Same Rhythm (${currentEntry.rhythm}) & Class (${currentEntry.pos})</h4>`;
             const rhythmGrid = document.createElement('div');
             rhythmGrid.className = 'matches-grid';
-
             subs.sameRhythm.slice(0, 16).forEach(item => {
-                const chip = createSubChip(item, () => replaceWordInBox(box, lineIdx, wordIdx, item.word));
-                rhythmGrid.appendChild(chip);
+                rhythmGrid.appendChild(createSubChip(item, () => replaceWordInBox(box, lineIdx, wordIdx, item.word)));
             });
             rhythmSec.appendChild(rhythmGrid);
             wordModalBody.appendChild(rhythmSec);
@@ -4582,31 +4543,38 @@
     }
 
     /* =====================================================================
-       RANDOM TRACK & SECTION GENERATION
+       RANDOM TRACK & SECTION GENERATION (AAAA / ABAB)
        ===================================================================== */
-    function randomizeSingleSection(box) {
+    function resolveSchemeChoice() {
+        const val = randomSchemeSelect ? randomSchemeSelect.value : 'auto';
+        if (val === 'AAAA' || val === 'ABAB') return val;
+        return Math.random() < 0.5 ? 'AAAA' : 'ABAB';
+    }
+
+    function randomizeSingleSection(box, forcedScheme) {
         const secType = box.dataset.type || 'verse';
-        const lines = LineEngine.getSectionLines(secType, 4, { mutate: true, chance: 0.8 });
+        const chosenScheme = forcedScheme || resolveSchemeChoice();
+        const lines = LineEngine.getSectionLines(secType, 4, { mutate: true, scheme: chosenScheme });
 
         const ta = box.querySelector('.section-textarea');
         ta.value = lines.join('\n');
         updateSectionStats(ta, box.querySelector('.stats-counter'));
         syncSectionInterlinear(box);
         buildDoctorTray(box);
-        showToast(`Randomized ${box.querySelector('.section-badge').textContent.trim()}!`);
+        showToast(`Randomized ${box.querySelector('.section-badge').textContent.trim()} (${chosenScheme})!`);
     }
 
     function randomizeFullTrack() {
         document.querySelectorAll('.section-box').forEach(box => {
-            randomizeSingleSection(box);
+            randomizeSingleSection(box, resolveSchemeChoice());
         });
-        showToast("⚡ Full Synthwave track generated with smart variations!");
+        showToast("⚡ Full Synthwave track generated (AAAA / ABAB, unique rhymes)!");
     }
 
     document.getElementById('btnRandom').addEventListener('click', randomizeFullTrack);
 
     /* =====================================================================
-       STAGE VIEW MODAL
+       STAGE VIEW MODAL (FOLLOWS ARRANGEMENT ORDER & REPETITIONS)
        ===================================================================== */
     const stageModal = document.getElementById('stageModal');
     const stageLyricsOutput = document.getElementById('stageLyricsOutput');
@@ -4616,18 +4584,22 @@
 
     btnOpenStage.addEventListener('click', () => {
         stageLyricsOutput.innerHTML = '';
-        const sections = document.querySelectorAll('.section-box');
+        const arrangedBoxes = getArrangedSectionBoxes();
+        const seenCounts = {};
         let count = 0;
 
-        sections.forEach(box => {
+        arrangedBoxes.forEach(box => {
+            const secId = box.dataset.id;
             const title = box.querySelector('.section-badge').textContent.trim();
             const text = box.querySelector('.section-textarea').value.trim();
             if (text) {
                 count++;
+                seenCounts[secId] = (seenCounts[secId] || 0) + 1;
+                const repLabel = seenCounts[secId] > 1 ? ` (Repeat #${seenCounts[secId]})` : '';
                 const block = document.createElement('div');
                 block.className = 'stage-section-block';
                 block.innerHTML = `
-                    <div class="stage-header-title">${escapeHtml(title)}</div>
+                    <div class="stage-header-title">${escapeHtml(title + repLabel)}</div>
                     <div class="interlinear-block">${Cadence.renderInterlinearHTML(text)}</div>
                 `;
                 stageLyricsOutput.appendChild(block);
@@ -4660,9 +4632,7 @@
             showToast("No lyrics to copy!");
             return;
         }
-        navigator.clipboard.writeText(full).then(() => {
-            showToast("Stage lyrics copied to clipboard!");
-        });
+        navigator.clipboard.writeText(full).then(() => showToast("Stage lyrics copied to clipboard!"));
     });
 
     /* =====================================================================
@@ -4671,7 +4641,6 @@
     function renderWordGrid() {
         wordGrid.innerHTML = '';
         const filtered = Cadence.filterWords(currentFilter);
-
         wordsCountDisplay.textContent = `Showing ${filtered.length} of ${Cadence.getAllWords().length} words`;
 
         filtered.forEach(item => {
@@ -4687,24 +4656,17 @@
                     <span class="word-rime">${item.rime}</span>
                 </div>
             `;
-
-            card.addEventListener('click', () => {
-                insertWordIntoActive(item.word);
-            });
-
+            card.addEventListener('click', () => insertWordIntoActive(item.word));
             wordGrid.appendChild(card);
         });
     }
 
     function insertWordIntoActive(word) {
-        if (!activeSectionBox) {
-            setActiveSection(document.querySelector('.section-box'));
-        }
+        if (!activeSectionBox) setActiveSection(document.querySelector('.section-box'));
         const textarea = activeSectionBox.querySelector('.section-textarea');
         const start = textarea.selectionStart;
         const end = textarea.selectionEnd;
         const val = textarea.value;
-
         const needsLeadingSpace = (start > 0 && !/\s$/.test(val.substring(0, start)));
         const toInsert = (needsLeadingSpace ? ' ' : '') + word + ' ';
 
@@ -4712,8 +4674,7 @@
         textarea.selectionStart = textarea.selectionEnd = start + toInsert.length;
         textarea.focus();
 
-        const counter = activeSectionBox.querySelector('.stats-counter');
-        updateSectionStats(textarea, counter);
+        updateSectionStats(textarea, activeSectionBox.querySelector('.stats-counter'));
         syncSectionInterlinear(activeSectionBox);
         buildDoctorTray(activeSectionBox);
     }
@@ -4761,12 +4722,12 @@
     });
 
     /* =====================================================================
-       FILE & CLIPBOARD OPERATIONS
+       FILE & CLIPBOARD OPERATIONS (RESPECTS ARRANGEMENT & REPETITIONS)
        ===================================================================== */
     function getFullSongLyrics() {
-        const sections = document.querySelectorAll('.section-box');
+        const arrangedBoxes = getArrangedSectionBoxes();
         let full = "";
-        sections.forEach(box => {
+        arrangedBoxes.forEach(box => {
             const title = box.querySelector('.section-badge').textContent.trim();
             const text = box.querySelector('.section-textarea').value.trim();
             if (text) {
@@ -4782,9 +4743,7 @@
             showToast("No lyrics to copy!");
             return;
         }
-        navigator.clipboard.writeText(full).then(() => {
-            showToast("📋 Entire song copied to clipboard!");
-        });
+        navigator.clipboard.writeText(full).then(() => showToast("📋 Entire arranged song copied to clipboard!"));
     });
 
     document.getElementById('btnPaste').addEventListener('click', async () => {
@@ -4834,7 +4793,6 @@
     fileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
-
         const reader = new FileReader();
         reader.onload = (event) => {
             const content = event.target.result;
@@ -4850,10 +4808,11 @@
         const sectionRegex = /\[(.*?)\]([\s\S]*?)(?=\n\[|$)/g;
         let match;
         let foundAny = false;
+        const newArrangement = [];
 
         while ((match = sectionRegex.exec(raw)) !== null) {
             foundAny = true;
-            const header = match[1].toLowerCase();
+            const header = match[1].toLowerCase().replace(/\s*\(repeat.*?\)$/i, '').trim();
             const body = match[2].trim();
 
             let targetBox = null;
@@ -4864,17 +4823,24 @@
             });
 
             if (!targetBox) {
-                targetBox = createSectionBox(match[1].toUpperCase(), 'verse');
+                targetBox = createSectionBox(match[1].toUpperCase(), 'verse', true);
             }
 
+            newArrangement.push(targetBox.dataset.id);
             const ta = targetBox.querySelector('.section-textarea');
-            ta.value = body;
-            updateSectionStats(ta, targetBox.querySelector('.stats-counter'));
-            syncSectionInterlinear(targetBox);
-            buildDoctorTray(targetBox);
+            if (body) {
+                ta.value = body;
+                updateSectionStats(ta, targetBox.querySelector('.stats-counter'));
+                syncSectionInterlinear(targetBox);
+                buildDoctorTray(targetBox);
+            }
         }
 
-        if (!foundAny && activeSectionBox) {
+        if (foundAny && newArrangement.length > 0) {
+            songArrangement = newArrangement;
+            renderArrangementUI();
+            refreshTtsWordList();
+        } else if (!foundAny && activeSectionBox) {
             const ta = activeSectionBox.querySelector('.section-textarea');
             ta.value = raw.trim();
             updateSectionStats(ta, activeSectionBox.querySelector('.stats-counter'));
@@ -4884,7 +4850,7 @@
     }
 
     let customCount = 1;
-    function createSectionBox(badgeName, type = 'verse') {
+    function createSectionBox(badgeName, type = 'verse', skipAppendArrangement = false) {
         const newBox = document.createElement('div');
         newBox.className = 'section-box';
         newBox.dataset.id = `custom_${customCount++}`;
@@ -4897,7 +4863,7 @@
                     <span class="section-badge" style="color: #ffd166; background: #2c2108; border-color: #6e5015;">⚡ ${escapeHtml(badgeName)}</span>
                 </div>
                 <div class="section-tools">
-                    <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
+                    <button class="btn-mini btn-sec-random" title="Randomize AAAA/ABAB matching Line 1 &amp; 2">🎲 Random</button>
                     <button class="btn-mini btn-move-up" title="Move Up">▲</button>
                     <button class="btn-mini btn-move-down" title="Move Down">▼</button>
                     <button class="btn-mini btn-copy-sec">Copy</button>
@@ -4907,16 +4873,14 @@
             </div>
             <textarea class="section-textarea" spellcheck="${spellCheckEnabled}" placeholder="Write synth lyrics..."></textarea>
             <div class="section-spell-bar">
-                <div class="spell-report-head">
-                    <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
-                </div>
+                <div class="spell-report-head"><span class="sec-spell-summary">✅ Spell &amp; Prep OK</span></div>
                 <div class="spell-issues-list sec-spell-issues"></div>
             </div>
             <div class="section-melody-panel">
                 <div class="melody-panel-header">
                     <span class="melody-panel-title">🎼 ${escapeHtml(badgeName.toUpperCase())} LINE MELODY (SPEECH PITCH)</span>
                     <div style="display:flex; gap:5px;">
-                        <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                        <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes">🎲 Random</button>
                         <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
                     </div>
                 </div>
@@ -4937,8 +4901,16 @@
         sectionsContainer.appendChild(newBox);
         bindSectionEvents(newBox);
 
+        if (!skipAppendArrangement) {
+            songArrangement.push(newBox.dataset.id);
+        }
+        renderArrangementUI();
+
         newBox.querySelector('.btn-del-sec').onclick = () => {
+            const delId = newBox.dataset.id;
             newBox.remove();
+            songArrangement = songArrangement.filter(id => id !== delId);
+            renderArrangementUI();
             refreshTtsWordList();
             showToast("Section removed.");
         };
@@ -4978,15 +4950,14 @@
     });
 
     window.addEventListener('beforeunload', () => {
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-        }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     });
 
     /* =====================================================================
        INITIALIZATION
        ===================================================================== */
     renderWordGrid();
+    renderArrangementUI();
     randomizeFullTrack();
     generateFromRhythm();
 
