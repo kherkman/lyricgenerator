@@ -1,12 +1,12 @@
 /**
  * =====================================================================
- * SYNTHWAVE MASTER LINE POOL & SMART CADENCE MUTATOR (AAAA / ABAB)
+ * SYNTHWAVE MASTER LINE POOL & SMART CADENCE MUTATOR (EXPANDED EDITION)
  * =====================================================================
  * Standalone IIFE module — works offline with file:// URLs (no server needed).
  * Exposes window.SYNTH_LINE_POOL and window.SynthLineEngine.
  *
  * Features:
- *  - Massive section line pools (Verse, Chorus, Bridge, Outro).
+ *  - Greatly expanded section line pools (Verse: 100, Chorus: 70, Bridge: 50, Outro: 44).
  *  - Strict non-repeating end-rhyme word tracking.
  *  - AAAA and ABAB section generation anchored to Line 1 (and Line 2 for ABAB)
  *    matching both IPA rhyme family and exact per-word rhythmic cadence.
@@ -15,10 +15,11 @@
     'use strict';
 
     /* =================================================================
-       1. EXPANDED MASTER LINE POOL BY SECTION
+       1. GREATLY EXPANDED MASTER LINE POOL BY SECTION (264 LINES)
        ================================================================= */
     const LINE_POOL = {
         verse: [
+            // Midnight Driving & Highway Themes
             "Midnight chrome through the haze of the night",
             "Cold red laser cut through the lost light",
             "We drive fast down the neon arcade",
@@ -49,6 +50,43 @@
             "Chasing an echo down an endless lane",
             "High beam flickering on broken lines",
             "Passing abandoned retro neon signs",
+            "Turbo whining down the empty interstate",
+            "Octane burning as we cross the county line",
+            "Silver mercury reflecting on the hood",
+            "Tachometer climbing past the crimson red",
+            "Pistons pounding through the heavy summer heat",
+            "Headlights carving tunnels in the midnight mist",
+            "Shattered glass is sparkling on the wet concrete",
+            "Blacktop stretching out beneath a velvet sky",
+            "Cruising solo down the golden coastal lane",
+            "Tailpipes glowing orange in the pouring rain",
+            "Leather gloves are gripping tight onto the wheel",
+            "Engine roaring like a phantom in the night",
+            "Exit signs are fading quickly out of sight",
+            "Sparks are flying underneath the steel frame",
+            "Shadow racing with the echo of my name",
+            "Wipers sweeping off the neon from the glass",
+            "Shadows stretching long across the overpass",
+            "Highways glisten under broken neon signs",
+            "Speeding past the flickering horizon lines",
+
+            // Neon City, Rain & Arcade Themes
+            "Magenta neon dripping down the alley wall",
+            "Cyan storefronts flicker when the shadows fall",
+            "Quarter tokens clatter in the dark arcade",
+            "Neon letters glowing in the phosphor shade",
+            "Raindrops dancing on the rooftops down below",
+            "Every puddle mirrors back the city glow",
+            "Subway rumble shakes the concrete at my feet",
+            "Steam is rising from the grates along the street",
+            "Holograms are floating through the misty haze",
+            "Mirrors multiply the golden laser rays",
+            "Sirens wailing far across the harbor bay",
+            "Midnight slowly washes all the rust away",
+            "Midnight static whispers on the radio",
+            "Chasing silver shadows everywhere we go",
+
+            // Cyberpunk, Mainframe & Analog Hardware Themes
             "C-R-T monitor humming in the room",
             "Phosphor green rising through the midnight gloom",
             "Magnetic tape unwinding on the floor",
@@ -64,10 +102,34 @@
             "Telemetry transmitting out to sea",
             "Searching for coordinates of you and me",
             "Static discharge crackles through the wire",
-            "Synthetic heartbeat burning with desire"
+            "Synthetic heartbeat burning with desire",
+            "Cathode tube is warming up inside the dark",
+            "Voltage spiking till the wires throw a spark",
+            "Mainframe humming with a cold electric hum",
+            "Binary whispers tell me what we will become",
+            "Oscillators drifting slightly out of tune",
+            "Analog waveforms glowing underneath the moon",
+            "Equalizer bars are climbing up the screen",
+            "Reverb washing over every silent scene",
+            "Distortion pedals bleeding into stereo",
+            "Tape deck spinning softly as the hours go",
+            "Keyboard keys are shining under violet light",
+            "Circuit boards are pulsing through the silent night",
+            "Terminal cursor blinking on the monochrome",
+            "Signal packets racing back to find their home",
+
+            // Cosmic, Orbit & Starlight Themes
+            "Starlight drifting down across the cosmic space",
+            "Comet burning silver streaks without a trace",
+            "Orbiting the planet in a crystal dome",
+            "Radio beams are calling from a distant home",
+            "Nebula colors swirling in the deep blue",
+            "Moonlight painting silver lines along the coast",
+            "Satellite drifting like a pale electric ghost"
         ],
 
         chorus: [
+            // Anthemic Climax & High Energy Hooks
             "Electric horizon, call out my name",
             "Burning the wires, forgotten in flame",
             "Alive in the rhythm, alone in the sound",
@@ -97,10 +159,51 @@
             "Higher and faster the frequencies climb",
             "Lost in the circuitry, frozen in time",
             "The bassline pounds like an engine scream",
-            "Living inside an electronic dream"
+            "Living inside an electronic dream",
+            "Accelerate into the burning neon night",
+            "Chasing every starlight beam until the light",
+            "Hold onto the fever of the neon glow",
+            "Let the analog electric engines flow",
+            "Dancing in the laser beam, we feel alive",
+            "Nothing stops the thunder of our midnight drive",
+            "We are chasing comets in the open sky",
+            "Hear the turbo screaming as the miles fly",
+            "Turn the stereo up loud and let it roar",
+            "Leave the broken yesterday behind the door",
+            "Resonate together on a single beat",
+            "Feel the rhythm rising through the burning street",
+            "Every memory is painted on the chrome",
+            "Follow every frequency to take us home",
+            "Synthesizers shimmer in the pouring rain",
+            "Washing every shadow from the endless lane",
+            "We belong to midnight and the violet flame",
+            "Carving out a legend without fear or shame",
+            "Spin the golden cassette till the morning rays",
+            "Lost inside the magic of our retro days",
+            "Illuminate the darkness with a silver beam",
+            "Wide awake and living in a neon dream",
+            "Run across the skyline till we touch the stars",
+            "Racing through the galaxies in silver cars",
+            "Never let the signal fade into the gray",
+            "Ride the sonic skyline to a brighter day",
+            "Sub-bass hitting harder than a summer storm",
+            "Analog distortion keeping shadows warm",
+            "Burn across the freeway till the stars ignite",
+            "Swallow up the highway in the dead of night",
+            "Voltage running wildly through our tangled veins",
+            "Dancing in the thunder of the summer rains",
+            "Shatter every limit, break the final chain",
+            "Chasing ultraviolet light through wind and rain",
+            "Raise the faders higher, let the chorus shine",
+            "We are burning brighter past the borderline",
+            "Hearts are beating faster than the speed of sound",
+            "Lost inside the static that we never found",
+            "Turn the headlights upward to the velvet sky",
+            "We will live forever, never say goodbye"
         ],
 
         bridge: [
+            // Mood Shifts, Introspection & Arpeggios
             "C-R-T flickers, the frequency dies",
             "No road ahead under violet skies",
             "We can't slow down, we are overdue",
@@ -120,10 +223,41 @@
             "Kill the headlights and let intuition steer",
             "Everything vanished that we once held dear",
             "Static fills up what we left unsaid",
-            "Only the red line remains ahead"
+            "Only the red line remains ahead",
+            "System overheating, watch the needles climb",
+            "Frozen in a bubble outside mortal time",
+            "Every single circuit starts to overload",
+            "Dancing on the edge of an unwritten code",
+            "Eclipse is slowly creeping across the sky",
+            "Whisper to the darkness, never say goodbye",
+            "Filter sweeping upward with a hollow sigh",
+            "Watch the violet shooting stars go drifting by",
+            "Hold your breath and listen to the static hum",
+            "Waiting for the synthesizer beat to come",
+            "Reflections on the water start to slowly blur",
+            "Chasing down the phantom of the way we were",
+            "Mirage upon the asphalt shimmering in heat",
+            "Two electric pulses marching to one beat",
+            "Shut off all the gauges, fly by intuition",
+            "Zero hesitation on this secret mission",
+            "Static clears away and leaves a silver moon",
+            "Humming out the fragments of a retro tune",
+            "Hold on through the turbulence and blinding glare",
+            "Floating in the silence of the midnight air",
+            "Turn the dial slowly to a phantom station",
+            "Lost inside the haze of tape saturation",
+            "Breathing in the cold before the circuits fry",
+            "Everything is fading underneath the sky",
+            "Shadows lengthen softly on the dashboard glass",
+            "Moments slip away like headlights as they pass",
+            "Waiting for a signal in the quiet night",
+            "Searching for a spark to set the dark alight",
+            "Clock is ticking backward on the silver screen",
+            "Caught between the real and what could have been"
         ],
 
         outro: [
+            // Fading Cadence & Echoing Finality
             "Fade out slow into digital light",
             "Midnight chrome... lost in the night",
             "Neon... neon... fading away",
@@ -141,23 +275,50 @@
             "Zero velocity, engines die down",
             "Ghost of the driver leaves the town",
             "Fade into static... fade into white",
-            "The last cassette of the summer night"
+            "The last cassette of the summer night",
+            "Engines cooling down beside the empty bay",
+            "Golden skyline turning softly into gray",
+            "Tape reel spinning slowly to a gentle stop",
+            "Counting every star before the curtains drop",
+            "Last remaining spark is fading out of view",
+            "Echoes of the night are drifting back to you",
+            "Dial tone fading softly in the morning haze",
+            "Dreaming of the glory of the neon days",
+            "Wheels are barely turning on the coastal road",
+            "Carrying the memory, a heavy load",
+            "Reverb tail dissolving in the quiet room",
+            "Shadows gently settling in the violet gloom",
+            "Headlights flicker once and then they fade to black",
+            "Cruising through the dawn without looking back",
+            "Radio silence settles on the coastal line",
+            "Everything is glowing in a grand design",
+            "Fade into the frequency... fade into the dream",
+            "Nothing in the mirror is the way it seems",
+            "Last cassette clicks softly in the silent car",
+            "Drifting past the city, drifting very far",
+            "Neon sign is buzzing in the pouring rain",
+            "One last lonely shadow fading down the lane",
+            "Moonlight slowly vanishes behind the hill",
+            "Turbo dies completely and the night grows still",
+            "Silver skyline sleeping under quiet skies",
+            "Fade out in the static as the darkness dies"
         ]
     };
 
     /* =================================================================
-       2. BUILT-IN FALLBACK LEXICON (Used if Vocabulary Engine is offline)
+       2. EXPANDED BUILT-IN FALLBACK LEXICON
        ================================================================= */
     const THEMATIC_REPLACEMENTS = {
-        "night": ["light", "sight", "flight", "height"],
-        "light": ["night", "sight", "flight", "height"],
-        "chrome": ["glass", "rain", "steel", "grid", "mesh", "frame"],
-        "glass": ["chrome", "rain", "asphalt", "steel", "ice"],
-        "haze": ["mist", "days", "rays", "phase", "maze"],
+        // Nouns
+        "night": ["light", "sight", "flight", "height", "midnight"],
+        "light": ["night", "sight", "flight", "height", "twilight"],
+        "chrome": ["glass", "steel", "silver", "mesh", "frame"],
+        "glass": ["chrome", "rain", "asphalt", "steel", "ice", "crystal"],
+        "haze": ["mist", "days", "rays", "phase", "maze", "fog"],
         "arcade": ["cascade", "parade", "shade", "blade", "fade"],
-        "shadows": ["echoes", "drivers", "lasers", "phantoms", "mirrors"],
+        "shadows": ["echoes", "drivers", "lasers", "phantoms", "mirrors", "specters"],
         "rain": ["lane", "drain", "vein", "pain", "plane", "chain"],
-        "asphalt": ["concrete", "highway", "freeway", "roadway"],
+        "asphalt": ["concrete", "highway", "freeway", "roadway", "blacktop"],
         "driver": ["rider", "cruiser", "racer", "drifter", "stranger"],
         "drivers": ["riders", "cruisers", "racers", "drifters", "strangers"],
         "engine": ["motor", "turbo", "pulse", "chassis"],
@@ -165,9 +326,24 @@
         "heartbeat": ["bassline", "frequency", "pulse", "rhythm"],
         "streetlights": ["headlights", "taillights", "skylights", "lasers"],
         "coastline": ["skyline", "borderline", "bassline"],
-        "tape": ["wire", "film", "code", "reel"],
-        "memory": ["frequency", "telemetry", "illusion", "obsession"],
+        "tape": ["wire", "film", "code", "reel", "vinyl"],
+        "memory": ["frequency", "telemetry", "illusion", "obsession", "melody"],
+        "memories": ["frequencies", "reflections", "harmonics", "illusions"],
         "frequencies": ["velocities", "trajectories", "harmonics"],
+        "skyline": ["coastline", "borderline", "highway"],
+        "highway": ["freeway", "runway", "roadway", "interstate"],
+        "wire": ["fire", "desire", "spire", "cable"],
+        "flame": ["name", "frame", "shame", "game"],
+        "dream": ["beam", "stream", "gleam", "scream"],
+        "moon": ["tune", "noon", "june"],
+        "stars": ["cars", "bars", "mars"],
+        "spark": ["dark", "stark", "mark", "arc"],
+        "dust": ["rust", "gust", "crust"],
+        "smoke": ["haze", "fog", "mist", "steam"],
+        "synth": ["pulse", "beat", "wave", "signal"],
+        "phantom": ["specter", "stranger", "shadow", "ghost"],
+
+        // Verbs
         "drive": ["ride", "race", "drift", "cruise", "glide", "speed"],
         "burn": ["turn", "glow", "bleed", "fade", "ignite", "flare"],
         "burning": ["turning", "bleeding", "glowing", "fading", "racing"],
@@ -176,6 +352,10 @@
         "ignite": ["unwind", "rewind", "survive", "revive", "collide"],
         "surrender": ["abandon", "remember", "discover", "extinguish"],
         "screaming": ["roaring", "howling", "crying", "surging"],
+        "shimmer": ["glimmer", "flicker", "linger", "wander"],
+        "pulsing": ["glowing", "beating", "humming", "surging"],
+
+        // Adjectives
         "cold": ["dark", "deep", "sharp", "pure", "frozen", "hollow"],
         "dark": ["cold", "deep", "blind", "wild", "stark", "black"],
         "fast": ["swift", "hard", "wild", "past", "quick"],
@@ -184,18 +364,20 @@
         "lonely": ["distant", "hollow", "silent", "timeless", "restless"],
         "electric": ["synthetic", "magnetic", "digital", "romantic"],
         "digital": ["analog", "synthetic", "electric", "magnetic"],
-        "ultraviolet": ["violet", "crimson", "golden", "amber", "neon"]
+        "ultraviolet": ["violet", "crimson", "golden", "amber", "neon"],
+        "violet": ["crimson", "scarlet", "cobalt", "silver", "cyan", "magenta"],
+        "silver": ["golden", "amber", "velvet", "crystal", "obsidian"]
     };
 
     const KEEP_FUNCTION_WORDS = new Set([
         "the", "a", "an", "and", "but", "or", "nor", "so", "yet",
-        "in", "on", "at", "to", "for", "of", "with", "from", "by", "into", "onto",
+        "in", "on", "at", "to", "for", "of", "with", "from", "by", "into", "onto", "upon", "across", "along", "underneath", "beside", "beyond", "between", "without", "behind", "before", "after", "through", "past", "down", "up", "off", "out",
         "is", "are", "was", "were", "be", "been", "being",
         "have", "has", "had", "do", "does", "did",
         "will", "would", "can", "could", "should", "must", "can't", "won't", "don't",
         "i", "you", "we", "they", "he", "she", "it", "me", "us", "them",
         "my", "your", "our", "their", "this", "that", "these", "those",
-        "as", "when", "while", "till", "though", "if", "what", "only", "just", "all", "no"
+        "as", "when", "while", "till", "until", "though", "if", "what", "only", "just", "all", "no", "every", "than"
     ]);
 
     /* =================================================================
@@ -248,10 +430,6 @@
             });
         },
 
-        /**
-         * Find a smart substitute word, strictly excluding any words in excludeSet
-         * so rhyming NEVER reuses the same word.
-         */
         findSubstitute: function(rawWord, isEndWord, excludeSet) {
             const clean = this.cleanWord(rawWord);
             if (!clean || clean.length < 2) return null;
@@ -359,10 +537,6 @@
             return (leadingPunct ? leadingPunct[0] : '') + formatted + (trailingPunct ? trailingPunct[0] : '');
         },
 
-        /**
-         * Builds a new line that strictly matches `anchorLine`'s per-word rhythm
-         * and ends on an UNUSED word from `targetRime`.
-         */
         buildMatchingLine: function(anchorLine, targetRime, usedEndWords, usedLineStrings) {
             const rawWords = anchorLine.trim().split(/\s+/);
             if (rawWords.length === 0) return anchorLine;
@@ -376,7 +550,6 @@
             const outWords = rawWords.slice();
             const lastIdx = outWords.length - 1;
 
-            // 1. Replace internal content words while preserving exact rhythm & grammar
             for (let i = 0; i < lastIdx; i++) {
                 const rawTok = outWords[i];
                 const clean = self.cleanWord(rawTok);
@@ -385,7 +558,6 @@
                     continue;
                 }
 
-                // Mutate most content words (~80%) so each generated line feels fresh while keeping exact rhythm
                 if (Math.random() < 0.85) {
                     const sub = self.findSubstitute(rawTok, false, lineUsedInternal);
                     if (sub) {
@@ -397,7 +569,6 @@
                 lineUsedInternal.add(clean);
             }
 
-            // 2. Choose final rhyming word with targetRime, NEVER in usedEndWords
             const lastRaw = outWords[lastIdx];
             const lastClean = self.cleanWord(lastRaw);
             const lastEntry = self.getWordEntry(lastClean);
@@ -444,7 +615,6 @@
 
             const result = outWords.join(' ');
             if (usedLineStrings && usedLineStrings.has(result)) {
-                // Force extra internal variation if exact duplicate line happened
                 for (let i = 0; i < lastIdx; i++) {
                     const clean = self.cleanWord(outWords[i]);
                     if (clean && !KEEP_FUNCTION_WORDS.has(clean)) {
@@ -524,11 +694,6 @@
             return Mutator.mutateLine(rawLine, options);
         },
 
-        /**
-         * Generates a 4-line (or custom count) section strictly following
-         * AAAA or ABAB rhyme and rhythm anchored to Line 1 (and Line 2 for ABAB),
-         * never repeating the same rhyming end word.
-         */
         getSectionLines: function(sectionType, count, options) {
             count = count || 4;
             options = options || {};
@@ -543,7 +708,6 @@
             const usedEndWords = new Set();
             const usedLineStrings = new Set();
 
-            // Helper to check how many distinct rhyming words exist in vocabulary for a line's rime
             function countDistinctRimes(lineStr) {
                 const toks = lineStr.trim().split(/\s+/);
                 const lastClean = Mutator.cleanWord(toks[toks.length - 1]);
@@ -553,7 +717,6 @@
                 return { rime: rime, lastClean: lastClean, count: cands.length };
             }
 
-            // Pick Line 1 with enough distinct rhyming words (4+ for AAAA, 2+ for ABAB)
             const minNeededA = (scheme === 'AAAA') ? Math.max(4, count) : 2;
             let line1Raw = shuffled.find(function(l) {
                 return countDistinctRimes(l).count >= minNeededA;
@@ -581,7 +744,6 @@
                 return lines;
             }
 
-            // ABAB scheme: pick Line 2 with a DIFFERENT rime family (2+ distinct words)
             let line2Raw = shuffled.find(function(l) {
                 const info = countDistinctRimes(l);
                 return info.rime !== rimeA && info.count >= 2 && !usedEndWords.has(info.lastClean);
@@ -601,20 +763,14 @@
             const result = [line1, line2];
             for (let i = 2; i < count; i++) {
                 if (i % 2 === 0) {
-                    // Matches Line 1's rhythm & Rime A (without repeating end word)
                     result.push(Mutator.buildMatchingLine(line1, rimeA, usedEndWords, usedLineStrings));
                 } else {
-                    // Matches Line 2's rhythm & Rime B (without repeating end word)
                     result.push(Mutator.buildMatchingLine(line2, rimeB, usedEndWords, usedLineStrings));
                 }
             }
             return result;
         },
 
-        /**
-         * Rerolls a single line matching an anchor line's rhythm and rime,
-         * excluding all already-used end words in the section.
-         */
         rerollMatchingLine: function(anchorLine, excludeEndWords) {
             const toks = anchorLine.trim().split(/\s+/);
             const lastClean = Mutator.cleanWord(toks[toks.length - 1]);
