@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3925,10 +3924,8 @@
         const altCandidates = richRimes.filter(r => r !== rimeA && vocab.filter(w => w.rime === r).length >= 2);
         const rimeB = altCandidates[Math.floor(Math.random() * altCandidates.length)] || "/eɪd/";
 
-        // Secondary rhythm variation for B lines in ABAB (or mirror tokensA if short)
         const tokensB = tokensA.slice();
         if (isABAB && tokensB.length >= 3) {
-            // Subtle rhythmic shift on middle beat for natural B contrast while preserving meter feel
             tokensB[1] = (tokensB[1] === '♩') ? '♪' : '♩';
         }
 
@@ -3955,7 +3952,6 @@
                         candidates = vocab.filter(w => w.rime === lineRime && !usedEndWords.has(w.word.toLowerCase()));
                     }
                     if (candidates.length === 0) {
-                        // Switch to another unused rime word so we NEVER repeat an end word
                         candidates = vocab.filter(w => !usedEndWords.has(w.word.toLowerCase()));
                     }
                 } else if (idx === 0) {
@@ -4451,7 +4447,7 @@
         const anchorLine = (targetLineIdx !== anchorIdx && lines[anchorIdx] && lines[anchorIdx].trim()) ? lines[anchorIdx] : null;
 
         if (anchorLine && LineEngine.rerollMatchingLine) {
-            newLine = LineEngine.rerollMatchingLine(anchorLine, usedEndWords);
+            newLine = LineEngine.rerollMatchingLine(anchorLine, usedEndWords, secType);
         } else {
             newLine = LineEngine.getLine(secType, { mutate: true, chance: 0.85, excludeEndWords: usedEndWords });
         }
@@ -4461,6 +4457,10 @@
         updateSectionStats(textarea, box.querySelector('.stats-counter'));
         syncSectionInterlinear(box);
         buildDoctorTray(box);
+        if (/^\[/m.test(masterLyricsInput.value)) {
+            masterLyricsInput.value = getFullSongLyrics();
+            updateMasterCadenceBreakdown();
+        }
         showToast('Line rerolled matching cadence & rhyme (unique end word)!');
     }
 
@@ -4543,7 +4543,7 @@
     }
 
     /* =====================================================================
-       RANDOM TRACK & SECTION GENERATION (AAAA / ABAB)
+       RANDOM TRACK & SECTION GENERATION (FRESH LINE 1 + AAAA / ABAB)
        ===================================================================== */
     function resolveSchemeChoice() {
         const val = randomSchemeSelect ? randomSchemeSelect.value : 'auto';
@@ -4551,7 +4551,7 @@
         return Math.random() < 0.5 ? 'AAAA' : 'ABAB';
     }
 
-    function randomizeSingleSection(box, forcedScheme) {
+    function randomizeSingleSection(box, forcedScheme, skipMasterSync = false) {
         const secType = box.dataset.type || 'verse';
         const chosenScheme = forcedScheme || resolveSchemeChoice();
         const lines = LineEngine.getSectionLines(secType, 4, { mutate: true, scheme: chosenScheme });
@@ -4561,14 +4561,22 @@
         updateSectionStats(ta, box.querySelector('.stats-counter'));
         syncSectionInterlinear(box);
         buildDoctorTray(box);
+
+        if (!skipMasterSync && /^\[/m.test(masterLyricsInput.value)) {
+            masterLyricsInput.value = getFullSongLyrics();
+            updateMasterCadenceBreakdown();
+        }
         showToast(`Randomized ${box.querySelector('.section-badge').textContent.trim()} (${chosenScheme})!`);
     }
 
     function randomizeFullTrack() {
         document.querySelectorAll('.section-box').forEach(box => {
-            randomizeSingleSection(box, resolveSchemeChoice());
+            randomizeSingleSection(box, resolveSchemeChoice(), true);
         });
-        showToast("⚡ Full Synthwave track generated (AAAA / ABAB, unique rhymes)!");
+        masterLyricsInput.value = getFullSongLyrics();
+        updateMasterCadenceBreakdown();
+        refreshTtsWordList();
+        showToast("⚡ Full Synthwave track regenerated (AAAA / ABAB, unique rhymes)!");
     }
 
     document.getElementById('btnRandom').addEventListener('click', randomizeFullTrack);
@@ -4960,10 +4968,6 @@
     renderArrangementUI();
     randomizeFullTrack();
     generateFromRhythm();
-
-    masterLyricsInput.value = getFullSongLyrics();
-    updateMasterCadenceBreakdown();
-    refreshTtsWordList();
 </script>
 </body>
 </html>
