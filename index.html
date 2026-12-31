@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +15,7 @@
             --neon-purple: #9d4edd;
             --neon-amber: #ffd9a8;
             --neon-gold: #ffbe0b;
+            --neon-green: #00ff88;
             --border-glow: #2f4168;
             --text-main: #e2edff;
             --text-muted: #8d9bcc;
@@ -188,10 +190,10 @@
         .legend-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem 1.6rem;
+            gap: 0.8rem 1.3rem;
             background: #0f162a;
-            padding: 0.8rem 1.4rem;
-            border-radius: 40px;
+            padding: 0.85rem 1.4rem;
+            border-radius: 26px;
             margin-bottom: 1.5rem;
             border: 1px solid #28375e;
             font-size: 0.85rem;
@@ -213,6 +215,7 @@
         .toggles-group {
             margin-left: auto;
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             align-items: center;
         }
@@ -246,6 +249,257 @@
             border-color: #ffffff;
             box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
             font-weight: 700;
+        }
+
+        .toggle-btn.active-spell {
+            background: linear-gradient(135deg, #00ff88, #00ccaa);
+            color: #041c11;
+            border-color: #a8ffda;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
+            font-weight: 700;
+        }
+
+        .toggle-btn.active-melody {
+            background: linear-gradient(135deg, #ff2a85, #9d4edd);
+            color: #ffffff;
+            border-color: #ff99cc;
+            box-shadow: 0 0 14px rgba(255, 42, 133, 0.5);
+            font-weight: 700;
+        }
+
+        /* SPELL & PREPOSITION DIAGNOSTIC BARS */
+        .spell-report-bar,
+        .section-spell-bar {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: #0a1021;
+            border: 1px solid #2b3f6b;
+            border-radius: 12px;
+            padding: 0.65rem 0.9rem;
+            margin-top: 4px;
+        }
+
+        body.spell-check-on .spell-report-bar,
+        body.spell-check-on .section-spell-bar {
+            display: flex;
+        }
+
+        .spell-report-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #8ea2cf;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .spell-issues-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .spell-issue-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #1b1224;
+            border: 1px solid #ff4d6d;
+            color: #ffd6de;
+            padding: 4px 9px;
+            border-radius: 9px;
+            font-size: 0.76rem;
+            font-family: var(--font-mono);
+            flex-wrap: wrap;
+        }
+
+        .spell-issue-chip.prep-issue {
+            background: #1e190d;
+            border-color: #ffbe0b;
+            color: #fff0c2;
+        }
+
+        .spell-fix-btn {
+            background: #0f3829;
+            border: 1px solid #00ff88;
+            color: #a6ffda;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.15s;
+        }
+
+        .spell-fix-btn:hover {
+            background: #00ff88;
+            color: #041810;
+        }
+
+        .spell-ignore-btn {
+            background: #18223d;
+            border: 1px solid #3f578c;
+            color: #9cb4e6;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            cursor: pointer;
+        }
+
+        .spell-ignore-btn:hover {
+            color: #fff;
+            border-color: var(--neon-cyan);
+        }
+
+        body.spell-check-on .word-unit.spell-err .w-text {
+            text-decoration: underline wavy #ff4d6d;
+            text-underline-offset: 3px;
+            color: #ff9eb0;
+        }
+
+        body.spell-check-on .word-unit.prep-err .w-text {
+            text-decoration: underline wavy #ffbe0b;
+            text-underline-offset: 3px;
+            color: #ffe38f;
+        }
+
+        /* PER-SECTION & MASTER LINE MELODY PANELS */
+        .section-melody-panel,
+        .master-melody-panel {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+            background: linear-gradient(145deg, #131129 0%, #0a1024 100%);
+            border: 1px solid #6b368f;
+            border-radius: 12px;
+            padding: 0.75rem 0.9rem;
+            box-shadow: inset 0 0 18px rgba(157, 78, 221, 0.12);
+        }
+
+        body.melody-mode-on .section-melody-panel,
+        body.melody-mode-on .master-melody-panel {
+            display: flex;
+        }
+
+        .melody-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .melody-panel-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #f3b8ff;
+            font-family: var(--font-mono);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .melody-lines-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .melody-line-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #0d1329;
+            border: 1px solid #26325e;
+            border-radius: 8px;
+            padding: 5px 8px;
+            transition: all 0.15s;
+        }
+
+        .melody-line-row.active-melody-line {
+            border-color: var(--neon-magenta);
+            background: #231433;
+            box-shadow: 0 0 12px rgba(255, 42, 133, 0.35);
+        }
+
+        .melody-line-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .melody-line-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--neon-cyan);
+            background: #081226;
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid #203b70;
+            white-space: nowrap;
+        }
+
+        .melody-line-snippet {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: #cddbff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .melody-note-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .melody-note-select {
+            background: #171230;
+            border: 1px solid #7941a8;
+            color: #ffe38f;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .melody-step-btn {
+            background: #141c38;
+            border: 1px solid #354c82;
+            color: #b7ccff;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+        }
+
+        .melody-step-btn:hover {
+            border-color: var(--neon-cyan);
+            color: #fff;
+            background: #233463;
+        }
+
+        .melody-global-only {
+            display: none;
+        }
+
+        body.melody-mode-on .melody-global-only {
+            display: inline-flex;
         }
 
         /* VOICE SYNTHESIZER (TEXT-TO-SPEECH) DECK */
@@ -413,6 +667,19 @@
         .tts-word-chip .chip-num {
             font-size: 0.65rem;
             color: #6781b8;
+        }
+
+        .tts-word-chip .chip-note {
+            font-size: 0.64rem;
+            color: #f3b8ff;
+            background: #231438;
+            padding: 0 4px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        body.melody-mode-on .tts-word-chip .chip-note {
+            display: inline;
         }
 
         .tts-word-chip:hover {
@@ -755,6 +1022,8 @@
             justify-content: space-between;
             align-items: center;
             padding-bottom: 0.4rem;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .panel-title {
@@ -1463,7 +1732,7 @@
         }
     </style>
 </head>
-<body>
+<body class="spell-check-on">
 
 <div class="studio-container">
 
@@ -1508,6 +1777,12 @@
             <button class="toggle-btn active-rhythm" id="btnToggleRhythms">
                 <span id="rhythmToggleIcon">⏱️</span> <span id="rhythmToggleText">Rhythms: VISIBLE</span>
             </button>
+            <button class="toggle-btn active-spell" id="btnToggleSpellCheck" title="Toggle English Spellcheck & Context Preposition Checker (in/on/at)">
+                <span id="spellToggleIcon">📝</span> <span id="spellToggleText">Spell &amp; Prep: ON</span>
+            </button>
+            <button class="toggle-btn" id="btnToggleMelodyMode" title="Toggle per-section, per-line musical speech pitch (E3, C3...)">
+                <span id="melodyToggleIcon">🎼</span> <span id="melodyToggleText">Line Melody: OFF</span>
+            </button>
         </div>
     </div>
 
@@ -1519,7 +1794,10 @@
             <div class="tts-title">
                 <span>🗣️ ENGLISH VOICE SYNTHESIZER (SPEECH PLAYBACK)</span>
             </div>
-            <div class="tts-status-pill" id="ttsStatusPill">IDLE &bull; Ready to speak from word #1</div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <button class="btn-mini melody-global-only btn-sec-random" id="btnRandomAllMelodies" title="Randomize musical pitch notes across all sections">🎲 Random All Melodies</button>
+                <div class="tts-status-pill" id="ttsStatusPill">IDLE &bull; Ready to speak from word #1</div>
+            </div>
         </div>
 
         <div class="tts-controls-bar">
@@ -1565,6 +1843,11 @@
                 <input type="range" id="ttsPitch" min="0.5" max="1.6" step="0.05" value="1">
                 <span id="ttsPitchVal" style="font-family:var(--font-mono); color:var(--neon-amber);">1.00</span>
             </div>
+
+            <label class="tts-slider-group melody-global-only" style="cursor:pointer; border-color:#7941a8; color:#f3b8ff;" title="Play a soft synth reference note on each line when Line Melody is ON">
+                <input type="checkbox" id="ttsGuideSynthToggle" checked style="accent-color:#ff2a85;">
+                <span>🎹 Guide Tone</span>
+            </label>
         </div>
 
         <div class="tts-start-row">
@@ -1587,7 +1870,7 @@
     </div>
 
     <!-- =====================================================================
-         NEW FEATURE 1: GENERAL SONG / FULL LYRICS BREAKDOWN SECTION
+         GENERAL SONG / FULL LYRICS BREAKDOWN SECTION
          ===================================================================== -->
     <div class="master-lyrics-deck">
         <div class="master-deck-header">
@@ -1600,7 +1883,28 @@
                 <button class="btn-mini btn-sec-random" id="btnMasterBreakdown">⚡ Update Cadence Breakdown</button>
             </div>
         </div>
-        <textarea class="master-textarea" id="masterLyricsInput" placeholder="Paste or type any full lyrics here. The app will break down all words into rhythmic meters (♩, ♪, ♩–) and IPA rimes (/aɪt/, /eɪd/) line-by-line below..."></textarea>
+        <textarea class="master-textarea" id="masterLyricsInput" spellcheck="true" placeholder="Paste or type any full lyrics here. The app will break down all words into rhythmic meters (♩, ♪, ♩–) and IPA rimes (/aɪt/, /eɪd/) line-by-line below..."></textarea>
+
+        <!-- Master Spell & Preposition Diagnostics -->
+        <div class="spell-report-bar" id="masterSpellReportBar">
+            <div class="spell-report-head">
+                <span id="masterSpellSummary">✅ Spell &amp; Preposition Check: Scanning...</span>
+                <button class="btn-mini" id="btnMasterRecheck">🔍 Recheck</button>
+            </div>
+            <div class="spell-issues-list" id="masterSpellIssues"></div>
+        </div>
+
+        <!-- Master Line Melody Panel (Visible when Line Melody is ON) -->
+        <div class="master-melody-panel" id="masterMelodyPanel">
+            <div class="melody-panel-header">
+                <span class="melody-panel-title">🎼 MASTER LYRICS LINE MELODY (SPEECH PITCH PER LINE)</span>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn-mini btn-sec-random" id="btnMasterMelodyRandom">🎲 Random</button>
+                    <button class="btn-mini" id="btnMasterMelodySyncSections" title="Sync line notes from section boxes">🔄 Sync from Sections</button>
+                </div>
+            </div>
+            <div class="melody-lines-list" id="masterMelodyLinesList"></div>
+        </div>
         
         <div class="section-live-cadence">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1627,7 +1931,7 @@
             </div>
         </div>
 
-        <!-- NEW FEATURE 3: EXTRACT RHYTHM DIRECTLY FROM A LYRIC LINE -->
+        <!-- EXTRACT RHYTHM DIRECTLY FROM A LYRIC LINE -->
         <div class="extract-line-row">
             <span style="font-size:0.75rem; color:var(--neon-cyan); font-weight:700;">🔤 EXTRACT FROM LYRIC LINE:</span>
             <input type="text" id="lineCadenceInput" class="deck-input" style="flex:1;" placeholder="Type or paste any lyric line (e.g. Midnight chrome through the haze of the night)...">
@@ -1725,7 +2029,25 @@
                             <button class="btn-mini btn-clear-sec">Clear</button>
                         </div>
                     </div>
-                    <textarea class="section-textarea" spellcheck="false" placeholder="Select words from the right or write synth lines..."></textarea>
+                    <textarea class="section-textarea" spellcheck="true" placeholder="Select words from the right or write synth lines..."></textarea>
+
+                    <div class="section-spell-bar">
+                        <div class="spell-report-head">
+                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
+                        </div>
+                        <div class="spell-issues-list sec-spell-issues"></div>
+                    </div>
+
+                    <div class="section-melody-panel">
+                        <div class="melody-panel-header">
+                            <span class="melody-panel-title">🎼 VERSE 1 LINE MELODY (SPEECH PITCH)</span>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
+                            </div>
+                        </div>
+                        <div class="melody-lines-list"></div>
+                    </div>
                     
                     <div class="section-live-cadence">
                         <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
@@ -1754,7 +2076,25 @@
                             <button class="btn-mini btn-clear-sec">Clear</button>
                         </div>
                     </div>
-                    <textarea class="section-textarea" spellcheck="false" placeholder="Anthemic hook with held rhymes (♩–)..."></textarea>
+                    <textarea class="section-textarea" spellcheck="true" placeholder="Anthemic hook with held rhymes (♩–)..."></textarea>
+
+                    <div class="section-spell-bar">
+                        <div class="spell-report-head">
+                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
+                        </div>
+                        <div class="spell-issues-list sec-spell-issues"></div>
+                    </div>
+
+                    <div class="section-melody-panel">
+                        <div class="melody-panel-header">
+                            <span class="melody-panel-title">🎼 CHORUS LINE MELODY (SPEECH PITCH)</span>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
+                            </div>
+                        </div>
+                        <div class="melody-lines-list"></div>
+                    </div>
                     
                     <div class="section-live-cadence">
                         <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
@@ -1783,7 +2123,25 @@
                             <button class="btn-mini btn-clear-sec">Clear</button>
                         </div>
                     </div>
-                    <textarea class="section-textarea" spellcheck="false" placeholder="Narrative progression, highway lights..."></textarea>
+                    <textarea class="section-textarea" spellcheck="true" placeholder="Narrative progression, highway lights..."></textarea>
+
+                    <div class="section-spell-bar">
+                        <div class="spell-report-head">
+                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
+                        </div>
+                        <div class="spell-issues-list sec-spell-issues"></div>
+                    </div>
+
+                    <div class="section-melody-panel">
+                        <div class="melody-panel-header">
+                            <span class="melody-panel-title">🎼 VERSE 2 LINE MELODY (SPEECH PITCH)</span>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
+                            </div>
+                        </div>
+                        <div class="melody-lines-list"></div>
+                    </div>
                     
                     <div class="section-live-cadence">
                         <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
@@ -1812,7 +2170,25 @@
                             <button class="btn-mini btn-clear-sec">Clear</button>
                         </div>
                     </div>
-                    <textarea class="section-textarea" spellcheck="false" placeholder="Arpeggiated mood shift..."></textarea>
+                    <textarea class="section-textarea" spellcheck="true" placeholder="Arpeggiated mood shift..."></textarea>
+
+                    <div class="section-spell-bar">
+                        <div class="spell-report-head">
+                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
+                        </div>
+                        <div class="spell-issues-list sec-spell-issues"></div>
+                    </div>
+
+                    <div class="section-melody-panel">
+                        <div class="melody-panel-header">
+                            <span class="melody-panel-title">🎼 BRIDGE LINE MELODY (SPEECH PITCH)</span>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
+                            </div>
+                        </div>
+                        <div class="melody-lines-list"></div>
+                    </div>
                     
                     <div class="section-live-cadence">
                         <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
@@ -1841,7 +2217,25 @@
                             <button class="btn-mini btn-clear-sec">Clear</button>
                         </div>
                     </div>
-                    <textarea class="section-textarea" spellcheck="false" placeholder="Echoing cadence, fade into the sunrise..."></textarea>
+                    <textarea class="section-textarea" spellcheck="true" placeholder="Echoing cadence, fade into the sunrise..."></textarea>
+
+                    <div class="section-spell-bar">
+                        <div class="spell-report-head">
+                            <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
+                        </div>
+                        <div class="spell-issues-list sec-spell-issues"></div>
+                    </div>
+
+                    <div class="section-melody-panel">
+                        <div class="melody-panel-header">
+                            <span class="melody-panel-title">🎼 OUTRO LINE MELODY (SPEECH PITCH)</span>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                                <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
+                            </div>
+                        </div>
+                        <div class="melody-lines-list"></div>
+                    </div>
                     
                     <div class="section-live-cadence">
                         <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
@@ -1924,7 +2318,7 @@
 </div>
 
 <!-- =====================================================================
-     NEW FEATURE 2: LRC TIMESTAMP RECORDER & EXPORTER MODAL
+     LRC TIMESTAMP RECORDER & EXPORTER MODAL
      ===================================================================== -->
 <div class="lrc-overlay" id="lrcModal">
     <div class="lrc-box">
@@ -2050,6 +2444,8 @@
     let activeSectionBox = document.querySelector('.section-box[data-id="verse1"]');
     let rhymesVisible = true;
     let rhythmsVisible = true;
+    let spellCheckEnabled = true;
+    let melodyModeEnabled = false;
     let currentFilter = { pos: 'all', rhythm: 'all', rime: 'all', query: '' };
 
     const wordGrid = document.getElementById('wordGrid');
@@ -2057,16 +2453,1249 @@
     const activeIndicator = document.getElementById('activeIndicator');
     const toast = document.getElementById('toast');
     const sectionsContainer = document.getElementById('sectionsContainer');
+    const masterLyricsInput = document.getElementById('masterLyricsInput');
+    const masterInterlinearOutput = document.getElementById('masterInterlinearOutput');
+    const masterStatsCounter = document.getElementById('masterStatsCounter');
 
     function showToast(msg) {
         toast.textContent = msg;
         toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 2200);
+        setTimeout(() => { toast.style.display = 'none'; }, 2400);
     }
 
     function escapeHtml(text) {
         return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
+
+    /* =====================================================================
+       ENGLISH SPELLCHECK & CONTEXTUAL PREPOSITION CHECKER ENGINE
+       ===================================================================== */
+    const CORE_ENGLISH_WORDS = (
+        "a about above across act acting action actions active actually add added adding address afraid after afternoon again against age ago agree ahead air all almost alone along already also although always am amazing america american among amount an analog and angel angels anger angle angry animal another answer any anyone anything anyway anywhere apart appear apple april arch arcade arcs are area arena arm arms around arrive arrived arriving art as ash ashes ask asked asking asleep at atmosphere attack attempt attention august author auto autumn avenue avoid awake aware away awesome awful back background bad badly bag balance ball band bang bank bar bare barely bark base based basic basis bass bat battle be beach beam beams bear beat beating beautiful became because become becomes becoming bed been before began begin beginning behind being believe believed below beneath beside besides best bet better between beyond big bike bill billion bird birds bit bite black blade blades blame blank blast blaze blazing bleed bleeding blend blind blindly block blood bloom blow blowing blue blur blurred board boat body bold bolt bomb bond bone bones book boom boot border bore born both bother bottle bottom bought bounce bound boulevard bow box boy boys brain brake brakes branch brand brave break breaking breaks breath breathe breathing breeze brick bridge bridges bright brightly brilliant bring bringing brings broad broke broken brother brought brown brush build building built bullet bullets burn burning burns burnt burst bus bush business busy but buy buying by " +
+        "cab cabin cable cage cake call called calling calls calm came camera camp can canal cancel candle candy cannot can't cap cape capital captain capture car carbon card care careful carefully carry carrying case cash cast castle cat catch catching caught cause caused causes cave cease ceiling celebrate center central century certain certainly chain chains chair challenge chamber chance change changed changes changing channel chaos chapter character charge charming chase chased chases chasing cheap check checked cheer chemical chest chill chills chilled chilly chin choice choose chose chosen chrome chronic circle circles circuit circuits city claim class classic clean clear clearly click client cliff climb climbing clock clocks close closed closely closer closest cloth clothes cloud clouds cloudy club clue coast coat code coffee cold collapse collar collect color colors column combat combine come comes coming command comment common communicate company compare complete completely computer concentrate concern condition confirm connect connection consider consist constant contact contain continue control convert cool copy core corner corners correct cost cotton could couldn't count counter country couple courage course court cover covered covering crack crash crashing crawl crazy create created credit crew crime crimson crisp cross crossing crowd crowded crown cruel cruise cruising crush cry crying crystal cube cup cure curious current currently curve curves custom cut cutting cyber cycle " +
+        "dad daily damage damp dance danced dances dancing danger dangerous dare dark darken darker darkest darkness dash data date daughter dawn day days dead deal dealing dealt dear death debate decade decay december decide decided decision deck declare deep deeper deepest deeply defeat defend define definitely degree delay delete delicate deliver demand demon demons dense deny depart depend depended depending depends depth describe desert deserve design desire desk desperate despite destroy detail details detect determine develop device devil dial diamond diamonds did didn't die died dies difference different difficult digital dim dimension dimensions dinner direct direction directly dirt dirty disappear disaster discover discuss disease disk display distance distant distinct disturb dive diving do dock doctor document does doesn't dog dogs doing dollar done don't door doors dot double doubt down downtown drag dragon drain drama dramatic draw drawing drawn dread dream dreamed dreaming dreams dreamt dress dressed drift drifting drill drink drinking drive driven driver drives driving drop dropped dropping drove drown drowning drug dry duck due dull during dust dusty duty dying dynamic " +
+        "each eager ear early earn earth ease easily east eastern easy eat eating echo echoed echoes echoing edge edges edit edition educate effect effective effort egg eight either elaborate electric electrical electronic element elements elevate eleven else elsewhere email ember embers embrace emerge emotion emotional emphasis employ empty enable enclose encounter encourage end ended ending endless endlessly ends enemy energy engage engine engineer enjoy enough enter entered entering entire entirely entrance entry envelope environment equal equally equip era erase escape escaped escaping especially essential establish estate estimate eternal eternity europe european even evening evenings event events ever every everybody everyone everything everywhere evidence evil exact exactly examine example exceed excellent except exchange excite excited exciting excuse execute exercise exist existence exit expand expect expense expensive experience experiment expert explain explode explore explosion export expose express extend extent extra extreme extremely eye eyes " +
+        "face faced faces facing fact factor fade faded fades fading fail failed failing fails failure faint fair fairly faith fall fallen falling falls false fame familiar family famous fan fancy far fare farm fast faster fastest fat fatal fate father fault favor favorite fear feared fears feather feature february federal feed feeding feel feeling feelings feels feet fell fellow felt female fence festival fetch fever few fiber fiction field fields fierce fifteen fifth fifty fight fighting figure file fill filled filling film filter final finally finance find finding finds fine finger fingers finish finished fire fired fires firm first fish fist fit five fix fixed flag flame flames flash flashed flashes flashing flat flavor flaw flee fleet flesh flew flies flight flip float floating flood floor floors flow flowing flows fluid flush fly flying foam focus focused focusing fog foggy fold folk follow followed following follows fond food fool foolish foot football for forbid force forced forces forecast foreign forest forever forget forgot forgotten form formal format former formerly forth fortune forty forward fought found foundation four fourth fraction frame frames frank free freedom freely freeze freezing freeway freeways french frequency frequent frequently fresh friction friend friendly friends friendship fright frighten from front frost frozen fruit fry fuel full fully fun function fund funny fur furious furniture further future " +
+        "gain galaxy gale gallery game games gang gap garage garden gas gasp gate gates gather gave gaze gazed gazing gear gem general generally generate generation generous gentle gently genuine gesture get gets getting ghost ghosts giant gift girl girls give given gives giving glad glance glare glass glasses gleam gliding glimpse glitter global globe gloom gloomy glory glove glow glowing glows go goal god gods goes going gold golden gone gonna good goodbye goods goose got gotta gotten govern grab grabbed grace grade gradual gradually grain grand grant grasp grass grateful grave gravel gravity gray great greater greatest greatly green greet grey grid grief grin grind grip groan ground group grow growing grown grows growth guard guess guest guide guilt guilty guitar gulf gun guy guys " +
+        "habit had hadn't hail hair half hall hallway halt hammer hand handle handled hands hang hanging happen happened happens happily happy harbor hard hardly harm harmony harsh harvest has hasn't haste hat hate hated hates have haven't having haze hazy he head headed heading heads heal health healthy hear heard hearing heart heartbeat heartbeats hearts heat heaven heavy heel height held hell hello helmet help helped helpful helping helpless hence her here hero heroes hers herself hesitate hid hidden hide hiding high higher highest highway highways hill hills him himself hint hip hire his history hit hitting hold holding holds hole holes holiday hollow home homeless homes honest honestly honey honor hood hook hope hoped hopeful hopeless hopes horizon horizons horn horror horse hospital host hot hotel hour hours house houses hover hovering how however huge human humble humor hundred hung hunger hungry hunt hunting hurry hurt hurting husband hustle hyper " +
+        "i i'd i'll i'm i've ice icy idea ideal identify identity idle if ignore ill illegal illusion image images imagine immediate immediately impact implement imply import importance important impose impossible impress improve impulse in inch incident include including income increase incredible indeed index indicate individual indoor industry inevitable infant infect influence inform information initial initially inject injure inner innocent input inquire insect inside insist inspect inspire install instance instant instead instinct instruct instrument intact intend intense intensity intent intention interact interest interested interesting interior internal international internet interpret interrupt interval intimate into introduce invade invent invest investigate invite involve iron is island isolate issue it it's item items its itself " +
+        "jacket jail jam january jar jaw jazz jeans jet jewel job jobs join joined joining joint joke journey joy judge judgment juice july jump jumped jumping june jungle junior just justice justify " +
+        "keen keep keeping keeps kept key keyboard keys kick kicked kicking kid kids kill killed killing kind kinda kindly kindness king kingdom kiss kissed kisses kissing kit kitchen knee kneel knees knew knife knight knock knocked knocking know knowing known knows " +
+        "label labor lace lack ladder ladies lady laid lake lamb lamp land landed landing lane lanes language lap large largely laser lasers last lasted lasting lastly late lately later latest laugh laughed laughing laughter launch law lawn laws lawyer lay layer layers laying lead leader leading leads leaf league lean leaned leaning leap learn learned learning least leather leave leaves leaving led ledge left leg legal legend legends legs leisure lemon lend length lens less lesson let let's lets letter letters level liberty library license lid lie lied lies life lift lifted lifting light lighted lighter lightest lighting lightly lightning lights like liked likely likes limb limit limited line lines linger link linked lion lip lips liquid list listen listened listening lit literally literature little live lived lively lives living load loaded loading loan local locate location lock locked locking lodge log logic lone lonely long longer longest look looked looking looks loop loose lose loses losing loss lost lot lots loud loudly lounge love loved lovely lover lovers loves loving low lower lowest loyal luck lucky luggage lump lunch lung luxury " +
+        "machine machines mad made magazine magic magical magnet magnetic magnificent maid mail main mainly maintain major majority make maker makes making male mall man manage manager manner many map march margin mark marked market marks marriage married marry mask mass massive master match matches mate material matter mature may maybe mayor me meal mean meaning means meant meanwhile measure meat mechanic mechanical medal media medical medicine medium meet meeting meets melody melt melted melting member members memory memories men mend mental mention menu merchant mercy mere merely merge merit mess message messages metal meter method metric metro mid middle midnight midst might mighty mild mile miles military milk mill million mind minds mine mineral minimal minimum minister minor minority minute minutes miracle mirror mirrors miss missed missing mist misty mix mixed mixture moan mobile mode model moderate modern modest modify moisture moment moments monday money monitor monkey monster month months mood moods moon moonlight moonlit moral more moreover morning mornings mortal most mostly motel mother motion motive motor mount mountain mountains mouse mouth move moved movement moves moving much mud multiple multiply murder muscle museum music musical musician must mustn't mute mutual my myself mystery mysterious " +
+        "nail naive naked name named namely names narrow nation national native natural naturally nature navigate near nearby nearly neat necessary neck need needed needs negative neglect neighbor neither neon neons nerve nerves nervous nest net network neutral never nevertheless new newly news next nice nicely night nightmare nights nine ninety ninth no nobody nod nodded noise noisy none noon nor normal normally north northern nose not note noted notes nothing notice noticed notify notion noun novel november now nowhere nuclear nude number numbers numerous nurse nut " +
+        "oak obey object observe obtain obvious obviously occasion occasional occasionally occupy occur occurred ocean october odd odds of off offend offer offered offering office officer official often oh oil okay old older oldest olive on once one ones ongoing onion online only onto open opened opening openly operate opinion opponent opportunity oppose opposite option or orange orbit order ordinary organ organic orient origin original originally other others otherwise ought our ours ourselves out outcome outdoor outer outfit outlet outline output outside outstanding oven over overall overcome overflow overhead overlap overlook overnight overpass own owned owner ownership oxygen " +
+        "pace pack package packed packet pad page paid pain painful paint painted painting pair palace pale palm pan panel panic pant paper parade parallel parcel pardon parent parents park parked parking part partial partially particle particular particularly partly partner partners parts party pass passed passes passing passion passive past paste pat patch path paths patience patient patrol pattern pause paved pay paying payment peace peaceful peak pearl pedal peek peel peer pen penalty pencil people pepper per perceive percent perception perfect perfectly perform performance perhaps period permanent permission permit persist person personal personality personally perspective persuade pet phase phenomenon philosophy phone photo photograph phrase physical physically piano pick picked picking picture pictures pie piece pieces pierce pig pile pill pillar pillow pilot pin pine pink pioneer pipe pistol pit pitch pity place placed places plain plan plane planes planet planets planned planning plant plants plasma plastic plate platform play played player players playing plays plaza plead pleasant please pleased pleasure plenty plot plow plug plunge plural plus pocket poem poet poetry point pointed pointing points poison pole police policy polish polite political politics poll pollute pollution pond pool poor pop popular population porch port portal portion portrait pose position positive possess possible possibly post pot potato potential pound pour poured pouring powder power powerful practical practice praise pray prayer preach precede precious precise precisely predict prefer pregnant prejudice preliminary premier prepare prepared presence present preserve press pressed pressing pressure presumably pretend pretty prevail prevent previous previously price pride priest primary prime primitive prince princess principal principle print printed prior prison prisoner private privilege prize probable probably problem problems procedure proceed process produce produced producer product production profession professional profile profit program progress project promise promised promises promote prompt proof proper properly property proportion propose protect protection protein protest proud prove proved proven provide provided provides province provision provoke pub public publish pull pulled pulling pulse pulses pump punch punish pupil purchase pure purely purple purpose pursue push pushed pushing put putting puzzle " +
+        "qualify quality quantity quarter queen quest question questions quick quickly quiet quietly quit quite quote " +
+        "rabbit race raced races racing rack radar radial radiant radio radios rage raid rail railroad rain rainbow rained raining rains rainy raise raised raises raising rally ran random range rank rapid rapidly rare rarely rat rate rather ratio raw ray rays reach reached reaches reaching react reaction read reader reading ready real realistic reality realize realized really realm rear reason reasonable reasons rebel recall receive received recent recently reception recipe recognize recommend record recorded recording recover recruit red reduce refer reflect reflected reflection reform refuse regard regardless regime region register regret regular regularly reign reinforce reject relate related relation relationship relative relatively relax release released relevant reliable relief relieve religion religious rely remained remaining remains remark remember reminded remind remote remove render renew rent repair repeat repeated replace replaced reply report represent representative request require rescue research resemble reserve reside resident resign resist resolve resort resource respect respond response responsibility rest restaurant restore restrain restrict result resume retail retain retire retreat return returned returning reveal revealed revenge revenue reverse review revise revive revolution reward rhythm rhythms ribbon rice rich rid ride rider rides ridge riding rifle right rightly rigid rim ring ringing rings riot rip ripe rise risen rises rising risk ritual rival river road roads roam roaming roar roaring roast rob rock rocket rocks rod rode role roll rolled rolling roman romance romantic roof roofs rooftop rooftops room rooms root roots rope rose roses rot rotate rough roughly round route routine row royal rub rubber rude ruin ruined ruins rule ruler rules run runner running runs rural rush rushed rushing rust rusty " +
+        "sacred sad sadly safe safely safety said sail sailing saint sake salad salary sale sales salt same sample sand sandwich sang sank satellite satisfy saturday sauce save saved saves saving saw say saying says scale scan scandal scar scarce scare scared scarf scary scatter scene scenes scent schedule scheme scholar school science scientific scientist scissors scope score scorn scout scramble scrap scratch scream screamed screaming screen screens screw script scroll scrub sea seal search searched searching season seasons seat second secondary seconds secret secrets section sections sector secure security see seeing seek seeking seem seemed seems seen segment seize seldom select selection self sell selling send sending sends senior sense senses sensitive sent sentence separate separated sequence series serious seriously servant serve served service session set sets setting settle settled seven seventeen seventh seventy several severe sew sex shade shades shadow shadows shake shaken shaking shall shallow shame shape shaped shapes share shared sharp sharply shatter shattered shave she shed sheep sheer sheet sheets shelf shell shelter shield shift shifted shifting shine shines shining shiny ship ships shirt shock shocked shoe shoes shoot shooting shop shore short shortly shot shots should shouldn't shoulder shoulders shout shouted shouting shove show showed shown shows shower shrink shut shutting shy sick side sides sidewalk sigh sighed sight sights sign signal signals signature silence silent silently silk silly silver similar simple simply sin since sincere sing singer singing single sink sinking sins sip sir sister sit site sites sitting situate situation six sixteen sixth sixty size skate sketch ski skill skills skin skip skirt skull sky skyline skylines slab slam slammed slap slash slave sleep sleeping sleeve slice slick slide sliding slight slightly slim slip slipped slipping slope slot slow slowed slower slowly slum small smart smash smashed smell smile smiled smiles smiling smoke smokes smoking smooth smoothly snake snap snapped snatch sneak sneaker sniff snow soaked soap soar soaring social society sock soda soft softly software soil solar sold soldier sole solely solid solution solve solved some somebody somehow someone something sometimes somewhat somewhere son song songs soon soothe sophisticated sore sorrow sorry sort sought soul souls sound sounded sounding sounds soup source south southern space spaces spade span spare spark sparks sparkle speak speaker speaking speaks special species specific specifically specify spectacle speech speed speeding spell spelled spelling spend spending spent sphere spice spider spill spin spinning spirit spirits spite splash split spoil spoke spoken sponsor spoon sport sports spot spots spray spread spring springs sprint spy squad square squeeze stable stack stadium staff stage stages stain stair stairs stake stale stalk stall stamp stand standard standing stands star stare stared stares staring stars start started starting starts starve state stated statement station status stay stayed staying stays steady steal stealing steam steel steep steer stem step stepped steps stereo stereos stick sticking stiff still sting stink stir stock stomach stone stones stood stool stoop stop stopped stopping store stored stores storm storms stormy story stove straight strain strand strange stranger strangers strap strategy straw stray streak stream streams street streetlights streets strength stress stretch strict strictly strike striking string strings strip stripe stripes strive stroke strong stronger strongest strongly struck structure struggle stuck student studio study stuff stumble stump stun stunning stupid style subject submit subsequent substance substantial substitute subtle suburb succeed success successful such suck sudden suddenly suffer sufficient sugar suggest suit suitable suite sulfur sum summary summer summit sun sunday sunlight sunlit sunny sunrise sunset sunshine super superb superior supermarket supervise supper supply support suppose supposed supreme sure surely surface surge surging surgical surprise surprised surprising surrender surround survey survive suspect suspend sustain swallow swamp swan swap swarm sway swear sweat sweater sweep sweeping sweet swell swept swift swiftly swim swimming swing swinging switch sword swore sworn symbol sympathetic sympathy symptom sync synth synthesizer synthesizers synths system systems " +
+        "table tables tablet tackle tag tail taillight taillights take taken takes taking tale talent talk talked talking tall tame tan tank tap tape tapes target task taste taught tax taxi tea teach teacher teaching team tear tearing tears tease technical technique technology teen teenager teenagers teeth telephone television tell telling tells temper temperature temple temporary tempt ten tend tendency tender tennis tense tent tenth term terms terrible terribly territory terror test text texture than thank thanks that that's the theater theatre thee their theirs them theme themes themselves then theory therapy there there's therefore these they they'd they'll they're they've thick thief thigh thin thing things think thinking thinks third thirst thirsty thirteen thirty this thorn thorough thoroughly those though thought thoughts thousand thread threat threaten three threshold threw thrill thrilling throat throne through throughout throw throwing thrown thrust thumb thunder Thursday thus ticket tide tie tied tight tightly till tilt timber time timeless times timing tin tiny tip tire tired tissue title to toast tobacco today toe together toilet token told tolerate toll tomato tomorrow ton tone tones tongue tonight too took tool tools tooth top topic torch tore torn torture toss total totally touch touched touches touching tough tour tourist toward towards towel tower towers town toy trace track tracks trade tradition traditional traffic tragedy trail trails train trained training trait transfer transform transit translate transmit transparent transport trap trapped trash travel traveled traveling tray tread treasure treat treaty tree trees tremble trembling trend trial triangle tribe trick tricks tried tries trigger trim trip triple triumph trivial troop trouble truck true truly trunk trust truth try trying tube tuck tuesday tug tumble tune tuned tunes tunnel turn turned turning turns turtle twelve twenty twice twilight twin twins twist twisted two type typical typically tyre " +
+        "ugly ultimate ultimately umbrella unable unaware uncle under undergo underground underneath understand understanding understood undertake undo uneasy unexpected unfortunately uniform union unique unit unite united universal universe university unknown unless unlike unlikely unlimited unload unlock unnecessary unpleasant until unto unusual up update upgrade uphold upon upper upset upside upstairs urban urge urgent us usage use used useful user uses using usual usually utility utter utterly " +
+        "vacant vacation vacuum vague vain valid valley valuable value values van vanish vanished vanishing vanity vapor variety various vary vast vault vector vegetable vehicle veil vein velvet vendor venture venue verb verbal verdict verify version versus vertical very vessel vest veteran via viable vibrant vibrate vibration vice victim victory video view viewer views vigor village villain vine vintage vinyl violate violence violent violet violin virtual virtue virus visible vision visit visitor visual vital vivid vocal voice voices void voltage volume voluntary volunteer vote vow vowel voyage " +
+        "wage wages wagon waist wait waited waiting wake waken waking walk walked walking wall walls wallet wander wandered wandering wanna want wanted wanting wants war ward ware warm warmth warn warning warrant warrior wash washed washing waste watch watched watches watching water waterfall waterproof wave waved waves waving wax way ways we we'd we'll we're we've weak weaken weakness wealth wealthy weapon weapons wear wearing weary weather weave web wedding wednesday weed week weekend weekends weekly weep weeping weigh weight weird welcome welfare well went were weren't west western wet whale what what's whatever wheat wheel wheels when whenever where whereas whereby wherever whether which while whip whisper whispered whispering whistle white who whoever whole wholly whom whose why wicked wide widely widen wider widespread widow width wife wild wildly will willing willingness willow win wind winding window windows winds windy wine wing wings wink winner winter wipe wiped wire wires wisdom wise wish wished wishes wit witch with withdraw within without witness wolf woman women won won't wonder wondered wonderful wondering wood wooden woods wool word words wore work worked worker workers working works workshop world worlds worm worn worry worrying worse worship worst worth worthy would wouldn't wound wrap wrapped wrath wreck wreckage wrist write writer writers writes writing written wrong wrote " +
+        "yard yawn yeah year yearly years yell yelled yelling yellow yes yesterday yet yield you you'd you'll you're you've young younger youngest your yours yourself yourselves youth " +
+        "zeal zero zip zone zoned zones zoom zooming"
+    ).split(/\s+/);
+
+    const ENGLISH_DICT = new Set(CORE_ENGLISH_WORDS);
+    const USER_IGNORED_WORDS = new Set();
+
+    function hydrateDictionaryFromStudio() {
+        const studioWords = Cadence.getAllWords ? Cadence.getAllWords() : [];
+        studioWords.forEach(item => {
+            if (item && item.word) {
+                ENGLISH_DICT.add(item.word.toLowerCase());
+            }
+        });
+    }
+
+    const COMMON_TYPO_MAP = {
+        "teh": "the",
+        "adn": "and",
+        "nad": "and",
+        "midnite": "midnight",
+        "midnght": "midnight",
+        "midnigt": "midnight",
+        "nite": "night",
+        "tonite": "tonight",
+        "nigt": "night",
+        "nigth": "night",
+        "lighs": "lights",
+        "ligths": "lights",
+        "ligt": "light",
+        "neons": "neon",
+        "neoon": "neon",
+        "recieve": "receive",
+        "recieved": "received",
+        "seperate": "separate",
+        "untill": "until",
+        "tommorow": "tomorrow",
+        "tomorow": "tomorrow",
+        "rythm": "rhythm",
+        "rithm": "rhythm",
+        "rythms": "rhythms",
+        "becuase": "because",
+        "beacuse": "because",
+        "beleive": "believe",
+        "definately": "definitely",
+        "occured": "occurred",
+        "realy": "really",
+        "throguh": "through",
+        "throug": "through",
+        "shaddow": "shadow",
+        "shaddows": "shadows",
+        "hiway": "highway",
+        "hihgway": "highway",
+        "forver": "forever",
+        "forevr": "forever",
+        "alwasy": "always",
+        "alwyas": "always",
+        "streats": "streets",
+        "stret": "street",
+        "drving": "driving",
+        "driveing": "driving",
+        "shinning": "shining",
+        "shineing": "shining",
+        "runing": "running",
+        "chace": "chase",
+        "chaceing": "chasing",
+        "arcde": "arcade",
+        "memmories": "memories",
+        "memorys": "memories",
+        "silhoutte": "silhouette",
+        "sillhouette": "silhouette",
+        "horizn": "horizon",
+        "lasre": "laser",
+        "syntheziser": "synthesizer",
+        "syntesizer": "synthesizer",
+        "freway": "freeway",
+        "bulevard": "boulevard",
+        "elctric": "electric",
+        "gloden": "golden",
+        "silnce": "silence",
+        "slience": "silence",
+        "alot": "a lot",
+        "wich": "which",
+        "whith": "with",
+        "wiht": "with",
+        "form": "form",
+        "trough": "through",
+        "fadding": "fading",
+        "fadeing": "fading",
+        "burnning": "burning",
+        "staringg": "staring",
+        "chorme": "chrome",
+        "crome": "chrome",
+        "lazers": "lasers",
+        "driftingg": "drifting",
+        "dreamingg": "dreaming",
+        "lonley": "lonely",
+        "alon": "alone",
+        "alonw": "alone",
+        "togather": "together",
+        "togehter": "together",
+        "wher": "where",
+        "whre": "where",
+        "waht": "what",
+        "htat": "that",
+        "taht": "that",
+        "thsi": "this",
+        "whit": "with",
+        "youre": "you're",
+        "dont": "don't",
+        "cant": "can't",
+        "wont": "won't",
+        "didnt": "didn't",
+        "isnt": "isn't",
+        "arent": "aren't",
+        "wasnt": "wasn't",
+        "werent": "weren't",
+        "im": "I'm",
+        "ive": "I've"
+    };
+
+    function isKnownEnglishWord(rawWord) {
+        const cleaned = rawWord.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
+        if (!cleaned) return true;
+        if (/^\d+(st|nd|rd|th|s)?$/i.test(cleaned)) return true;
+
+        const lower = cleaned.toLowerCase();
+        if (USER_IGNORED_WORDS.has(lower)) return true;
+        if (COMMON_TYPO_MAP[lower] && lower !== "form") return false;
+        if (ENGLISH_DICT.has(lower)) return true;
+
+        // Possessive 's or s'
+        if (lower.endsWith("'s") || lower.endsWith("’s")) {
+            const base = lower.slice(0, -2);
+            if (ENGLISH_DICT.has(base)) return true;
+        }
+        if (lower.endsWith("s'")) {
+            const base = lower.slice(0, -1);
+            if (ENGLISH_DICT.has(base)) return true;
+        }
+
+        // Hyphenated compound words
+        if (lower.includes('-')) {
+            const parts = lower.split('-').filter(Boolean);
+            if (parts.length > 1 && parts.every(p => isKnownEnglishWord(p))) return true;
+        }
+
+        // Regular English inflections
+        if (lower.endsWith('ies') && lower.length > 4 && ENGLISH_DICT.has(lower.slice(0, -3) + 'y')) return true;
+        if (lower.endsWith('ied') && lower.length > 4 && ENGLISH_DICT.has(lower.slice(0, -3) + 'y')) return true;
+        if (lower.endsWith('es') && lower.length > 3 && ENGLISH_DICT.has(lower.slice(0, -2))) return true;
+        if (lower.endsWith('s') && lower.length > 2 && ENGLISH_DICT.has(lower.slice(0, -1))) return true;
+        if (lower.endsWith('ed') && lower.length > 3) {
+            const stem = lower.slice(0, -2);
+            if (ENGLISH_DICT.has(stem) || ENGLISH_DICT.has(stem + 'e')) return true;
+            if (stem.length > 2 && stem[stem.length - 1] === stem[stem.length - 2] && ENGLISH_DICT.has(stem.slice(0, -1))) return true;
+        }
+        if (lower.endsWith('ing') && lower.length > 4) {
+            const stem = lower.slice(0, -3);
+            if (ENGLISH_DICT.has(stem) || ENGLISH_DICT.has(stem + 'e')) return true;
+            if (stem.length > 2 && stem[stem.length - 1] === stem[stem.length - 2] && ENGLISH_DICT.has(stem.slice(0, -1))) return true;
+        }
+        if (lower.endsWith('er') && lower.length > 3) {
+            const stem = lower.slice(0, -2);
+            if (ENGLISH_DICT.has(stem) || ENGLISH_DICT.has(stem + 'e')) return true;
+        }
+        if (lower.endsWith('est') && lower.length > 4) {
+            const stem = lower.slice(0, -3);
+            if (ENGLISH_DICT.has(stem) || ENGLISH_DICT.has(stem + 'e')) return true;
+        }
+        if (lower.endsWith('ly') && lower.length > 3) {
+            const stem = lower.slice(0, -2);
+            if (ENGLISH_DICT.has(stem) || ENGLISH_DICT.has(stem + 'e')) return true;
+            if (lower.endsWith('ily') && ENGLISH_DICT.has(lower.slice(0, -3) + 'y')) return true;
+        }
+        if (lower.endsWith('ness') && lower.length > 5 && ENGLISH_DICT.has(lower.slice(0, -4))) return true;
+        if (lower.endsWith('less') && lower.length > 5 && ENGLISH_DICT.has(lower.slice(0, -4))) return true;
+        if (lower.endsWith('ful') && lower.length > 4 && ENGLISH_DICT.has(lower.slice(0, -3))) return true;
+
+        return false;
+    }
+
+    function levenshteinDistance(a, b) {
+        const m = a.length, n = b.length;
+        if (Math.abs(m - n) > 3) return 99;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+            for (let j = 1; j <= n; j++) {
+                const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                dp[i][j] = Math.min(
+                    dp[i - 1][j] + 1,
+                    dp[i][j - 1] + 1,
+                    dp[i - 1][j - 1] + cost
+                );
+            }
+        }
+        return dp[m][n];
+    }
+
+    function getSpellingSuggestions(word) {
+        const lower = word.toLowerCase().replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '');
+        if (!lower) return [];
+        if (COMMON_TYPO_MAP[lower] && lower !== "form") {
+            return [COMMON_TYPO_MAP[lower]];
+        }
+        const candidates = [];
+        const len = lower.length;
+        ENGLISH_DICT.forEach(dictWord => {
+            if (Math.abs(dictWord.length - len) <= 2) {
+                const dist = levenshteinDistance(lower, dictWord);
+                if (dist <= 2) {
+                    candidates.push({ word: dictWord, dist });
+                }
+            }
+        });
+        candidates.sort((a, b) => a.dist - b.dist || a.word.localeCompare(b.word));
+        return candidates.slice(0, 3).map(c => c.word);
+    }
+
+    function preserveCase(original, replacement) {
+        if (!original || !replacement) return replacement;
+        if (original === original.toUpperCase() && original.length > 1) {
+            return replacement.toUpperCase();
+        }
+        if (original[0] === original[0].toUpperCase() && original[0] !== original[0].toLowerCase()) {
+            return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+        }
+        return replacement;
+    }
+
+    function analyzeEnglishText(rawText) {
+        hydrateDictionaryFromStudio();
+        const issues = [];
+        const lines = String(rawText || '').split('\n');
+
+        const ON_SURFACE_NOUNS = new Set([
+            'highway', 'highways', 'freeway', 'freeways', 'expressway', 'interstate',
+            'overpass', 'road', 'roads', 'boulevard', 'avenue', 'roof', 'rooftop',
+            'floor', 'screen', 'screens', 'radio', 'radios', 'horizon', 'stage',
+            'fire', 'foot', 'board', 'coast', 'island', 'edge'
+        ]);
+        const IN_ENCLOSED_OR_MEDIUM_NOUNS = new Set([
+            'car', 'cab', 'taxi', 'vehicle', 'dark', 'darkness', 'shadow', 'shadows',
+            'rain', 'fog', 'haze', 'mist', 'sky', 'air', 'distance', 'mirror', 'mirrors',
+            'dream', 'dreams', 'memory', 'memories', 'silence', 'twilight', 'neon',
+            'city', 'town', 'world', 'room', 'citylights', 'orbit', 'motion', 'love', 'vain'
+        ]);
+        const WEEKDAYS = new Set(['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']);
+        const MONTHS_SEASONS = new Set([
+            'january', 'february', 'march', 'april', 'may', 'june', 'july',
+            'august', 'september', 'october', 'november', 'december',
+            'summer', 'winter', 'spring', 'autumn', 'fall'
+        ]);
+        const AT_TIME_NOUNS = new Set(['midnight', 'noon', 'dawn', 'dusk', 'sunrise', 'sunset']);
+        const IN_DAYPART_NOUNS = new Set(['morning', 'afternoon', 'evening']);
+
+        lines.forEach((lineStr, lineIdx) => {
+            const trimmed = lineStr.trim();
+            if (!trimmed || /^\[[^\]]*\]$/.test(trimmed)) return;
+
+            const tokens = [];
+            const regex = /\S+/g;
+            let m;
+            let wordIdx = 0;
+            while ((m = regex.exec(lineStr)) !== null) {
+                const raw = m[0];
+                const clean = raw.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
+                tokens.push({
+                    raw,
+                    clean,
+                    lower: clean.toLowerCase(),
+                    wordIdx: wordIdx++,
+                    charStart: m.index,
+                    charEnd: m.index + raw.length
+                });
+            }
+
+            tokens.forEach((tok, i) => {
+                if (!tok.clean) return;
+
+                // 1. Standalone lowercase "i"
+                if (tok.clean === 'i') {
+                    issues.push({
+                        type: 'spell',
+                        lineIdx,
+                        wordIdx: tok.wordIdx,
+                        raw: tok.raw,
+                        clean: tok.clean,
+                        phrase: tok.clean,
+                        suggestions: ['I'],
+                        reason: 'Pronoun "I" should be capitalized in English.'
+                    });
+                    return;
+                }
+
+                // 2. Spelling check
+                if (!isKnownEnglishWord(tok.clean)) {
+                    const suggs = getSpellingSuggestions(tok.clean).map(s => preserveCase(tok.clean, s));
+                    issues.push({
+                        type: 'spell',
+                        lineIdx,
+                        wordIdx: tok.wordIdx,
+                        raw: tok.raw,
+                        clean: tok.clean,
+                        phrase: tok.clean,
+                        suggestions: suggs,
+                        reason: suggs.length ? `Possible spelling error: "${tok.clean}"` : `Unknown English word: "${tok.clean}"`
+                    });
+                }
+
+                // 3. Repeated adjacent word (e.g. "in in", "the the")
+                if (i > 0 && tok.lower === tokens[i - 1].lower && tok.lower.length > 0 && !['la', 'na', 'ha', 'oh', 'hey', 'yeah', 'no', 'go'].includes(tok.lower)) {
+                    issues.push({
+                        type: 'prep',
+                        lineIdx,
+                        wordIdx: tok.wordIdx,
+                        raw: tok.raw,
+                        clean: tok.clean,
+                        phrase: `${tokens[i - 1].clean} ${tok.clean}`,
+                        suggestions: [tokens[i - 1].clean],
+                        replaceSpanTokens: [i - 1, i],
+                        reason: `Repeated word "${tok.clean}"`
+                    });
+                }
+
+                // 4. Contextual Preposition & Article Checking ("in", "on", "at", "to", "from", "with", "a/an")
+                const w = tok.lower;
+                const next1 = tokens[i + 1] ? tokens[i + 1].lower : '';
+                const next2 = tokens[i + 2] ? tokens[i + 2].lower : '';
+                const next3 = tokens[i + 3] ? tokens[i + 3].lower : '';
+                const prev1 = tokens[i - 1] ? tokens[i - 1].lower : '';
+
+                // Article a / an check
+                if (w === 'a' && next1) {
+                    const vowelStart = /^[aeiou]/i.test(next1);
+                    const consonantSoundExceptions = /^(one|once|use|used|user|usual|usually|unit|united|unique|universal|universe|university|euro|european)/i.test(next1);
+                    const silentH = /^(hour|hours|honest|honestly|honor|heir)/i.test(next1);
+                    if ((vowelStart && !consonantSoundExceptions) || silentH) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `${tok.clean} ${tokens[i + 1].clean}`,
+                            suggestions: [preserveCase(tok.clean, 'an')],
+                            reason: `Use "an" before vowel sound ("${tokens[i + 1].clean}")`
+                        });
+                    }
+                } else if (w === 'an' && next1) {
+                    const vowelStart = /^[aeiou]/i.test(next1);
+                    const consonantSoundExceptions = /^(one|once|use|used|user|usual|usually|unit|united|unique|universal|universe|university|euro|european)/i.test(next1);
+                    const silentH = /^(hour|hours|honest|honestly|honor|heir)/i.test(next1);
+                    if ((!vowelStart && !silentH) || consonantSoundExceptions) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `${tok.clean} ${tokens[i + 1].clean}`,
+                            suggestions: [preserveCase(tok.clean, 'a')],
+                            reason: `Use "a" before consonant sound ("${tokens[i + 1].clean}")`
+                        });
+                    }
+                }
+
+                // Preposition "in" / "on" / "at" context checks
+                if (w === 'in' || w === 'on' || w === 'at') {
+                    const targetNoun = (next1 === 'the' || next1 === 'my' || next1 === 'our' || next1 === 'your' || next1 === 'a' || next1 === 'this')
+                        ? next2
+                        : next1;
+                    const hasDeterminer = (targetNoun === next2);
+                    const ctxSnippet = hasDeterminer
+                        ? `${tok.clean} ${tokens[i + 1].clean} ${tokens[i + 2].clean}`
+                        : (next1 ? `${tok.clean} ${tokens[i + 1].clean}` : tok.clean);
+
+                    // Dayparts: "in the morning/afternoon/evening"
+                    if ((w === 'on' || w === 'at') && next1 === 'the' && IN_DAYPART_NOUNS.has(next2)) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: ctxSnippet,
+                            suggestions: [preserveCase(tok.clean, 'in')],
+                            reason: `Time of day takes "in" ("in the ${next2}")`
+                        });
+                    }
+
+                    // "at night" / "in the night" vs erroneous "on night" / "on the night"
+                    if (w === 'on' && next1 === 'night') {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: ctxSnippet,
+                            suggestions: [preserveCase(tok.clean, 'at'), preserveCase(tok.clean, 'in')],
+                            reason: `Use "at night" (not "on night")`
+                        });
+                    } else if (w === 'on' && next1 === 'the' && next2 === 'night' && next3 !== 'of' && next3 !== 'before' && next3 !== 'after' && next3 !== 'we' && next3 !== 'that') {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: ctxSnippet,
+                            suggestions: [preserveCase(tok.clean, 'in'), preserveCase(tok.clean, 'at')],
+                            reason: `General nighttime usually takes "in the night" or "at night"`
+                        });
+                    }
+
+                    // "at midnight / dawn / dusk / noon / sunrise / sunset" vs "in/on midnight"
+                    if ((w === 'in' || w === 'on') && AT_TIME_NOUNS.has(next1)) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: ctxSnippet,
+                            suggestions: [preserveCase(tok.clean, 'at')],
+                            reason: `Exact time point "${next1}" normally takes "at ${next1}"`
+                        });
+                    }
+
+                    // Weekdays: "on Monday..Sunday"
+                    if ((w === 'in' || w === 'at') && WEEKDAYS.has(next1)) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: ctxSnippet,
+                            suggestions: [preserveCase(tok.clean, 'on')],
+                            reason: `Days of the week take "on" ("on ${tokens[i + 1].clean}")`
+                        });
+                    }
+
+                    // Months / Seasons / Years (e.g. 1984): "in ..."
+                    if ((w === 'on' || w === 'at') && (MONTHS_SEASONS.has(next1) || /^(19|20)\d{2}$/.test(next1))) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: ctxSnippet,
+                            suggestions: [preserveCase(tok.clean, 'in')],
+                            reason: `Months, seasons, and years take "in" ("in ${tokens[i + 1].clean}")`
+                        });
+                    }
+
+                    // Surfaces, roads & media: "in highway" -> "on highway"
+                    if (w === 'in' && targetNoun && ON_SURFACE_NOUNS.has(targetNoun)) {
+                        // Allow "in front", "in line", "in time" (handled by exclusion), "in the mirror" (not in set)
+                        // Special case: "in the way" (blocking) vs "on the way" (en route) are both valid, so 'way' is not in set.
+                        // Special case: "in the fire" vs "on fire" -> only flag "in fire" without determiner
+                        if (targetNoun === 'fire' && hasDeterminer) {
+                            // "in the fire" is valid
+                        } else {
+                            issues.push({
+                                type: 'prep',
+                                lineIdx,
+                                wordIdx: tok.wordIdx,
+                                raw: tok.raw,
+                                clean: tok.clean,
+                                phrase: ctxSnippet,
+                                suggestions: [preserveCase(tok.clean, 'on')],
+                                reason: `"${targetNoun}" typically uses "on" (e.g. "on ${hasDeterminer ? tokens[i + 1].clean + ' ' : ''}${targetNoun}")`
+                            });
+                        }
+                    }
+
+                    // Enclosed/atmospheric nouns: "on the dark/rain/car/sky/dreams/silence" -> "in"
+                    if (w === 'on' && targetNoun && IN_ENCLOSED_OR_MEDIUM_NOUNS.has(targetNoun)) {
+                        // Exception: "on the air" (broadcasting) is valid! Only flag "on air" if not broadcast? Actually "on the air" is common, so skip 'air' when determiner is 'the'.
+                        if (targetNoun === 'air' && next1 === 'the') {
+                            // valid idiom "on the air"
+                        } else if (targetNoun === 'neon' && prev1 === 'glow') {
+                            // skip
+                        } else {
+                            issues.push({
+                                type: 'prep',
+                                lineIdx,
+                                wordIdx: tok.wordIdx,
+                                raw: tok.raw,
+                                clean: tok.clean,
+                                phrase: ctxSnippet,
+                                suggestions: [preserveCase(tok.clean, 'in')],
+                                reason: `"${targetNoun}" normally takes "in" (e.g. "in ${hasDeterminer ? tokens[i + 1].clean + ' ' : ''}${targetNoun}")`
+                            });
+                        }
+                    }
+
+                    // Fixed phrases: "on front of" -> "in front of", "in top of" -> "on top of", "at the middle of" -> "in the middle of"
+                    if (w === 'on' && next1 === 'front' && next2 === 'of') {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `on front of`,
+                            suggestions: [preserveCase(tok.clean, 'in')],
+                            reason: `Fixed phrase is "in front of"`
+                        });
+                    }
+                    if (w === 'in' && next1 === 'top' && next2 === 'of') {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `in top of`,
+                            suggestions: [preserveCase(tok.clean, 'on')],
+                            reason: `Fixed phrase is "on top of"`
+                        });
+                    }
+                    if (w === 'at' && next1 === 'the' && next2 === 'middle') {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `at the middle`,
+                            suggestions: [preserveCase(tok.clean, 'in')],
+                            reason: `Fixed phrase is "in the middle"`
+                        });
+                    }
+                    if (w === 'on' && next1 === 'my' && next2 === 'opinion') {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `on my opinion`,
+                            suggestions: [preserveCase(tok.clean, 'in')],
+                            reason: `Fixed phrase is "in my opinion"`
+                        });
+                    }
+
+                    // Verb/Adjective + Preposition collocations (check prev1)
+                    if ((prev1 === 'listen' || prev1 === 'listening' || prev1 === 'listened') && (w === 'in' || w === 'on' || w === 'at')) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `${prev1} ${tok.clean}`,
+                            suggestions: ['to'],
+                            reason: `"${prev1}" takes preposition "to" ("${prev1} to")`
+                        });
+                    }
+                    if ((prev1 === 'depend' || prev1 === 'depends' || prev1 === 'depending' || prev1 === 'rely' || prev1 === 'focus' || prev1 === 'focused') && (w === 'in' || w === 'at')) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `${prev1} ${tok.clean}`,
+                            suggestions: ['on'],
+                            reason: `"${prev1}" takes preposition "on" ("${prev1} on")`
+                        });
+                    }
+                    if ((prev1 === 'believe' || prev1 === 'believed' || prev1 === 'interested') && w === 'on') {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `${prev1} ${tok.clean}`,
+                            suggestions: ['in'],
+                            reason: `"${prev1}" takes preposition "in" ("${prev1} in")`
+                        });
+                    }
+                    if ((prev1 === 'good' || prev1 === 'bad') && w === 'in' && next1 !== 'the' && next1 !== 'a' && next1 !== 'bed' && next1 !== 'time') {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `${prev1} in ${next1}`,
+                            suggestions: ['at'],
+                            reason: `Skill/ability uses "${prev1} at" (e.g. "${prev1} at ${next1}")`
+                        });
+                    }
+                    if ((prev1 === 'stare' || prev1 === 'staring' || prev1 === 'stared') && (w === 'in' || w === 'on')) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `${prev1} ${tok.clean}`,
+                            suggestions: ['at'],
+                            reason: `"${prev1}" normally takes "at" ("${prev1} at")`
+                        });
+                    }
+                    if (prev1 === 'welcome' && (w === 'in' || w === 'on')) {
+                        issues.push({
+                            type: 'prep',
+                            lineIdx,
+                            wordIdx: tok.wordIdx,
+                            raw: tok.raw,
+                            clean: tok.clean,
+                            phrase: `welcome ${tok.clean}`,
+                            suggestions: ['to'],
+                            reason: `Use "welcome to"`
+                        });
+                    }
+                }
+
+                // Other preposition mistakes: "arrive to", "married with", "afraid from"
+                if (w === 'to' && (prev1 === 'arrive' || prev1 === 'arrived' || prev1 === 'arriving')) {
+                    issues.push({
+                        type: 'prep',
+                        lineIdx,
+                        wordIdx: tok.wordIdx,
+                        raw: tok.raw,
+                        clean: tok.clean,
+                        phrase: `${prev1} to`,
+                        suggestions: ['at', 'in'],
+                        reason: `"${prev1}" uses "at" or "in" (not "to")`
+                    });
+                }
+                if (w === 'with' && prev1 === 'married') {
+                    issues.push({
+                        type: 'prep',
+                        lineIdx,
+                        wordIdx: tok.wordIdx,
+                        raw: tok.raw,
+                        clean: tok.clean,
+                        phrase: `married with`,
+                        suggestions: ['to'],
+                        reason: `Use "married to"`
+                    });
+                }
+                if (w === 'from' && prev1 === 'afraid') {
+                    issues.push({
+                        type: 'prep',
+                        lineIdx,
+                        wordIdx: tok.wordIdx,
+                        raw: tok.raw,
+                        clean: tok.clean,
+                        phrase: `afraid from`,
+                        suggestions: ['of'],
+                        reason: `Use "afraid of"`
+                    });
+                }
+            });
+        });
+
+        return issues;
+    }
+
+    function applySpellFix(textarea, issue, replacement) {
+        const lines = textarea.value.split('\n');
+        const lineStr = lines[issue.lineIdx];
+        if (typeof lineStr !== 'string') return;
+
+        const matches = [...lineStr.matchAll(/\S+/g)];
+        if (issue.replaceSpanTokens) {
+            const [idxA, idxB] = issue.replaceSpanTokens;
+            if (matches[idxA] && matches[idxB]) {
+                const start = matches[idxA].index;
+                const end = matches[idxB].index + matches[idxB][0].length;
+                lines[issue.lineIdx] = lineStr.slice(0, start) + replacement + lineStr.slice(end);
+            }
+        } else {
+            const targetMatch = matches[issue.wordIdx];
+            if (!targetMatch) return;
+            const origRaw = targetMatch[0];
+            const leading = (origRaw.match(/^[^a-zA-Z0-9']+/) || [''])[0];
+            const trailing = (origRaw.match(/[^a-zA-Z0-9']+$/) || [''])[0];
+            const newToken = leading + replacement + trailing;
+            const start = targetMatch.index;
+            const end = start + origRaw.length;
+            lines[issue.lineIdx] = lineStr.slice(0, start) + newToken + lineStr.slice(end);
+        }
+
+        textarea.value = lines.join('\n');
+        textarea.dispatchEvent(new Event('input', { bubbles: true }));
+        showToast(`Fixed "${issue.phrase}" → "${replacement}"`);
+    }
+
+    function renderSpellDiagnostics(textarea, summaryElem, listElem, interlinearContainer) {
+        if (!spellCheckEnabled) {
+            if (interlinearContainer) {
+                interlinearContainer.querySelectorAll('.word-unit').forEach(el => {
+                    el.classList.remove('spell-err', 'prep-err');
+                    el.removeAttribute('title');
+                });
+            }
+            return;
+        }
+
+        const issues = analyzeEnglishText(textarea.value);
+        listElem.innerHTML = '';
+
+        const spellCount = issues.filter(i => i.type === 'spell').length;
+        const prepCount = issues.filter(i => i.type === 'prep').length;
+
+        if (issues.length === 0) {
+            summaryElem.innerHTML = `<span style="color:#00ff88;">✅ Spell &amp; Context Prepositions OK (0 issues)</span>`;
+        } else {
+            summaryElem.innerHTML = `<span style="color:#ffbe0b;">⚠️ Found ${spellCount} spelling &amp; ${prepCount} preposition/context note(s):</span>`;
+            issues.forEach(issue => {
+                const chip = document.createElement('div');
+                chip.className = `spell-issue-chip ${issue.type === 'prep' ? 'prep-issue' : ''}`;
+
+                const icon = issue.type === 'prep' ? '🟡' : '🔴';
+                const label = document.createElement('span');
+                label.innerHTML = `${icon} <b>"${escapeHtml(issue.phrase)}"</b> — ${escapeHtml(issue.reason)}`;
+                chip.appendChild(label);
+
+                if (issue.suggestions && issue.suggestions.length > 0) {
+                    issue.suggestions.forEach(sugg => {
+                        const fixBtn = document.createElement('button');
+                        fixBtn.className = 'spell-fix-btn';
+                        fixBtn.textContent = `→ ${sugg}`;
+                        fixBtn.title = `Replace with "${sugg}"`;
+                        fixBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            applySpellFix(textarea, issue, sugg);
+                        });
+                        chip.appendChild(fixBtn);
+                    });
+                }
+
+                if (issue.type === 'spell') {
+                    const ignBtn = document.createElement('button');
+                    ignBtn.className = 'spell-ignore-btn';
+                    ignBtn.textContent = '+ Dict';
+                    ignBtn.title = `Add "${issue.clean}" to custom dictionary`;
+                    ignBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        USER_IGNORED_WORDS.add(issue.clean.toLowerCase());
+                        runAllSpellChecks();
+                        showToast(`Added "${issue.clean}" to dictionary`);
+                    });
+                    chip.appendChild(ignBtn);
+                }
+
+                listElem.appendChild(chip);
+            });
+        }
+
+        // Highlight matching words inside interlinear breakdown
+        if (interlinearContainer) {
+            const lineDivs = interlinearContainer.querySelectorAll('.interlinear-line');
+            lineDivs.forEach(ld => {
+                ld.querySelectorAll('.word-unit').forEach(wu => {
+                    wu.classList.remove('spell-err', 'prep-err');
+                    wu.removeAttribute('title');
+                });
+            });
+
+            const nonHeaderLines = [];
+            textarea.value.split('\n').forEach((l, idx) => {
+                const tr = l.trim();
+                if (tr && !/^\[[^\]]*\]$/.test(tr)) {
+                    nonHeaderLines.push(idx);
+                }
+            });
+
+            issues.forEach(issue => {
+                const visibleLinePos = nonHeaderLines.indexOf(issue.lineIdx);
+                // Fallback: try direct lineIdx if lineDivs includes headers
+                const targetLineDiv = lineDivs[visibleLinePos] || lineDivs[issue.lineIdx];
+                if (!targetLineDiv) return;
+                const wordUnits = targetLineDiv.querySelectorAll('.word-unit');
+                const unit = wordUnits[issue.wordIdx];
+                if (unit) {
+                    unit.classList.add(issue.type === 'prep' ? 'prep-err' : 'spell-err');
+                    const suggTxt = issue.suggestions.length ? ` (Try: ${issue.suggestions.join(' / ')})` : '';
+                    unit.title = `${issue.reason}${suggTxt}`;
+                }
+            });
+        }
+    }
+
+    function runAllSpellChecks() {
+        masterLyricsInput.spellcheck = spellCheckEnabled;
+        renderSpellDiagnostics(
+            masterLyricsInput,
+            document.getElementById('masterSpellSummary'),
+            document.getElementById('masterSpellIssues'),
+            masterInterlinearOutput
+        );
+        document.querySelectorAll('.section-box').forEach(box => {
+            const ta = box.querySelector('.section-textarea');
+            ta.spellcheck = spellCheckEnabled;
+            renderSpellDiagnostics(
+                ta,
+                box.querySelector('.sec-spell-summary'),
+                box.querySelector('.sec-spell-issues'),
+                box.querySelector('.section-interlinear')
+            );
+        });
+    }
+
+    const btnToggleSpellCheck = document.getElementById('btnToggleSpellCheck');
+    const spellToggleText = document.getElementById('spellToggleText');
+
+    btnToggleSpellCheck.addEventListener('click', () => {
+        spellCheckEnabled = !spellCheckEnabled;
+        if (spellCheckEnabled) {
+            document.body.classList.add('spell-check-on');
+            btnToggleSpellCheck.classList.add('active-spell');
+            spellToggleText.textContent = 'Spell & Prep: ON';
+            runAllSpellChecks();
+            showToast('English Spellcheck & Preposition Context Checker ON');
+        } else {
+            document.body.classList.remove('spell-check-on');
+            btnToggleSpellCheck.classList.remove('active-spell');
+            spellToggleText.textContent = 'Spell & Prep: OFF';
+            runAllSpellChecks();
+            showToast('English Spellcheck & Preposition Checker OFF');
+        }
+    });
+
+    document.getElementById('btnMasterRecheck').addEventListener('click', () => {
+        runAllSpellChecks();
+        showToast('Spell & Preposition check refreshed!');
+    });
+
+    /* =====================================================================
+       LINE MELODY (PER-SECTION, PER-LINE MUSICAL SPEECH PITCH)
+       ===================================================================== */
+    const MELODY_NOTES = [
+        { name: 'G2', midi: 43, hz: 98.00 },
+        { name: 'G#2', midi: 44, hz: 103.83 },
+        { name: 'A2', midi: 45, hz: 110.00 },
+        { name: 'A#2', midi: 46, hz: 116.54 },
+        { name: 'B2', midi: 47, hz: 123.47 },
+        { name: 'C3', midi: 48, hz: 130.81 },
+        { name: 'C#3', midi: 49, hz: 138.59 },
+        { name: 'D3', midi: 50, hz: 146.83 },
+        { name: 'D#3', midi: 51, hz: 155.56 },
+        { name: 'E3', midi: 52, hz: 164.81 },
+        { name: 'F3', midi: 53, hz: 174.61 },
+        { name: 'F#3', midi: 54, hz: 185.00 },
+        { name: 'G3', midi: 55, hz: 196.00 },
+        { name: 'G#3', midi: 56, hz: 207.65 },
+        { name: 'A3', midi: 57, hz: 220.00 },
+        { name: 'A#3', midi: 58, hz: 233.08 },
+        { name: 'B3', midi: 59, hz: 246.94 },
+        { name: 'C4', midi: 60, hz: 261.63 },
+        { name: 'C#4', midi: 61, hz: 277.18 },
+        { name: 'D4', midi: 62, hz: 293.66 },
+        { name: 'D#4', midi: 63, hz: 311.13 },
+        { name: 'E4', midi: 64, hz: 329.63 },
+        { name: 'F4', midi: 65, hz: 349.23 },
+        { name: 'F#4', midi: 66, hz: 369.99 },
+        { name: 'G4', midi: 67, hz: 392.00 }
+    ];
+
+    const DEFAULT_MELODIES = {
+        verse: ['E3', 'C3', 'D3', 'B2'],
+        chorus: ['A3', 'G3', 'F3', 'E3'],
+        bridge: ['F3', 'G3', 'A3', 'E3'],
+        outro: ['E3', 'D3', 'C3', 'A2']
+    };
+
+    const SYNTHWAVE_MELODY_SCALES = [
+        ['E3', 'C3', 'D3', 'B2'],
+        ['A3', 'G3', 'E3', 'D3'],
+        ['E3', 'G3', 'A3', 'B3'],
+        ['C3', 'E3', 'G3', 'E3'],
+        ['D3', 'F3', 'A3', 'G3'],
+        ['A2', 'C3', 'E3', 'D3'],
+        ['B3', 'A3', 'G3', 'E3'],
+        ['F3', 'E3', 'D3', 'C3']
+    ];
+
+    let masterLineNotes = ['E3', 'C3', 'D3', 'B2'];
+    let synthAudioCtx = null;
+
+    function getNoteInfo(noteName) {
+        return MELODY_NOTES.find(n => n.name === noteName) || MELODY_NOTES.find(n => n.name === 'E3');
+    }
+
+    function noteToUtterancePitch(noteName) {
+        const info = getNoteInfo(noteName);
+        // Reference D3 (MIDI 50) = 1.00 baseline; E3 = 1.12, C3 = 0.89, A3 = 1.50
+        const ratio = Math.pow(2, (info.midi - 50) / 12);
+        return Math.max(0.25, Math.min(2.0, ratio));
+    }
+
+    function playSynthGuideTone(noteName, durationSec = 0.45, volume = 0.11) {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!synthAudioCtx) {
+                synthAudioCtx = new AudioCtx();
+            }
+            if (synthAudioCtx.state === 'suspended') {
+                synthAudioCtx.resume();
+            }
+            const info = getNoteInfo(noteName);
+            const now = synthAudioCtx.currentTime;
+
+            const osc = synthAudioCtx.createOscillator();
+            const gain = synthAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(info.hz, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+            osc.connect(gain);
+            gain.connect(synthAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + durationSec + 0.02);
+        } catch (err) {
+            // AudioContext blocked or unavailable
+        }
+    }
+
+    function getDefaultNotesForType(type) {
+        return (DEFAULT_MELODIES[type] || DEFAULT_MELODIES.verse).slice();
+    }
+
+    function generateRandomMelodyArray(count) {
+        const pool = ['A2', 'B2', 'C3', 'D3', 'E3', 'F3', 'G3', 'A3', 'B3', 'C4'];
+        const usePattern = Math.random() < 0.45;
+        if (usePattern) {
+            const base = SYNTHWAVE_MELODY_SCALES[Math.floor(Math.random() * SYNTHWAVE_MELODY_SCALES.length)];
+            const res = [];
+            for (let i = 0; i < count; i++) {
+                res.push(base[i % base.length]);
+            }
+            return res;
+        }
+        const res = [];
+        let idx = Math.floor(Math.random() * 6) + 2; // around C3-A3
+        for (let i = 0; i < count; i++) {
+            res.push(pool[Math.max(0, Math.min(pool.length - 1, idx))]);
+            const step = Math.floor(Math.random() * 5) - 2; // -2 to +2 scale steps
+            idx = Math.max(0, Math.min(pool.length - 1, idx + step));
+        }
+        return res;
+    }
+
+    function stepNoteName(noteName, delta) {
+        const idx = MELODY_NOTES.findIndex(n => n.name === noteName);
+        if (idx === -1) return 'E3';
+        const nextIdx = Math.max(0, Math.min(MELODY_NOTES.length - 1, idx + delta));
+        return MELODY_NOTES[nextIdx].name;
+    }
+
+    function renderMelodyRows(container, linesTextArray, notesArray, onNoteChange) {
+        container.innerHTML = '';
+        if (linesTextArray.length === 0) {
+            container.innerHTML = `<div style="font-size:0.75rem; color:#7788b5; font-style:italic;">Write lyrics above to assign musical notes per line...</div>`;
+            return;
+        }
+
+        linesTextArray.forEach((lineText, idx) => {
+            while (notesArray.length <= idx) {
+                notesArray.push(notesArray[idx % Math.max(1, notesArray.length)] || 'E3');
+            }
+            const currentNote = notesArray[idx];
+
+            const row = document.createElement('div');
+            row.className = 'melody-line-row';
+            row.dataset.melodyLineIdx = String(idx);
+
+            const label = document.createElement('div');
+            label.className = 'melody-line-label';
+            label.innerHTML = `
+                <span class="melody-line-num">Rivi ${idx + 1}</span>
+                <span class="melody-line-snippet">${escapeHtml(lineText)}</span>
+            `;
+
+            const controls = document.createElement('div');
+            controls.className = 'melody-note-controls';
+
+            const btnDown = document.createElement('button');
+            btnDown.className = 'melody-step-btn';
+            btnDown.textContent = '♭';
+            btnDown.title = 'Lower 1 semitone';
+
+            const select = document.createElement('select');
+            select.className = 'melody-note-select';
+            MELODY_NOTES.forEach(n => {
+                const opt = document.createElement('option');
+                opt.value = n.name;
+                opt.textContent = `${n.name} (${Math.round(n.hz)}Hz)`;
+                if (n.name === currentNote) opt.selected = true;
+                select.appendChild(opt);
+            });
+
+            const btnUp = document.createElement('button');
+            btnUp.className = 'melody-step-btn';
+            btnUp.textContent = '♯';
+            btnUp.title = 'Raise 1 semitone';
+
+            const btnHear = document.createElement('button');
+            btnHear.className = 'melody-step-btn';
+            btnHear.textContent = '🔊';
+            btnHear.title = 'Play this note';
+
+            btnDown.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const nextNote = stepNoteName(notesArray[idx], -1);
+                notesArray[idx] = nextNote;
+                select.value = nextNote;
+                playSynthGuideTone(nextNote, 0.4, 0.14);
+                onNoteChange(idx, nextNote);
+            });
+
+            btnUp.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const nextNote = stepNoteName(notesArray[idx], 1);
+                notesArray[idx] = nextNote;
+                select.value = nextNote;
+                playSynthGuideTone(nextNote, 0.4, 0.14);
+                onNoteChange(idx, nextNote);
+            });
+
+            select.addEventListener('change', (e) => {
+                e.stopPropagation();
+                const nextNote = select.value;
+                notesArray[idx] = nextNote;
+                playSynthGuideTone(nextNote, 0.4, 0.14);
+                onNoteChange(idx, nextNote);
+            });
+
+            btnHear.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playSynthGuideTone(notesArray[idx], 0.5, 0.16);
+            });
+
+            controls.appendChild(btnDown);
+            controls.appendChild(select);
+            controls.appendChild(btnUp);
+            controls.appendChild(btnHear);
+
+            row.appendChild(label);
+            row.appendChild(controls);
+            container.appendChild(row);
+        });
+    }
+
+    function syncSectionMelodyUI(box) {
+        if (!box._lineNotes) {
+            box._lineNotes = getDefaultNotesForType(box.dataset.type || 'verse');
+        }
+        const textarea = box.querySelector('.section-textarea');
+        const listEl = box.querySelector('.section-melody-panel .melody-lines-list');
+        if (!listEl) return;
+
+        const nonEmptyLines = textarea.value
+            .split('\n')
+            .map(l => l.trim())
+            .filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
+
+        while (box._lineNotes.length < nonEmptyLines.length) {
+            const pattern = getDefaultNotesForType(box.dataset.type || 'verse');
+            box._lineNotes.push(pattern[box._lineNotes.length % pattern.length]);
+        }
+
+        renderMelodyRows(listEl, nonEmptyLines, box._lineNotes, () => {
+            if (typeof refreshTtsWordList === 'function') {
+                refreshTtsWordList();
+            }
+        });
+    }
+
+    function syncMasterNotesFromSectionsIfMatched() {
+        // Build a map of notes from sections in order if Master lyrics contain [SECTION] headers
+        const raw = masterLyricsInput.value;
+        const lines = raw.split('\n');
+        const sectionBoxes = Array.from(document.querySelectorAll('.section-box'));
+        let activeBoxMatch = null;
+        let lineInSecIdx = 0;
+        let masterLineIdx = 0;
+        let anyHeaderFound = false;
+
+        lines.forEach(line => {
+            const tr = line.trim();
+            if (!tr) return;
+            const headerMatch = tr.match(/^\[(.*?)\]$/);
+            if (headerMatch) {
+                anyHeaderFound = true;
+                const hName = headerMatch[1].toLowerCase();
+                activeBoxMatch = sectionBoxes.find(b => b.querySelector('.section-badge').textContent.toLowerCase().includes(hName)) || null;
+                lineInSecIdx = 0;
+                return;
+            }
+            if (activeBoxMatch && activeBoxMatch._lineNotes && activeBoxMatch._lineNotes[lineInSecIdx]) {
+                masterLineNotes[masterLineIdx] = activeBoxMatch._lineNotes[lineInSecIdx];
+            }
+            lineInSecIdx++;
+            masterLineIdx++;
+        });
+        return anyHeaderFound;
+    }
+
+    function syncMasterMelodyUI() {
+        const listEl = document.getElementById('masterMelodyLinesList');
+        if (!listEl) return;
+
+        const nonEmptyLines = masterLyricsInput.value
+            .split('\n')
+            .map(l => l.trim())
+            .filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
+
+        while (masterLineNotes.length < nonEmptyLines.length) {
+            const fallback = ['E3', 'C3', 'D3', 'B2'];
+            masterLineNotes.push(fallback[masterLineNotes.length % fallback.length]);
+        }
+
+        renderMelodyRows(listEl, nonEmptyLines, masterLineNotes, () => {
+            if (typeof refreshTtsWordList === 'function') {
+                refreshTtsWordList();
+            }
+        });
+    }
+
+    function previewMelodySequence(notesArray, count) {
+        const len = Math.min(count, notesArray.length);
+        for (let i = 0; i < len; i++) {
+            setTimeout(() => {
+                playSynthGuideTone(notesArray[i], 0.35, 0.14);
+            }, i * 360);
+        }
+    }
+
+    const btnToggleMelodyMode = document.getElementById('btnToggleMelodyMode');
+    const melodyToggleText = document.getElementById('melodyToggleText');
+
+    btnToggleMelodyMode.addEventListener('click', () => {
+        melodyModeEnabled = !melodyModeEnabled;
+        if (melodyModeEnabled) {
+            document.body.classList.add('melody-mode-on');
+            btnToggleMelodyMode.classList.add('active-melody');
+            melodyToggleText.textContent = 'Line Melody: ON';
+            document.querySelectorAll('.section-box').forEach(syncSectionMelodyUI);
+            syncMasterNotesFromSectionsIfMatched();
+            syncMasterMelodyUI();
+            refreshTtsWordList();
+            showToast('🎼 Line Melody ON: Each section line now has its own speech pitch (E3, C3...)!');
+        } else {
+            document.body.classList.remove('melody-mode-on');
+            btnToggleMelodyMode.classList.remove('active-melody');
+            melodyToggleText.textContent = 'Line Melody: OFF';
+            refreshTtsWordList();
+            showToast('🎼 Line Melody OFF');
+        }
+    });
+
+    document.getElementById('btnRandomAllMelodies').addEventListener('click', () => {
+        document.querySelectorAll('.section-box').forEach(box => {
+            const lines = box.querySelector('.section-textarea').value
+                .split('\n')
+                .map(l => l.trim())
+                .filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
+            box._lineNotes = generateRandomMelodyArray(Math.max(4, lines.length));
+            syncSectionMelodyUI(box);
+        });
+        const matched = syncMasterNotesFromSectionsIfMatched();
+        if (!matched) {
+            const mLines = masterLyricsInput.value.split('\n').map(l => l.trim()).filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
+            masterLineNotes = generateRandomMelodyArray(Math.max(4, mLines.length));
+        }
+        syncMasterMelodyUI();
+        refreshTtsWordList();
+        showToast('🎲 Randomized line melodies for all sections!');
+    });
+
+    document.getElementById('btnMasterMelodyRandom').addEventListener('click', () => {
+        const mLines = masterLyricsInput.value.split('\n').map(l => l.trim()).filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
+        masterLineNotes = generateRandomMelodyArray(Math.max(4, mLines.length));
+        syncMasterMelodyUI();
+        refreshTtsWordList();
+        previewMelodySequence(masterLineNotes, Math.min(4, mLines.length));
+        showToast('🎲 Randomized Master line melody!');
+    });
+
+    document.getElementById('btnMasterMelodySyncSections').addEventListener('click', () => {
+        const matched = syncMasterNotesFromSectionsIfMatched();
+        syncMasterMelodyUI();
+        refreshTtsWordList();
+        showToast(matched ? 'Synced notes from section boxes!' : 'No [SECTION] headers found in Master box.');
+    });
 
     /* =====================================================================
        INTERLINEAR CADENCE SYNCHRONIZATION
@@ -2077,6 +3706,13 @@
         if (container) {
             container.innerHTML = Cadence.renderInterlinearHTML(textarea.value);
         }
+        syncSectionMelodyUI(box);
+        renderSpellDiagnostics(
+            textarea,
+            box.querySelector('.sec-spell-summary'),
+            box.querySelector('.sec-spell-issues'),
+            container
+        );
         if (typeof refreshTtsWordList === 'function') {
             refreshTtsWordList();
         }
@@ -2128,7 +3764,7 @@
     });
 
     /* =====================================================================
-       ENGLISH TEXT-TO-SPEECH (PLAY/PAUSE, STOP, START WORD, VOICE OPTIONS)
+       ENGLISH TEXT-TO-SPEECH (PLAY/PAUSE, STOP, START WORD, VOICE & MELODY PITCH)
        ===================================================================== */
     const btnTtsPlayPause = document.getElementById('btnTtsPlayPause');
     const btnTtsStop = document.getElementById('btnTtsStop');
@@ -2139,6 +3775,7 @@
     const ttsRateVal = document.getElementById('ttsRateVal');
     const ttsPitch = document.getElementById('ttsPitch');
     const ttsPitchVal = document.getElementById('ttsPitchVal');
+    const ttsGuideSynthToggle = document.getElementById('ttsGuideSynthToggle');
     const ttsStartWordSelect = document.getElementById('ttsStartWordSelect');
     const btnTtsFromCursor = document.getElementById('btnTtsFromCursor');
     const btnTtsResetStart = document.getElementById('btnTtsResetStart');
@@ -2148,9 +3785,11 @@
 
     let ttsVoicesList = [];
     let ttsTokens = [];
+    let ttsLineEntries = [];
     let ttsCleanText = '';
     let ttsStartWordIndex = 0;
     let ttsCurrentSpokenIndex = 0;
+    let ttsCurrentSpokenLineIdx = -1;
     let ttsState = 'idle'; // 'idle' | 'playing' | 'paused'
     let ttsManualPaused = false;
     let ttsCurrentUtteranceId = 0;
@@ -2223,33 +3862,108 @@
         }
     }
 
-    function getTtsRawSourceText() {
+    function getTtsStructuredLines() {
         const mode = ttsSourceSelect.value;
-        if (mode === 'master') {
-            return masterLyricsInput.value || '';
-        }
+        const resultLines = [];
+
         if (mode === 'active') {
-            return activeSectionBox ? activeSectionBox.querySelector('.section-textarea').value : '';
+            if (activeSectionBox) {
+                const notes = activeSectionBox._lineNotes || getDefaultNotesForType(activeSectionBox.dataset.type || 'verse');
+                const rawLines = activeSectionBox.querySelector('.section-textarea').value.split('\n');
+                let lIdx = 0;
+                rawLines.forEach(l => {
+                    const tr = l.trim();
+                    if (tr && !/^\[[^\]]*\]$/.test(tr)) {
+                        resultLines.push({
+                            text: tr,
+                            note: notes[lIdx] || notes[lIdx % notes.length] || 'E3',
+                            box: activeSectionBox,
+                            boxLineIdx: lIdx
+                        });
+                        lIdx++;
+                    }
+                });
+            }
+            return resultLines;
         }
-        return getFullSongLyrics();
+
+        if (mode === 'sections') {
+            document.querySelectorAll('.section-box').forEach(box => {
+                const notes = box._lineNotes || getDefaultNotesForType(box.dataset.type || 'verse');
+                const rawLines = box.querySelector('.section-textarea').value.split('\n');
+                let lIdx = 0;
+                rawLines.forEach(l => {
+                    const tr = l.trim();
+                    if (tr && !/^\[[^\]]*\]$/.test(tr)) {
+                        resultLines.push({
+                            text: tr,
+                            note: notes[lIdx] || notes[lIdx % notes.length] || 'E3',
+                            box: box,
+                            boxLineIdx: lIdx
+                        });
+                        lIdx++;
+                    }
+                });
+            });
+            return resultLines;
+        }
+
+        // mode === 'master'
+        const rawLines = (masterLyricsInput.value || '').split('\n');
+        let lIdx = 0;
+        rawLines.forEach(l => {
+            const tr = l.trim();
+            if (tr && !/^\[[^\]]*\]$/.test(tr)) {
+                resultLines.push({
+                    text: tr,
+                    note: masterLineNotes[lIdx] || 'E3',
+                    box: null,
+                    boxLineIdx: lIdx
+                });
+                lIdx++;
+            }
+        });
+        return resultLines;
     }
 
-    function tokenizeForTts(rawText) {
-        // Strip bracketed section headers like [VERSE 1], [CHORUS] so they are not spoken
-        const clean = String(rawText || '').replace(/^[ \t]*\[[^\]]*\][ \t]*\r?\n?/gm, '');
+    function buildTtsData() {
+        const structuredLines = getTtsStructuredLines();
         const tokens = [];
-        const regex = /\S+/g;
-        let match;
-        let idx = 0;
-        while ((match = regex.exec(clean)) !== null) {
-            tokens.push({
-                index: idx++,
-                word: match[0],
-                charStart: match.index,
-                charEnd: match.index + match[0].length
+        const lineEntries = [];
+        let cleanBuilt = '';
+        let wordCounter = 0;
+
+        structuredLines.forEach((lineObj, lIndex) => {
+            const lineStartChar = cleanBuilt.length;
+            const regex = /\S+/g;
+            let m;
+            const firstTok = wordCounter;
+            while ((m = regex.exec(lineObj.text)) !== null) {
+                tokens.push({
+                    index: wordCounter++,
+                    word: m[0],
+                    charStart: lineStartChar + m.index,
+                    charEnd: lineStartChar + m.index + m[0].length,
+                    lineIndex: lIndex,
+                    note: lineObj.note
+                });
+            }
+            const lastTok = wordCounter - 1;
+            cleanBuilt += lineObj.text + '\n';
+            lineEntries.push({
+                lineIndex: lIndex,
+                text: lineObj.text,
+                note: lineObj.note,
+                box: lineObj.box,
+                boxLineIdx: lineObj.boxLineIdx,
+                charStart: lineStartChar,
+                charEnd: lineStartChar + lineObj.text.length,
+                firstTokenIndex: firstTok,
+                lastTokenIndex: lastTok
             });
-        }
-        return { clean, tokens };
+        });
+
+        return { clean: cleanBuilt, tokens, lineEntries };
     }
 
     function updateTtsStatusUI() {
@@ -2264,8 +3978,9 @@
         const startTok = ttsTokens[ttsStartWordIndex] || ttsTokens[0];
         if (ttsState === 'playing') {
             const curTok = ttsTokens[ttsCurrentSpokenIndex] || startTok;
+            const noteLabel = melodyModeEnabled ? ` [♪ ${curTok.note}]` : '';
             ttsStatusPill.classList.add('speaking');
-            ttsStatusPill.textContent = `SPEAKING • #${curTok.index + 1} "${curTok.word}"`;
+            ttsStatusPill.textContent = `SPEAKING${noteLabel} • #${curTok.index + 1} "${curTok.word}"`;
             btnTtsPlayPause.textContent = '⏸ Pause';
             btnTtsPlayPause.classList.add('is-playing');
         } else if (ttsState === 'paused') {
@@ -2293,13 +4008,28 @@
                 chip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         });
+
+        // Highlight active melody line row in section or master melody panel
+        document.querySelectorAll('.melody-line-row').forEach(r => r.classList.remove('active-melody-line'));
+        if ((ttsState === 'playing' || ttsState === 'paused') && ttsCurrentSpokenLineIdx >= 0) {
+            const entry = ttsLineEntries[ttsCurrentSpokenLineIdx];
+            if (entry) {
+                if (entry.box) {
+                    const row = entry.box.querySelector(`.melody-line-row[data-melody-line-idx="${entry.boxLineIdx}"]`);
+                    if (row) row.classList.add('active-melody-line');
+                } else {
+                    const row = document.querySelector(`#masterMelodyLinesList .melody-line-row[data-melody-line-idx="${entry.lineIndex}"]`);
+                    if (row) row.classList.add('active-melody-line');
+                }
+            }
+        }
     }
 
     function refreshTtsWordList() {
-        const raw = getTtsRawSourceText();
-        const parsed = tokenizeForTts(raw);
-        ttsCleanText = parsed.clean;
-        ttsTokens = parsed.tokens;
+        const data = buildTtsData();
+        ttsCleanText = data.clean;
+        ttsTokens = data.tokens;
+        ttsLineEntries = data.lineEntries;
 
         if (ttsStartWordIndex >= ttsTokens.length) {
             ttsStartWordIndex = 0;
@@ -2308,7 +4038,7 @@
             ttsCurrentSpokenIndex = ttsStartWordIndex;
         }
 
-        ttsWordCountLabel.textContent = `${ttsTokens.length} words`;
+        ttsWordCountLabel.textContent = `${ttsTokens.length} words • ${ttsLineEntries.length} lines`;
 
         ttsStartWordSelect.innerHTML = '';
         ttsWordStrip.innerHTML = '';
@@ -2326,14 +4056,14 @@
         ttsTokens.forEach((tok) => {
             const opt = document.createElement('option');
             opt.value = String(tok.index);
-            opt.textContent = `#${tok.index + 1} — ${tok.word}`;
+            opt.textContent = `#${tok.index + 1} — ${tok.word}${melodyModeEnabled ? ` (${tok.note})` : ''}`;
             ttsStartWordSelect.appendChild(opt);
 
             const chip = document.createElement('span');
             chip.className = 'tts-word-chip';
             chip.dataset.idx = String(tok.index);
-            chip.title = `Click to start speaking from word #${tok.index + 1}: "${tok.word}"`;
-            chip.innerHTML = `<span class="chip-num">${tok.index + 1}</span><span>${escapeHtml(tok.word)}</span>`;
+            chip.title = `Click to start speaking from word #${tok.index + 1}: "${tok.word}"${melodyModeEnabled ? ` [Note: ${tok.note}]` : ''}`;
+            chip.innerHTML = `<span class="chip-num">${tok.index + 1}</span><span>${escapeHtml(tok.word)}</span><span class="chip-note">${tok.note}</span>`;
             chip.addEventListener('click', () => {
                 setTtsStartWord(tok.index, ttsState === 'playing');
             });
@@ -2360,30 +4090,7 @@
         }
     }
 
-    function speakTtsFromIndex(startIdx) {
-        if (!('speechSynthesis' in window)) {
-            showToast("Web Speech Synthesis is not supported in this browser.");
-            return;
-        }
-
-        refreshTtsWordList();
-        if (ttsTokens.length === 0) {
-            showToast("No English lyrics to speak!");
-            return;
-        }
-
-        const clampedStart = Math.max(0, Math.min(startIdx, ttsTokens.length - 1));
-        const textToSpeak = ttsCleanText.slice(ttsTokens[clampedStart].charStart);
-        if (!textToSpeak.trim()) {
-            showToast("Nothing left to speak from this word.");
-            return;
-        }
-
-        ttsManualPaused = false;
-        const myId = ++ttsCurrentUtteranceId;
-        window.speechSynthesis.cancel();
-
-        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+    function applyVoiceAndRate(utterance, basePitch) {
         const selectedURI = ttsVoiceSelect.value;
         const chosenVoice = ttsVoicesList.find(v => v.voiceURI === selectedURI) || null;
         ttsActiveVoiceObj = chosenVoice;
@@ -2396,27 +4103,54 @@
         }
 
         utterance.rate = parseFloat(ttsRate.value) || 1.0;
-        utterance.pitch = parseFloat(ttsPitch.value) || 1.0;
+        utterance.pitch = Math.max(0.2, Math.min(2.0, basePitch));
+    }
 
-        ttsCurrentSpokenIndex = clampedStart;
-        ttsState = 'playing';
-        highlightTtsChips();
-        updateTtsStatusUI();
-
-        utterance.onstart = () => {
-            if (myId !== ttsCurrentUtteranceId) return;
-            ttsState = 'playing';
-            ttsCurrentSpokenIndex = clampedStart;
+    function speakLineChain(lineIdx, startCharAbsolute, myId) {
+        if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
+        if (lineIdx >= ttsLineEntries.length) {
+            ttsState = 'idle';
+            ttsCurrentSpokenIndex = ttsStartWordIndex;
+            ttsCurrentSpokenLineIdx = -1;
             highlightTtsChips();
             updateTtsStatusUI();
-        };
+            return;
+        }
+
+        const lineEntry = ttsLineEntries[lineIdx];
+        const sliceStart = Math.max(lineEntry.charStart, startCharAbsolute);
+        const lineSubtext = ttsCleanText.slice(sliceStart, lineEntry.charEnd).trim();
+
+        if (!lineSubtext) {
+            speakLineChain(lineIdx + 1, lineIdx + 1 < ttsLineEntries.length ? ttsLineEntries[lineIdx + 1].charStart : 0, myId);
+            return;
+        }
+
+        ttsCurrentSpokenLineIdx = lineIdx;
+        const firstTokOnSlice = ttsTokens.find(t => t.lineIndex === lineIdx && t.charStart >= sliceStart);
+        if (firstTokOnSlice) {
+            ttsCurrentSpokenIndex = firstTokOnSlice.index;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(lineSubtext);
+        const sliderPitch = parseFloat(ttsPitch.value) || 1.0;
+        const notePitch = noteToUtterancePitch(lineEntry.note);
+        applyVoiceAndRate(utterance, notePitch * sliderPitch);
+
+        if (ttsGuideSynthToggle && ttsGuideSynthToggle.checked) {
+            playSynthGuideTone(lineEntry.note, 0.55, 0.10);
+        }
+
+        highlightTtsChips();
+        updateTtsStatusUI();
 
         utterance.onboundary = (event) => {
             if (myId !== ttsCurrentUtteranceId) return;
             if (event.name === 'word' || typeof event.charIndex === 'number') {
-                const absChar = ttsTokens[clampedStart].charStart + event.charIndex;
+                const absChar = sliceStart + event.charIndex;
                 let foundIdx = ttsCurrentSpokenIndex;
-                for (let i = clampedStart; i < ttsTokens.length; i++) {
+                for (let i = lineEntry.firstTokenIndex; i <= lineEntry.lastTokenIndex; i++) {
+                    if (i < 0 || i >= ttsTokens.length) continue;
                     if (absChar >= ttsTokens[i].charStart && absChar <= ttsTokens[i].charEnd) {
                         foundIdx = i;
                         break;
@@ -2436,10 +4170,105 @@
         };
 
         utterance.onend = () => {
+            if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
+            const nextLine = lineIdx + 1;
+            const nextStartChar = nextLine < ttsLineEntries.length ? ttsLineEntries[nextLine].charStart : 0;
+            speakLineChain(nextLine, nextStartChar, myId);
+        };
+
+        utterance.onerror = () => {
+            if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
+            ttsState = 'idle';
+            ttsCurrentSpokenLineIdx = -1;
+            highlightTtsChips();
+            updateTtsStatusUI();
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function speakTtsFromIndex(startIdx) {
+        if (!('speechSynthesis' in window)) {
+            showToast("Web Speech Synthesis is not supported in this browser.");
+            return;
+        }
+
+        refreshTtsWordList();
+        if (ttsTokens.length === 0) {
+            showToast("No English lyrics to speak!");
+            return;
+        }
+
+        const clampedStart = Math.max(0, Math.min(startIdx, ttsTokens.length - 1));
+        const startTok = ttsTokens[clampedStart];
+
+        ttsManualPaused = false;
+        const myId = ++ttsCurrentUtteranceId;
+        window.speechSynthesis.cancel();
+
+        ttsCurrentSpokenIndex = clampedStart;
+        ttsCurrentSpokenLineIdx = startTok.lineIndex;
+        ttsState = 'playing';
+
+        // If Line Melody Mode is ON, speak line-by-line applying each line's musical note pitch!
+        if (melodyModeEnabled) {
+            speakLineChain(startTok.lineIndex, startTok.charStart, myId);
+            return;
+        }
+
+        // Standard continuous mode
+        const textToSpeak = ttsCleanText.slice(startTok.charStart);
+        if (!textToSpeak.trim()) {
+            showToast("Nothing left to speak from this word.");
+            return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        applyVoiceAndRate(utterance, parseFloat(ttsPitch.value) || 1.0);
+
+        highlightTtsChips();
+        updateTtsStatusUI();
+
+        utterance.onstart = () => {
+            if (myId !== ttsCurrentUtteranceId) return;
+            ttsState = 'playing';
+            ttsCurrentSpokenIndex = clampedStart;
+            ttsCurrentSpokenLineIdx = startTok.lineIndex;
+            highlightTtsChips();
+            updateTtsStatusUI();
+        };
+
+        utterance.onboundary = (event) => {
+            if (myId !== ttsCurrentUtteranceId) return;
+            if (event.name === 'word' || typeof event.charIndex === 'number') {
+                const absChar = startTok.charStart + event.charIndex;
+                let foundIdx = ttsCurrentSpokenIndex;
+                for (let i = clampedStart; i < ttsTokens.length; i++) {
+                    if (absChar >= ttsTokens[i].charStart && absChar <= ttsTokens[i].charEnd) {
+                        foundIdx = i;
+                        break;
+                    }
+                    if (ttsTokens[i].charStart <= absChar) {
+                        foundIdx = i;
+                    } else {
+                        break;
+                    }
+                }
+                if (foundIdx !== ttsCurrentSpokenIndex) {
+                    ttsCurrentSpokenIndex = foundIdx;
+                    ttsCurrentSpokenLineIdx = ttsTokens[foundIdx].lineIndex;
+                    highlightTtsChips();
+                    updateTtsStatusUI();
+                }
+            }
+        };
+
+        utterance.onend = () => {
             if (myId !== ttsCurrentUtteranceId) return;
             if (ttsManualPaused) return;
             ttsState = 'idle';
             ttsCurrentSpokenIndex = ttsStartWordIndex;
+            ttsCurrentSpokenLineIdx = -1;
             highlightTtsChips();
             updateTtsStatusUI();
         };
@@ -2448,6 +4277,7 @@
             if (myId !== ttsCurrentUtteranceId) return;
             if (ttsManualPaused) return;
             ttsState = 'idle';
+            ttsCurrentSpokenLineIdx = -1;
             highlightTtsChips();
             updateTtsStatusUI();
         };
@@ -2463,6 +4293,7 @@
         }
         ttsState = 'idle';
         ttsCurrentSpokenIndex = ttsStartWordIndex;
+        ttsCurrentSpokenLineIdx = -1;
         highlightTtsChips();
         updateTtsStatusUI();
     }
@@ -2476,7 +4307,6 @@
         if (ttsState === 'idle') {
             speakTtsFromIndex(ttsStartWordIndex);
         } else if (ttsState === 'playing') {
-            // For cloud/remote voices, Chrome's native pause() can freeze; fall back to pause-at-word-index
             if (ttsActiveVoiceObj && !ttsActiveVoiceObj.localService) {
                 ttsManualPaused = true;
                 ttsCurrentUtteranceId++;
@@ -2634,12 +4464,8 @@
     });
 
     /* =====================================================================
-       FEATURE 1: GENERAL SONG SECTION CADENCE BREAKDOWN
+       GENERAL SONG SECTION CADENCE BREAKDOWN
        ===================================================================== */
-    const masterLyricsInput = document.getElementById('masterLyricsInput');
-    const masterInterlinearOutput = document.getElementById('masterInterlinearOutput');
-    const masterStatsCounter = document.getElementById('masterStatsCounter');
-
     function updateMasterCadenceBreakdown() {
         const text = masterLyricsInput.value;
         masterInterlinearOutput.innerHTML = Cadence.renderInterlinearHTML(text);
@@ -2647,6 +4473,15 @@
         const words = text.trim() ? text.trim().split(/\s+/).length : 0;
         const lines = text.trim() ? text.split('\n').filter(l => l.trim().length > 0).length : 0;
         masterStatsCounter.textContent = `${words} words • ${lines} lines`;
+
+        syncMasterNotesFromSectionsIfMatched();
+        syncMasterMelodyUI();
+        renderSpellDiagnostics(
+            masterLyricsInput,
+            document.getElementById('masterSpellSummary'),
+            document.getElementById('masterSpellIssues'),
+            masterInterlinearOutput
+        );
         if (typeof refreshTtsWordList === 'function') {
             refreshTtsWordList();
         }
@@ -2681,7 +4516,7 @@
     });
 
     /* =====================================================================
-       FEATURE 3: EXTRACT RHYTHM FROM LYRIC LINE & SYNTHESIZE
+       EXTRACT RHYTHM FROM LYRIC LINE & SYNTHESIZE
        ===================================================================== */
     const lineCadenceInput = document.getElementById('lineCadenceInput');
     const btnExtractLineRhythm = document.getElementById('btnExtractLineRhythm');
@@ -2727,10 +4562,8 @@
             }
         });
 
-        // Set sequencer inputs with extracted values
         rhythmInput.value = extractedRhythms.join(' ');
         if (detectedRime !== 'any') {
-            // Check if dropdown contains this rime
             const opt = rhythmTargetRime.querySelector(`option[value="${detectedRime}"]`);
             if (opt) {
                 rhythmTargetRime.value = detectedRime;
@@ -2832,11 +4665,13 @@
                     candidates = vocab;
                 }
 
-                let chosen = candidates[Math.floor(Math.random() * candidates.length)].word;
-                if (lineWords.length > 0 && lineWords[lineWords.length - 1].toLowerCase() === chosen.toLowerCase()) {
-                    chosen = candidates[(Math.floor(Math.random() * candidates.length) + 1) % candidates.length].word;
+                if (candidates.length > 0) {
+                    let chosen = candidates[Math.floor(Math.random() * candidates.length)].word;
+                    if (lineWords.length > 0 && lineWords[lineWords.length - 1].toLowerCase() === chosen.toLowerCase()) {
+                        chosen = candidates[(Math.floor(Math.random() * candidates.length) + 1) % candidates.length].word;
+                    }
+                    lineWords.push(chosen);
                 }
-                lineWords.push(chosen);
             });
 
             if (lineWords.length > 0) {
@@ -2884,7 +4719,7 @@
     });
 
     /* =====================================================================
-       FEATURE 2: LRC TIMESTAMP RECORDER & EXPORTER
+       LRC TIMESTAMP RECORDER & EXPORTER
        ===================================================================== */
     const lrcModal = document.getElementById('lrcModal');
     const btnOpenLrcRecorder = document.getElementById('btnOpenLrcRecorder');
@@ -2975,7 +4810,6 @@
 
     btnLrcReset.addEventListener('click', resetLrcTimer);
 
-    // Audio file loader
     lrcAudioFileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -2994,7 +4828,6 @@
     lrcAudioPlayer.addEventListener('ended', pauseLrcTimer);
 
     function initLrcStudio() {
-        // Collect lyrics either from master box or from section boxes
         let raw = masterLyricsInput.value.trim() || getFullSongLyrics();
         if (!raw) {
             raw = LineEngine.getSectionLines('verse', 4).join('\n') + "\n\n" + LineEngine.getSectionLines('chorus', 4).join('\n');
@@ -3002,7 +4835,7 @@
 
         const lines = raw.split('\n')
             .map(l => l.trim())
-            .filter(l => l.length > 0 && !/^\[.*?\]$/.test(l)); // filter out header lines if any
+            .filter(l => l.length > 0 && !/^\[.*?\]$/.test(l));
 
         lrcLinesData = lines.map(line => ({
             text: line,
@@ -3034,7 +4867,6 @@
 
         lrcProgressIndicator.textContent = `Line ${Math.min(lrcCurrentIndex + 1, lrcLinesData.length)} of ${lrcLinesData.length}`;
 
-        // Auto-scroll to active row
         const activeElem = lrcLinesContainer.querySelector('.active-stamp-row');
         if (activeElem) {
             activeElem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3069,7 +4901,6 @@
 
     btnStampLine.addEventListener('click', stampCurrentLrcLine);
 
-    // Spacebar listener when LRC modal is active
     window.addEventListener('keydown', (e) => {
         if (lrcModal.classList.contains('active')) {
             if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
@@ -3146,8 +4977,12 @@
         const doctorBtn = box.querySelector('.doctor-toggle');
         const doctorTray = box.querySelector('.doctor-tray');
 
+        if (!box._lineNotes) {
+            box._lineNotes = getDefaultNotesForType(box.dataset.type || 'verse');
+        }
+
         box.addEventListener('click', (e) => {
-            if (!e.target.closest('.section-tools') && !e.target.closest('.doctor-tray')) {
+            if (!e.target.closest('.section-tools') && !e.target.closest('.doctor-tray') && !e.target.closest('.section-melody-panel') && !e.target.closest('.section-spell-bar')) {
                 setActiveSection(box);
             }
         });
@@ -3172,11 +5007,36 @@
             }
         };
 
-        const secRandBtn = box.querySelector('.btn-sec-random');
+        const secRandBtn = box.querySelector('.btn-sec-random:not(.btn-melody-random)');
         if (secRandBtn) {
             secRandBtn.onclick = (e) => {
                 e.stopPropagation();
                 randomizeSingleSection(box);
+            };
+        }
+
+        const melRandBtn = box.querySelector('.btn-melody-random');
+        if (melRandBtn) {
+            melRandBtn.onclick = (e) => {
+                e.stopPropagation();
+                const lines = textarea.value.split('\n').map(l => l.trim()).filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
+                box._lineNotes = generateRandomMelodyArray(Math.max(4, lines.length));
+                syncSectionMelodyUI(box);
+                syncMasterNotesFromSectionsIfMatched();
+                syncMasterMelodyUI();
+                refreshTtsWordList();
+                previewMelodySequence(box._lineNotes, Math.max(1, Math.min(4, lines.length || 4)));
+                showToast(`🎲 Randomized melody for ${box.querySelector('.section-badge').textContent.trim()}!`);
+            };
+        }
+
+        const melPrevBtn = box.querySelector('.btn-melody-preview');
+        if (melPrevBtn) {
+            melPrevBtn.onclick = (e) => {
+                e.stopPropagation();
+                const lines = textarea.value.split('\n').map(l => l.trim()).filter(l => l.length > 0 && !/^\[[^\]]*\]$/.test(l));
+                const notes = box._lineNotes || getDefaultNotesForType(box.dataset.type || 'verse');
+                previewMelodySequence(notes, Math.max(1, Math.min(lines.length || 4, notes.length)));
             };
         }
 
@@ -3731,7 +5591,7 @@
             <div class="section-meta">
                 <div class="section-badge-group">
                     <span class="drag-handle" title="Drag to rearrange">⠿</span>
-                    <span class="section-badge" style="color: #ffd166; background: #2c2108; border-color: #6e5015;">⚡ ${badgeName}</span>
+                    <span class="section-badge" style="color: #ffd166; background: #2c2108; border-color: #6e5015;">⚡ ${escapeHtml(badgeName)}</span>
                 </div>
                 <div class="section-tools">
                     <button class="btn-mini btn-sec-random" title="Randomize with smart word replacement">🎲 Random</button>
@@ -3742,7 +5602,23 @@
                     <button class="btn-mini btn-del-sec" style="color:#ff8080;">✕</button>
                 </div>
             </div>
-            <textarea class="section-textarea" spellcheck="false" placeholder="Write synth lyrics..."></textarea>
+            <textarea class="section-textarea" spellcheck="${spellCheckEnabled}" placeholder="Write synth lyrics..."></textarea>
+            <div class="section-spell-bar">
+                <div class="spell-report-head">
+                    <span class="sec-spell-summary">✅ Spell &amp; Prep OK</span>
+                </div>
+                <div class="spell-issues-list sec-spell-issues"></div>
+            </div>
+            <div class="section-melody-panel">
+                <div class="melody-panel-header">
+                    <span class="melody-panel-title">🎼 ${escapeHtml(badgeName.toUpperCase())} LINE MELODY (SPEECH PITCH)</span>
+                    <div style="display:flex; gap:5px;">
+                        <button class="btn-mini btn-sec-random btn-melody-random" title="Randomize line notes for this section">🎲 Random</button>
+                        <button class="btn-mini btn-melody-preview" title="Play notes sequence">🔊 Preview</button>
+                    </div>
+                </div>
+                <div class="melody-lines-list"></div>
+            </div>
             <div class="section-live-cadence">
                 <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CADENCE BREAKDOWN (WORD &bull; UNDER-CADENCE):</span>
                 <div class="interlinear-block section-interlinear"></div>
@@ -3754,6 +5630,7 @@
             <div class="doctor-tray"></div>
         `;
 
+        newBox._lineNotes = getDefaultNotesForType(type);
         sectionsContainer.appendChild(newBox);
         bindSectionEvents(newBox);
 
@@ -3806,6 +5683,7 @@
     /* =====================================================================
        INITIALIZATION
        ===================================================================== */
+    hydrateDictionaryFromStudio();
     renderWordGrid();
     randomizeFullTrack();
     generateFromRhythm();
