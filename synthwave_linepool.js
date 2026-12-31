@@ -7,9 +7,9 @@
  *
  * Features:
  *  - Greatly expanded section line pools (Verse: 100, Chorus: 70, Bridge: 50, Outro: 44).
- *  - Strict non-repeating end-rhyme word tracking.
- *  - AAAA and ABAB section generation anchored to Line 1 (and Line 2 for ABAB)
- *    matching both IPA rhyme family and exact per-word rhythmic cadence.
+ *  - Unbiased Fisher-Yates shuffle + history tracking so Line 1 always regenerates fresh.
+ *  - Diverse AAAA and ABAB section generation matching rhythm & IPA rhyme without
+ *    cloning Line 1's sentence structure or repeating end-rhyme words.
  */
 (function(global) {
     'use strict';
@@ -129,7 +129,6 @@
         ],
 
         chorus: [
-            // Anthemic Climax & High Energy Hooks
             "Electric horizon, call out my name",
             "Burning the wires, forgotten in flame",
             "Alive in the rhythm, alone in the sound",
@@ -203,7 +202,6 @@
         ],
 
         bridge: [
-            // Mood Shifts, Introspection & Arpeggios
             "C-R-T flickers, the frequency dies",
             "No road ahead under violet skies",
             "We can't slow down, we are overdue",
@@ -257,7 +255,6 @@
         ],
 
         outro: [
-            // Fading Cadence & Echoing Finality
             "Fade out slow into digital light",
             "Midnight chrome... lost in the night",
             "Neon... neon... fading away",
@@ -309,7 +306,6 @@
        2. EXPANDED BUILT-IN FALLBACK LEXICON
        ================================================================= */
     const THEMATIC_REPLACEMENTS = {
-        // Nouns
         "night": ["light", "sight", "flight", "height", "midnight"],
         "light": ["night", "sight", "flight", "height", "twilight"],
         "chrome": ["glass", "steel", "silver", "mesh", "frame"],
@@ -342,8 +338,6 @@
         "smoke": ["haze", "fog", "mist", "steam"],
         "synth": ["pulse", "beat", "wave", "signal"],
         "phantom": ["specter", "stranger", "shadow", "ghost"],
-
-        // Verbs
         "drive": ["ride", "race", "drift", "cruise", "glide", "speed"],
         "burn": ["turn", "glow", "bleed", "fade", "ignite", "flare"],
         "burning": ["turning", "bleeding", "glowing", "fading", "racing"],
@@ -354,8 +348,6 @@
         "screaming": ["roaring", "howling", "crying", "surging"],
         "shimmer": ["glimmer", "flicker", "linger", "wander"],
         "pulsing": ["glowing", "beating", "humming", "surging"],
-
-        // Adjectives
         "cold": ["dark", "deep", "sharp", "pure", "frozen", "hollow"],
         "dark": ["cold", "deep", "blind", "wild", "stark", "black"],
         "fast": ["swift", "hard", "wild", "past", "quick"],
@@ -371,7 +363,9 @@
 
     const KEEP_FUNCTION_WORDS = new Set([
         "the", "a", "an", "and", "but", "or", "nor", "so", "yet",
-        "in", "on", "at", "to", "for", "of", "with", "from", "by", "into", "onto", "upon", "across", "along", "underneath", "beside", "beyond", "between", "without", "behind", "before", "after", "through", "past", "down", "up", "off", "out",
+        "in", "on", "at", "to", "for", "of", "with", "from", "by", "into", "onto", "upon",
+        "across", "along", "underneath", "beside", "beyond", "between", "without", "behind",
+        "before", "after", "through", "past", "down", "up", "off", "out",
         "is", "are", "was", "were", "be", "been", "being",
         "have", "has", "had", "do", "does", "did",
         "will", "would", "can", "could", "should", "must", "can't", "won't", "don't",
@@ -379,6 +373,36 @@
         "my", "your", "our", "their", "this", "that", "these", "those",
         "as", "when", "while", "till", "until", "though", "if", "what", "only", "just", "all", "no", "every", "than"
     ]);
+
+    // Safe prepositions before a replaced noun so we don't produce "in the light" / "on the night" clashes
+    const SAFE_PRE_END_WORDS = new Set([
+        "the", "a", "an", "my", "your", "our", "their", "this", "that",
+        "of", "through", "into", "past", "beyond", "without", "to", "for", "with"
+    ]);
+
+    const RECENT_ANCHOR_HISTORY = [];
+    const MAX_RECENT_ANCHORS = 24;
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+        }
+        return copy;
+    }
+
+    function rememberAnchor(rawLine) {
+        if (!rawLine) return;
+        const idx = RECENT_ANCHOR_HISTORY.indexOf(rawLine);
+        if (idx !== -1) RECENT_ANCHOR_HISTORY.splice(idx, 1);
+        RECENT_ANCHOR_HISTORY.push(rawLine);
+        if (RECENT_ANCHOR_HISTORY.length > MAX_RECENT_ANCHORS) {
+            RECENT_ANCHOR_HISTORY.shift();
+        }
+    }
 
     /* =================================================================
        3. SMART RHYTHM & RHYME MUTATOR ENGINE
@@ -417,6 +441,16 @@
                 return global.SynthCadenceEngine.getWordRime(rawWord);
             }
             return '–';
+        },
+
+        countLineSyllables: function(lineStr) {
+            const words = String(lineStr || '').trim().split(/\s+/).filter(Boolean);
+            let total = 0;
+            const self = this;
+            words.forEach(function(w) {
+                total += self.syllableCountFromRhythm(self.getWordRhythm(w));
+            });
+            return total;
         },
 
         getEndRimeCandidates: function(targetRime, excludeWords) {
@@ -537,6 +571,107 @@
             return (leadingPunct ? leadingPunct[0] : '') + formatted + (trailingPunct ? trailingPunct[0] : '');
         },
 
+        /**
+         * Finds or adapts a DIFFERENT line from the pool (so it never clones Line 1's
+         * sentence structure) while matching anchorLine's syllable/rhythm cadence and
+         * targetRime, and NEVER reusing any word in usedEndWords.
+         */
+        findOrAdaptDiverseLine: function(anchorLine, targetRime, pool, usedEndWords, usedLineStrings, usedPoolTemplates) {
+            const self = this;
+            const anchorSylls = self.countLineSyllables(anchorLine);
+            const anchorWords = anchorLine.trim().split(/\s+/);
+            const anchorEndClean = self.cleanWord(anchorWords[anchorWords.length - 1]);
+            const anchorEndRhythm = self.getWordRhythm(anchorEndClean);
+            const anchorEndSylls = self.syllableCountFromRhythm(anchorEndRhythm);
+            const vocab = (global.SynthCadenceEngine && typeof global.SynthCadenceEngine.getAllWords === 'function')
+                ? global.SynthCadenceEngine.getAllWords()
+                : [];
+
+            const shuffledPool = shuffleArray(pool);
+
+            // Tier A: Natural pool line already ending in targetRime with similar rhythm and unused end word
+            for (let i = 0; i < shuffledPool.length; i++) {
+                const cand = shuffledPool[i];
+                if (usedPoolTemplates && usedPoolTemplates.has(cand)) continue;
+                const words = cand.trim().split(/\s+/);
+                const lastClean = self.cleanWord(words[words.length - 1]);
+                const rime = self.getWordRime(lastClean);
+                const sylls = self.countLineSyllables(cand);
+
+                if (rime === targetRime && !usedEndWords.has(lastClean) && Math.abs(sylls - anchorSylls) <= 2) {
+                    if (usedPoolTemplates) usedPoolTemplates.add(cand);
+                    usedEndWords.add(lastClean);
+                    const mutated = self.mutateLine(cand, { chance: 0.7, preserveEndWord: true });
+                    if (usedLineStrings) usedLineStrings.add(mutated);
+                    return mutated;
+                }
+            }
+
+            // Tier B: Distinct pool line with matching syllable rhythm whose end word is cleanly adapted to targetRime
+            const endRimeOptions = vocab.filter(function(w) {
+                return w.rime === targetRime && !usedEndWords.has(w.word.toLowerCase());
+            });
+
+            if (endRimeOptions.length > 0) {
+                for (let tolerance = 1; tolerance <= 2; tolerance++) {
+                    for (let i = 0; i < shuffledPool.length; i++) {
+                        const cand = shuffledPool[i];
+                        if (usedPoolTemplates && usedPoolTemplates.has(cand)) continue;
+
+                        const words = cand.trim().split(/\s+/);
+                        if (words.length < 4) continue;
+                        const sylls = self.countLineSyllables(cand);
+                        if (Math.abs(sylls - anchorSylls) > tolerance) continue;
+
+                        const lastRaw = words[words.length - 1];
+                        const lastClean = self.cleanWord(lastRaw);
+                        const lastEntry = self.getWordEntry(lastClean);
+                        if (!lastEntry) continue;
+
+                        const prevClean = self.cleanWord(words[words.length - 2]);
+                        const prevEntry = self.getWordEntry(prevClean);
+                        // Avoid swapping a noun immediately after in/on/at to prevent preposition clashes
+                        if ((prevClean === 'in' || prevClean === 'on' || prevClean === 'at') && lastEntry.pos === 'noun') {
+                            continue;
+                        }
+                        if (prevEntry && !SAFE_PRE_END_WORDS.has(prevClean) && prevEntry.pos !== 'adj' && prevEntry.pos !== 'verb') {
+                            continue;
+                        }
+
+                        const matchingEndCandidates = endRimeOptions.filter(function(w) {
+                            if (w.pos !== lastEntry.pos) return false;
+                            // Keep plural/singular agreement
+                            const origPlural = lastEntry.type && lastEntry.type.indexOf('plural') !== -1;
+                            const candPlural = w.type && w.type.indexOf('plural') !== -1;
+                            if (origPlural !== candPlural) return false;
+                            return self.syllableCountFromRhythm(w.rhythm) === anchorEndSylls ||
+                                self.syllableCountFromRhythm(w.rhythm) === self.syllableCountFromRhythm(lastEntry.rhythm);
+                        });
+
+                        const fallbackPosCandidates = matchingEndCandidates.length > 0
+                            ? matchingEndCandidates
+                            : endRimeOptions.filter(function(w) { return w.pos === lastEntry.pos; });
+
+                        if (fallbackPosCandidates.length > 0) {
+                            const chosenEnd = fallbackPosCandidates[Math.floor(Math.random() * fallbackPosCandidates.length)].word;
+                            if (usedPoolTemplates) usedPoolTemplates.add(cand);
+                            usedEndWords.add(chosenEnd.toLowerCase());
+                            words[words.length - 1] = self.formatWithOriginalPunctuation(lastRaw, chosenEnd);
+                            self.fixArticles(words);
+                            const adapted = self.mutateLine(words.join(' '), { chance: 0.65, preserveEndWord: true });
+                            if (!usedLineStrings || !usedLineStrings.has(adapted)) {
+                                if (usedLineStrings) usedLineStrings.add(adapted);
+                                return adapted;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Tier C: Fallback structural builder (heavily mutated so it's distinct)
+            return self.buildMatchingLine(anchorLine, targetRime, usedEndWords, usedLineStrings);
+        },
+
         buildMatchingLine: function(anchorLine, targetRime, usedEndWords, usedLineStrings) {
             const rawWords = anchorLine.trim().split(/\s+/);
             if (rawWords.length === 0) return anchorLine;
@@ -558,15 +693,13 @@
                     continue;
                 }
 
-                if (Math.random() < 0.85) {
-                    const sub = self.findSubstitute(rawTok, false, lineUsedInternal);
-                    if (sub) {
-                        outWords[i] = self.formatWithOriginalPunctuation(rawTok, sub);
-                        lineUsedInternal.add(sub.toLowerCase());
-                        continue;
-                    }
+                const sub = self.findSubstitute(rawTok, false, lineUsedInternal);
+                if (sub) {
+                    outWords[i] = self.formatWithOriginalPunctuation(rawTok, sub);
+                    lineUsedInternal.add(sub.toLowerCase());
+                } else {
+                    lineUsedInternal.add(clean);
                 }
-                lineUsedInternal.add(clean);
             }
 
             const lastRaw = outWords[lastIdx];
@@ -613,20 +746,6 @@
                 outWords[0] = outWords[0].charAt(0).toUpperCase() + outWords[0].slice(1);
             }
 
-            const result = outWords.join(' ');
-            if (usedLineStrings && usedLineStrings.has(result)) {
-                for (let i = 0; i < lastIdx; i++) {
-                    const clean = self.cleanWord(outWords[i]);
-                    if (clean && !KEEP_FUNCTION_WORDS.has(clean)) {
-                        const sub2 = self.findSubstitute(outWords[i], false, lineUsedInternal);
-                        if (sub2) {
-                            outWords[i] = self.formatWithOriginalPunctuation(outWords[i], sub2);
-                            break;
-                        }
-                    }
-                }
-            }
-
             const finalStr = outWords.join(' ');
             if (usedLineStrings) usedLineStrings.add(finalStr);
             return finalStr;
@@ -636,7 +755,7 @@
             if (!lineText || typeof lineText !== 'string') return lineText;
             options = options || {};
 
-            const chance = (typeof options.chance === 'number') ? options.chance : 0.75;
+            const chance = (typeof options.chance === 'number') ? options.chance : 0.8;
             if (Math.random() > chance) {
                 return lineText;
             }
@@ -660,8 +779,8 @@
 
             if (candidates.length === 0) return lineText;
 
-            const numMutations = Math.min(candidates.length, Math.random() < 0.65 ? 1 : 2);
-            const shuffled = candidates.slice().sort(function() { return 0.5 - Math.random(); });
+            const numMutations = Math.min(candidates.length, Math.random() < 0.55 ? 1 : 2);
+            const shuffled = shuffleArray(candidates);
             const selected = shuffled.slice(0, numMutations);
 
             const self = this;
@@ -686,7 +805,11 @@
         getLine: function(sectionType, options) {
             options = options || {};
             const pool = LINE_POOL[sectionType] || LINE_POOL.verse;
-            const rawLine = pool[Math.floor(Math.random() * pool.length)];
+            const shuffled = shuffleArray(pool);
+            const rawLine = shuffled.find(function(l) {
+                return RECENT_ANCHOR_HISTORY.indexOf(l) === -1;
+            }) || shuffled[0];
+            rememberAnchor(rawLine);
 
             if (options.mutate === false) {
                 return rawLine;
@@ -694,11 +817,16 @@
             return Mutator.mutateLine(rawLine, options);
         },
 
+        /**
+         * Generates a 4-line (or custom count) section where Line 1 is freshly chosen
+         * & varied, and subsequent lines follow AAAA or ABAB rhyme & rhythm with
+         * diverse sentence structures and zero repeated end-rhyme words.
+         */
         getSectionLines: function(sectionType, count, options) {
             count = count || 4;
             options = options || {};
-            const pool = (LINE_POOL[sectionType] || LINE_POOL.verse).slice();
-            const shuffled = pool.sort(function() { return 0.5 - Math.random(); });
+            const pool = LINE_POOL[sectionType] || LINE_POOL.verse;
+            const shuffled = shuffleArray(pool);
 
             let scheme = options.scheme || 'auto';
             if (scheme === 'auto') {
@@ -707,6 +835,7 @@
 
             const usedEndWords = new Set();
             const usedLineStrings = new Set();
+            const usedPoolTemplates = new Set();
 
             function countDistinctRimes(lineStr) {
                 const toks = lineStr.trim().split(/\s+/);
@@ -718,13 +847,20 @@
             }
 
             const minNeededA = (scheme === 'AAAA') ? Math.max(4, count) : 2;
+
+            // Pick a fresh Line 1 not in RECENT_ANCHOR_HISTORY whenever possible
             let line1Raw = shuffled.find(function(l) {
+                return RECENT_ANCHOR_HISTORY.indexOf(l) === -1 && countDistinctRimes(l).count >= minNeededA;
+            }) || shuffled.find(function(l) {
                 return countDistinctRimes(l).count >= minNeededA;
             }) || shuffled[0];
 
+            rememberAnchor(line1Raw);
+            usedPoolTemplates.add(line1Raw);
+
             let line1 = (options.mutate === false)
                 ? line1Raw
-                : Mutator.mutateLine(line1Raw, { chance: 0.7, preserveEndWord: false, excludeEndWords: usedEndWords });
+                : Mutator.mutateLine(line1Raw, { chance: 0.8, preserveEndWord: false, excludeEndWords: usedEndWords });
 
             const info1 = countDistinctRimes(line1);
             const rimeA = info1.rime;
@@ -738,22 +874,32 @@
             if (scheme === 'AAAA') {
                 const lines = [line1];
                 for (let i = 1; i < count; i++) {
-                    const nextLine = Mutator.buildMatchingLine(line1, rimeA, usedEndWords, usedLineStrings);
+                    const nextLine = Mutator.findOrAdaptDiverseLine(line1, rimeA, pool, usedEndWords, usedLineStrings, usedPoolTemplates);
                     lines.push(nextLine);
                 }
                 return lines;
             }
 
+            // ABAB: pick fresh Line 2 with a different rime family
             let line2Raw = shuffled.find(function(l) {
+                if (usedPoolTemplates.has(l)) return false;
+                if (RECENT_ANCHOR_HISTORY.indexOf(l) !== -1) return false;
                 const info = countDistinctRimes(l);
                 return info.rime !== rimeA && info.count >= 2 && !usedEndWords.has(info.lastClean);
             }) || shuffled.find(function(l) {
-                return !usedEndWords.has(countDistinctRimes(l).lastClean);
+                if (usedPoolTemplates.has(l)) return false;
+                const info = countDistinctRimes(l);
+                return info.rime !== rimeA && info.count >= 2 && !usedEndWords.has(info.lastClean);
+            }) || shuffled.find(function(l) {
+                return !usedPoolTemplates.has(l) && !usedEndWords.has(countDistinctRimes(l).lastClean);
             }) || shuffled[1] || shuffled[0];
+
+            rememberAnchor(line2Raw);
+            usedPoolTemplates.add(line2Raw);
 
             let line2 = (options.mutate === false)
                 ? line2Raw
-                : Mutator.mutateLine(line2Raw, { chance: 0.7, preserveEndWord: false, excludeEndWords: usedEndWords });
+                : Mutator.mutateLine(line2Raw, { chance: 0.8, preserveEndWord: false, excludeEndWords: usedEndWords });
 
             const info2 = countDistinctRimes(line2);
             const rimeB = info2.rime;
@@ -763,21 +909,23 @@
             const result = [line1, line2];
             for (let i = 2; i < count; i++) {
                 if (i % 2 === 0) {
-                    result.push(Mutator.buildMatchingLine(line1, rimeA, usedEndWords, usedLineStrings));
+                    result.push(Mutator.findOrAdaptDiverseLine(line1, rimeA, pool, usedEndWords, usedLineStrings, usedPoolTemplates));
                 } else {
-                    result.push(Mutator.buildMatchingLine(line2, rimeB, usedEndWords, usedLineStrings));
+                    result.push(Mutator.findOrAdaptDiverseLine(line2, rimeB, pool, usedEndWords, usedLineStrings, usedPoolTemplates));
                 }
             }
             return result;
         },
 
-        rerollMatchingLine: function(anchorLine, excludeEndWords) {
+        rerollMatchingLine: function(anchorLine, excludeEndWords, sectionType) {
             const toks = anchorLine.trim().split(/\s+/);
             const lastClean = Mutator.cleanWord(toks[toks.length - 1]);
             const rime = Mutator.getWordRime(lastClean);
             const used = new Set(excludeEndWords || []);
             used.add(lastClean);
-            return Mutator.buildMatchingLine(anchorLine, rime, used, null);
+            const pool = LINE_POOL[sectionType] || LINE_POOL.verse;
+            const usedTemplates = new Set([anchorLine]);
+            return Mutator.findOrAdaptDiverseLine(anchorLine, rime, pool, used, null, usedTemplates);
         },
 
         mutateLine: function(text, options) {
