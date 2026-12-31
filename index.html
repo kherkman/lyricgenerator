@@ -117,7 +117,7 @@
         .toolbar {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.6rem;
+            gap: 0.65rem;
             align-items: center;
         }
 
@@ -162,12 +162,24 @@
         .btn-accent { border-color: #00f0ff; color: #00f0ff; }
         .btn-accent:hover { background: rgba(0, 240, 255, 0.15); }
 
+        /* Larger, prominent Full Lyrics View hero button */
         .btn-stage {
-            background: linear-gradient(135deg, #00f0ff, #0077ff);
-            color: #080a14;
-            font-weight: 800;
-            border-color: #00f0ff;
-            box-shadow: 0 4px 16px rgba(0, 240, 255, 0.4);
+            background: linear-gradient(135deg, #00f0ff 0%, #0088ff 100%);
+            color: #060a14;
+            font-weight: 900;
+            font-size: 1.05rem;
+            padding: 0.92rem 1.75rem;
+            letter-spacing: 1.6px;
+            border: 2px solid #9cf7ff;
+            border-radius: 16px;
+            box-shadow: 0 6px 26px rgba(0, 240, 255, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-stage:hover {
+            transform: translateY(-3px) scale(1.03);
+            color: #040812;
+            border-color: #ffffff;
+            box-shadow: 0 10px 34px rgba(0, 240, 255, 0.85), inset 0 0 16px rgba(255, 255, 255, 0.55);
         }
 
         .btn-lrc {
@@ -220,7 +232,7 @@
             border-radius: 20px;
             font-size: 0.75rem;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
             font-weight: 600;
@@ -1539,7 +1551,7 @@
             user-select: none;
         }
 
-        /* STAGE VIEW MODAL + STAGE SPEECH CONTROLS */
+        /* STAGE VIEW MODAL + STAGE SPEECH & VISIBILITY CONTROLS */
         .stage-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -1558,7 +1570,7 @@
             background: radial-gradient(circle at 50% 20%, #151a36 0%, #080b16 80%);
             border: 2px solid #3c548a;
             border-radius: 28px;
-            max-width: 950px;
+            max-width: 980px;
             width: 100%;
             height: 90vh;
             padding: 2rem 2.2rem;
@@ -1579,7 +1591,7 @@
             background: #080e1f;
             border: 1px solid #2b4175;
             border-radius: 14px;
-            padding: 0.7rem 1rem;
+            padding: 0.75rem 1rem;
         }
 
         .stage-speech-buttons {
@@ -1635,15 +1647,15 @@
         }
 
         #stageLyricsOutput .word-unit.stage-speaking-word {
-            background: linear-gradient(135deg, rgba(255, 42, 133, 0.85), rgba(157, 78, 221, 0.85));
+            background: linear-gradient(135deg, rgba(255, 42, 133, 0.9), rgba(157, 78, 221, 0.9));
             border-color: #ff99cc;
-            box-shadow: 0 0 18px rgba(255, 42, 133, 0.85);
+            box-shadow: 0 0 18px rgba(255, 42, 133, 0.9);
             transform: scale(1.08);
         }
 
         #stageLyricsOutput .word-unit.stage-speaking-word .w-text {
             color: #ffffff;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
         }
 
         /* TOAST */
@@ -2319,7 +2331,13 @@
     <div class="stage-content">
         <div class="modal-header">
             <div class="modal-title" style="color: var(--neon-cyan); letter-spacing: 2px;">📼 SYNTHWAVE MASTER LYRICS SHEET</div>
-            <div style="display: flex; gap: 8px; align-items: center;">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <button class="toggle-btn active-rhyme" id="btnStageToggleRhymes">
+                    <span id="stageRhymeToggleIcon">👁️</span> <span id="stageRhymeToggleText">Rhymes: VISIBLE</span>
+                </button>
+                <button class="toggle-btn active-rhythm" id="btnStageToggleRhythms">
+                    <span id="stageRhythmToggleIcon">⏱️</span> <span id="stageRhythmToggleText">Rhythms: VISIBLE</span>
+                </button>
                 <button class="btn btn-mini" id="btnStageCopy">📋 Copy Clean Lyrics</button>
                 <button class="modal-close" id="btnCloseStage">&times;</button>
             </div>
@@ -2416,6 +2434,112 @@
 
     function escapeHtml(text) {
         return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    /* =====================================================================
+       HYBRID REAL-TIME WORD TRACKER HELPERS (ONBOUNDARY + WATCHDOG TIMER)
+       ===================================================================== */
+    function estimateWordSpeakDurationMs(wordStr, rate, isLineEnd) {
+        const clean = String(wordStr || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+        let sylls = 1;
+        if (clean.length > 3) {
+            const stripped = clean.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+            const matches = stripped.match(/[aeiouy]{1,2}/g);
+            sylls = matches ? Math.max(1, matches.length) : 1;
+        }
+        const isShortFunc = /^(the|a|an|in|on|at|to|of|for|by|and|or|is|as|it|we|he|i|my)$/i.test(clean);
+        let ms = isShortFunc ? 145 : (65 + sylls * 185);
+        if (/[,;:\-]$/.test(wordStr)) ms += 170;
+        if (/[.!?…]$/.test(wordStr)) ms += 240;
+        if (isLineEnd) ms += 190;
+        return Math.max(95, ms / (rate || 1.0));
+    }
+
+    function createHybridWordTracker(tokens, startIdx, endIdx, rate, onWordChange) {
+        let currentIdx = startIdx;
+        let lastBoundaryIdx = startIdx;
+        let lastBoundaryTime = performance.now();
+        let nextWordDueTime = lastBoundaryTime + estimateWordSpeakDurationMs(
+            tokens[currentIdx] ? tokens[currentIdx].word : '',
+            rate,
+            tokens[currentIdx + 1] ? tokens[currentIdx + 1].lineIndex !== tokens[currentIdx].lineIndex : true
+        );
+        let speedScale = 1.0;
+        let paused = false;
+        let stopped = false;
+
+        function scheduleNextFrom(idx, now) {
+            const tok = tokens[idx];
+            if (!tok) return;
+            const nextTok = tokens[idx + 1];
+            const isLineEnd = !nextTok || nextTok.lineIndex !== tok.lineIndex;
+            const estMs = estimateWordSpeakDurationMs(tok.word, rate, isLineEnd) * speedScale;
+            nextWordDueTime = now + estMs;
+        }
+
+        const timerId = setInterval(() => {
+            if (stopped || paused) return;
+            const now = performance.now();
+            if (currentIdx < endIdx && now >= nextWordDueTime) {
+                currentIdx++;
+                onWordChange(currentIdx);
+                scheduleNextFrom(currentIdx, now);
+            }
+        }, 35);
+
+        return {
+            notifyBoundary: function(absCharIndex) {
+                if (stopped) return;
+                const now = performance.now();
+                let matchedIdx = currentIdx;
+                for (let i = startIdx; i <= endIdx; i++) {
+                    const t = tokens[i];
+                    if (!t) continue;
+                    if (absCharIndex >= t.charStart && absCharIndex <= t.charEnd) {
+                        matchedIdx = i;
+                        break;
+                    }
+                    if (t.charStart <= absCharIndex) {
+                        matchedIdx = i;
+                    } else {
+                        break;
+                    }
+                }
+                if (matchedIdx > lastBoundaryIdx) {
+                    // Self-calibrate speedScale based on actual voice timing between boundary events
+                    let expectedElapsed = 0;
+                    for (let k = lastBoundaryIdx; k < matchedIdx; k++) {
+                        const tk = tokens[k];
+                        const nx = tokens[k + 1];
+                        expectedElapsed += estimateWordSpeakDurationMs(tk.word, rate, !nx || nx.lineIndex !== tk.lineIndex);
+                    }
+                    const actualElapsed = now - lastBoundaryTime;
+                    if (expectedElapsed > 80 && actualElapsed > 60) {
+                        const observedScale = actualElapsed / expectedElapsed;
+                        speedScale = Math.max(0.55, Math.min(1.65, speedScale * 0.5 + observedScale * 0.5));
+                    }
+                    lastBoundaryIdx = matchedIdx;
+                    lastBoundaryTime = now;
+                }
+                if (matchedIdx !== currentIdx) {
+                    currentIdx = matchedIdx;
+                    onWordChange(currentIdx);
+                }
+                scheduleNextFrom(currentIdx, now);
+            },
+            setPaused: function(isPaused) {
+                paused = isPaused;
+                if (!isPaused) {
+                    const now = performance.now();
+                    lastBoundaryTime = now;
+                    scheduleNextFrom(currentIdx, now);
+                }
+            },
+            stop: function() {
+                stopped = true;
+                clearInterval(timerId);
+            }
+        };
     }
 
     /* =====================================================================
@@ -3144,49 +3268,64 @@
     }
 
     /* =====================================================================
-       TOGGLES: RHYMES VISIBLE & RHYTHMS VISIBLE
+       SYNCED RHYME & RHYTHM VISIBILITY TOGGLES (MAIN + STAGE MODAL)
        ===================================================================== */
     const btnToggleRhymes = document.getElementById('btnToggleRhymes');
     const rhymeToggleIcon = document.getElementById('rhymeToggleIcon');
     const rhymeToggleText = document.getElementById('rhymeToggleText');
-
-    btnToggleRhymes.addEventListener('click', () => {
-        rhymesVisible = !rhymesVisible;
-        if (rhymesVisible) {
-            document.body.classList.remove('hide-rhymes');
-            btnToggleRhymes.classList.add('active-rhyme');
-            rhymeToggleIcon.textContent = '👁️';
-            rhymeToggleText.textContent = 'Rhymes: VISIBLE';
-            showToast('Word rhymes displayed under each line.');
-        } else {
-            document.body.classList.add('hide-rhymes');
-            btnToggleRhymes.classList.remove('active-rhyme');
-            rhymeToggleIcon.textContent = '🕶️';
-            rhymeToggleText.textContent = 'Rhymes: HIDDEN';
-            showToast('Word rhymes hidden.');
-        }
-    });
+    const btnStageToggleRhymes = document.getElementById('btnStageToggleRhymes');
+    const stageRhymeToggleIcon = document.getElementById('stageRhymeToggleIcon');
+    const stageRhymeToggleText = document.getElementById('stageRhymeToggleText');
 
     const btnToggleRhythms = document.getElementById('btnToggleRhythms');
     const rhythmToggleIcon = document.getElementById('rhythmToggleIcon');
     const rhythmToggleText = document.getElementById('rhythmToggleText');
+    const btnStageToggleRhythms = document.getElementById('btnStageToggleRhythms');
+    const stageRhythmToggleIcon = document.getElementById('stageRhythmToggleIcon');
+    const stageRhythmToggleText = document.getElementById('stageRhythmToggleText');
 
-    btnToggleRhythms.addEventListener('click', () => {
-        rhythmsVisible = !rhythmsVisible;
-        if (rhythmsVisible) {
+    function setRhymesVisible(visible, showNotice = true) {
+        rhymesVisible = visible;
+        if (visible) {
+            document.body.classList.remove('hide-rhymes');
+            btnToggleRhymes.classList.add('active-rhyme');
+            btnStageToggleRhymes.classList.add('active-rhyme');
+            rhymeToggleIcon.textContent = stageRhymeToggleIcon.textContent = '👁️';
+            rhymeToggleText.textContent = stageRhymeToggleText.textContent = 'Rhymes: VISIBLE';
+            if (showNotice) showToast('Word rhymes displayed under each line.');
+        } else {
+            document.body.classList.add('hide-rhymes');
+            btnToggleRhymes.classList.remove('active-rhyme');
+            btnStageToggleRhymes.classList.remove('active-rhyme');
+            rhymeToggleIcon.textContent = stageRhymeToggleIcon.textContent = '🕶️';
+            rhymeToggleText.textContent = stageRhymeToggleText.textContent = 'Rhymes: HIDDEN';
+            if (showNotice) showToast('Word rhymes hidden.');
+        }
+    }
+
+    function setRhythmsVisible(visible, showNotice = true) {
+        rhythmsVisible = visible;
+        if (visible) {
             document.body.classList.remove('hide-rhythms');
             btnToggleRhythms.classList.add('active-rhythm');
-            rhythmToggleIcon.textContent = '⏱️';
-            rhythmToggleText.textContent = 'Rhythms: VISIBLE';
-            showToast('Word rhythms displayed under each line.');
+            btnStageToggleRhythms.classList.add('active-rhythm');
+            rhythmToggleIcon.textContent = stageRhythmToggleIcon.textContent = '⏱️';
+            rhythmToggleText.textContent = stageRhythmToggleText.textContent = 'Rhythms: VISIBLE';
+            if (showNotice) showToast('Word rhythms displayed under each line.');
         } else {
             document.body.classList.add('hide-rhythms');
             btnToggleRhythms.classList.remove('active-rhythm');
-            rhythmToggleIcon.textContent = '⏳';
-            rhythmToggleText.textContent = 'Rhythms: HIDDEN';
-            showToast('Word rhythms hidden.');
+            btnStageToggleRhythms.classList.remove('active-rhythm');
+            rhythmToggleIcon.textContent = stageRhythmToggleIcon.textContent = '⏳';
+            rhythmToggleText.textContent = stageRhythmToggleText.textContent = 'Rhythms: HIDDEN';
+            if (showNotice) showToast('Word rhythms hidden.');
         }
-    });
+    }
+
+    btnToggleRhymes.addEventListener('click', () => setRhymesVisible(!rhymesVisible, true));
+    btnStageToggleRhymes.addEventListener('click', () => setRhymesVisible(!rhymesVisible, true));
+    btnToggleRhythms.addEventListener('click', () => setRhythmsVisible(!rhythmsVisible, true));
+    btnStageToggleRhythms.addEventListener('click', () => setRhythmsVisible(!rhythmsVisible, true));
 
     /* =====================================================================
        ENGLISH TEXT-TO-SPEECH (PLAY/PAUSE, STOP, START WORD, VOICE & MELODY)
@@ -3219,6 +3358,7 @@
     let ttsManualPaused = false;
     let ttsCurrentUtteranceId = 0;
     let ttsActiveVoiceObj = null;
+    let mainWordTracker = null;
 
     function populateTtsVoices() {
         if (!('speechSynthesis' in window)) {
@@ -3522,8 +3662,16 @@
         utterance.pitch = Math.max(0.2, Math.min(2.0, basePitch));
     }
 
+    function stopMainTracker() {
+        if (mainWordTracker) {
+            mainWordTracker.stop();
+            mainWordTracker = null;
+        }
+    }
+
     function speakLineChain(lineIdx, startCharAbsolute, myId) {
         if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
+        stopMainTracker();
         if (lineIdx >= ttsLineEntries.length) {
             ttsState = 'idle';
             ttsCurrentSpokenIndex = ttsStartWordIndex;
@@ -3544,7 +3692,8 @@
 
         ttsCurrentSpokenLineIdx = lineIdx;
         const firstTokOnSlice = ttsTokens.find(t => t.lineIndex === lineIdx && t.charStart >= sliceStart);
-        if (firstTokOnSlice) ttsCurrentSpokenIndex = firstTokOnSlice.index;
+        const sliceFirstIdx = firstTokOnSlice ? firstTokOnSlice.index : lineEntry.firstTokenIndex;
+        ttsCurrentSpokenIndex = sliceFirstIdx;
 
         const utterance = new SpeechSynthesisUtterance(lineSubtext);
         const sliderPitch = parseFloat(ttsPitch.value) || 1.0;
@@ -3557,29 +3706,29 @@
         highlightTtsChips();
         updateTtsStatusUI();
 
+        mainWordTracker = createHybridWordTracker(
+            ttsTokens,
+            sliceFirstIdx,
+            lineEntry.lastTokenIndex,
+            utterance.rate,
+            (newIdx) => {
+                if (myId !== ttsCurrentUtteranceId) return;
+                ttsCurrentSpokenIndex = newIdx;
+                ttsCurrentSpokenLineIdx = ttsTokens[newIdx] ? ttsTokens[newIdx].lineIndex : lineIdx;
+                highlightTtsChips();
+                updateTtsStatusUI();
+            }
+        );
+
         utterance.onboundary = (event) => {
-            if (myId !== ttsCurrentUtteranceId) return;
-            if (event.name === 'word' || typeof event.charIndex === 'number') {
-                const absChar = sliceStart + event.charIndex;
-                let foundIdx = ttsCurrentSpokenIndex;
-                for (let i = lineEntry.firstTokenIndex; i <= lineEntry.lastTokenIndex; i++) {
-                    if (i < 0 || i >= ttsTokens.length) continue;
-                    if (absChar >= ttsTokens[i].charStart && absChar <= ttsTokens[i].charEnd) {
-                        foundIdx = i;
-                        break;
-                    }
-                    if (ttsTokens[i].charStart <= absChar) foundIdx = i;
-                    else break;
-                }
-                if (foundIdx !== ttsCurrentSpokenIndex) {
-                    ttsCurrentSpokenIndex = foundIdx;
-                    highlightTtsChips();
-                    updateTtsStatusUI();
-                }
+            if (myId !== ttsCurrentUtteranceId || !mainWordTracker) return;
+            if (typeof event.charIndex === 'number') {
+                mainWordTracker.notifyBoundary(sliceStart + event.charIndex);
             }
         };
 
         utterance.onend = () => {
+            stopMainTracker();
             if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
             const nextLine = lineIdx + 1;
             const nextStartChar = nextLine < ttsLineEntries.length ? ttsLineEntries[nextLine].charStart : 0;
@@ -3587,6 +3736,7 @@
         };
 
         utterance.onerror = () => {
+            stopMainTracker();
             if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
             ttsState = 'idle';
             ttsCurrentSpokenLineIdx = -1;
@@ -3604,6 +3754,7 @@
         }
 
         stopStageSpeech();
+        stopMainTracker();
         refreshTtsWordList();
         if (ttsTokens.length === 0) {
             showToast("No English lyrics to speak!");
@@ -3645,31 +3796,31 @@
             ttsCurrentSpokenLineIdx = startTok.lineIndex;
             highlightTtsChips();
             updateTtsStatusUI();
-        };
-
-        utterance.onboundary = (event) => {
-            if (myId !== ttsCurrentUtteranceId) return;
-            if (event.name === 'word' || typeof event.charIndex === 'number') {
-                const absChar = startTok.charStart + event.charIndex;
-                let foundIdx = ttsCurrentSpokenIndex;
-                for (let i = clampedStart; i < ttsTokens.length; i++) {
-                    if (absChar >= ttsTokens[i].charStart && absChar <= ttsTokens[i].charEnd) {
-                        foundIdx = i;
-                        break;
-                    }
-                    if (ttsTokens[i].charStart <= absChar) foundIdx = i;
-                    else break;
-                }
-                if (foundIdx !== ttsCurrentSpokenIndex) {
-                    ttsCurrentSpokenIndex = foundIdx;
-                    ttsCurrentSpokenLineIdx = ttsTokens[foundIdx].lineIndex;
+            stopMainTracker();
+            mainWordTracker = createHybridWordTracker(
+                ttsTokens,
+                clampedStart,
+                ttsTokens.length - 1,
+                utterance.rate,
+                (newIdx) => {
+                    if (myId !== ttsCurrentUtteranceId) return;
+                    ttsCurrentSpokenIndex = newIdx;
+                    ttsCurrentSpokenLineIdx = ttsTokens[newIdx] ? ttsTokens[newIdx].lineIndex : -1;
                     highlightTtsChips();
                     updateTtsStatusUI();
                 }
+            );
+        };
+
+        utterance.onboundary = (event) => {
+            if (myId !== ttsCurrentUtteranceId || !mainWordTracker) return;
+            if (typeof event.charIndex === 'number') {
+                mainWordTracker.notifyBoundary(startTok.charStart + event.charIndex);
             }
         };
 
         utterance.onend = () => {
+            stopMainTracker();
             if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
             ttsState = 'idle';
             ttsCurrentSpokenIndex = ttsStartWordIndex;
@@ -3679,6 +3830,7 @@
         };
 
         utterance.onerror = () => {
+            stopMainTracker();
             if (myId !== ttsCurrentUtteranceId || ttsManualPaused) return;
             ttsState = 'idle';
             ttsCurrentSpokenLineIdx = -1;
@@ -3690,6 +3842,7 @@
     }
 
     function stopTtsSpeech() {
+        stopMainTracker();
         ttsManualPaused = false;
         ttsCurrentUtteranceId++;
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -3708,7 +3861,9 @@
         if (ttsState === 'idle') {
             speakTtsFromIndex(ttsStartWordIndex);
         } else if (ttsState === 'playing') {
+            if (mainWordTracker) mainWordTracker.setPaused(true);
             if (ttsActiveVoiceObj && !ttsActiveVoiceObj.localService) {
+                stopMainTracker();
                 ttsManualPaused = true;
                 ttsCurrentUtteranceId++;
                 window.speechSynthesis.cancel();
@@ -3727,6 +3882,7 @@
                 speakTtsFromIndex(ttsCurrentSpokenIndex);
             } else {
                 window.speechSynthesis.resume();
+                if (mainWordTracker) mainWordTracker.setPaused(false);
                 ttsState = 'playing';
                 highlightTtsChips();
                 updateTtsStatusUI();
@@ -4660,6 +4816,15 @@
     let stageSpeechState = 'idle'; // 'idle' | 'playing' | 'paused'
     let stageManualPaused = false;
     let stageUtteranceId = 0;
+    let stageWordTracker = null;
+    let stageLastScrolledLine = -1;
+
+    function stopStageTracker() {
+        if (stageWordTracker) {
+            stageWordTracker.stop();
+            stageWordTracker = null;
+        }
+    }
 
     function updateStageSpeechStatusUI() {
         if (stageTokens.length === 0) {
@@ -4697,7 +4862,8 @@
             tok.el.classList.toggle('stage-start-word', tok.index === stageStartWordIndex);
             const isSpeakingNow = (stageSpeechState === 'playing' || stageSpeechState === 'paused') && tok.index === stageCurrentSpokenIndex;
             tok.el.classList.toggle('stage-speaking-word', isSpeakingNow);
-            if (isSpeakingNow && stageSpeechState === 'playing') {
+            if (isSpeakingNow && stageSpeechState === 'playing' && tok.lineIndex !== stageLastScrolledLine) {
+                stageLastScrolledLine = tok.lineIndex;
                 tok.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         });
@@ -4763,15 +4929,18 @@
 
         stageStartWordIndex = 0;
         stageCurrentSpokenIndex = 0;
+        stageLastScrolledLine = -1;
         highlightStageWords();
         updateStageSpeechStatusUI();
     }
 
     function speakStageLineChain(lineIdx, startCharAbs, myId) {
         if (myId !== stageUtteranceId || stageManualPaused) return;
+        stopStageTracker();
         if (lineIdx >= stageLines.length) {
             stageSpeechState = 'idle';
             stageCurrentSpokenIndex = stageStartWordIndex;
+            stageLastScrolledLine = -1;
             highlightStageWords();
             updateStageSpeechStatusUI();
             return;
@@ -4786,7 +4955,8 @@
         }
 
         const firstTokOnSlice = stageTokens.find(t => t.lineIndex === lineIdx && t.charStart >= sliceStart);
-        if (firstTokOnSlice) stageCurrentSpokenIndex = firstTokOnSlice.index;
+        const sliceFirstIdx = firstTokOnSlice ? firstTokOnSlice.index : lineEntry.firstTokenIndex;
+        stageCurrentSpokenIndex = sliceFirstIdx;
 
         const utterance = new SpeechSynthesisUtterance(lineSubtext);
         const sliderPitch = parseFloat(ttsPitch.value) || 1.0;
@@ -4799,29 +4969,28 @@
         highlightStageWords();
         updateStageSpeechStatusUI();
 
+        stageWordTracker = createHybridWordTracker(
+            stageTokens,
+            sliceFirstIdx,
+            lineEntry.lastTokenIndex,
+            utterance.rate,
+            (newIdx) => {
+                if (myId !== stageUtteranceId) return;
+                stageCurrentSpokenIndex = newIdx;
+                highlightStageWords();
+                updateStageSpeechStatusUI();
+            }
+        );
+
         utterance.onboundary = (event) => {
-            if (myId !== stageUtteranceId) return;
-            if (event.name === 'word' || typeof event.charIndex === 'number') {
-                const absChar = sliceStart + event.charIndex;
-                let foundIdx = stageCurrentSpokenIndex;
-                for (let i = lineEntry.firstTokenIndex; i <= lineEntry.lastTokenIndex; i++) {
-                    if (i < 0 || i >= stageTokens.length) continue;
-                    if (absChar >= stageTokens[i].charStart && absChar <= stageTokens[i].charEnd) {
-                        foundIdx = i;
-                        break;
-                    }
-                    if (stageTokens[i].charStart <= absChar) foundIdx = i;
-                    else break;
-                }
-                if (foundIdx !== stageCurrentSpokenIndex) {
-                    stageCurrentSpokenIndex = foundIdx;
-                    highlightStageWords();
-                    updateStageSpeechStatusUI();
-                }
+            if (myId !== stageUtteranceId || !stageWordTracker) return;
+            if (typeof event.charIndex === 'number') {
+                stageWordTracker.notifyBoundary(sliceStart + event.charIndex);
             }
         };
 
         utterance.onend = () => {
+            stopStageTracker();
             if (myId !== stageUtteranceId || stageManualPaused) return;
             const nextLine = lineIdx + 1;
             const nextStart = nextLine < stageLines.length ? stageLines[nextLine].charStart : 0;
@@ -4829,6 +4998,7 @@
         };
 
         utterance.onerror = () => {
+            stopStageTracker();
             if (myId !== stageUtteranceId || stageManualPaused) return;
             stageSpeechState = 'idle';
             highlightStageWords();
@@ -4849,6 +5019,7 @@
         }
 
         stopTtsSpeech();
+        stopStageTracker();
         const clampedStart = Math.max(0, Math.min(startIdx, stageTokens.length - 1));
         const startTok = stageTokens[clampedStart];
 
@@ -4858,6 +5029,7 @@
 
         stageCurrentSpokenIndex = clampedStart;
         stageSpeechState = 'playing';
+        stageLastScrolledLine = -1;
 
         if (melodyModeEnabled) {
             speakStageLineChain(startTok.lineIndex, startTok.charStart, myId);
@@ -4879,38 +5051,40 @@
             stageCurrentSpokenIndex = clampedStart;
             highlightStageWords();
             updateStageSpeechStatusUI();
-        };
-
-        utterance.onboundary = (event) => {
-            if (myId !== stageUtteranceId) return;
-            if (event.name === 'word' || typeof event.charIndex === 'number') {
-                const absChar = startTok.charStart + event.charIndex;
-                let foundIdx = stageCurrentSpokenIndex;
-                for (let i = clampedStart; i < stageTokens.length; i++) {
-                    if (absChar >= stageTokens[i].charStart && absChar <= stageTokens[i].charEnd) {
-                        foundIdx = i;
-                        break;
-                    }
-                    if (stageTokens[i].charStart <= absChar) foundIdx = i;
-                    else break;
-                }
-                if (foundIdx !== stageCurrentSpokenIndex) {
-                    stageCurrentSpokenIndex = foundIdx;
+            stopStageTracker();
+            stageWordTracker = createHybridWordTracker(
+                stageTokens,
+                clampedStart,
+                stageTokens.length - 1,
+                utterance.rate,
+                (newIdx) => {
+                    if (myId !== stageUtteranceId) return;
+                    stageCurrentSpokenIndex = newIdx;
                     highlightStageWords();
                     updateStageSpeechStatusUI();
                 }
+            );
+        };
+
+        utterance.onboundary = (event) => {
+            if (myId !== stageUtteranceId || !stageWordTracker) return;
+            if (typeof event.charIndex === 'number') {
+                stageWordTracker.notifyBoundary(startTok.charStart + event.charIndex);
             }
         };
 
         utterance.onend = () => {
+            stopStageTracker();
             if (myId !== stageUtteranceId || stageManualPaused) return;
             stageSpeechState = 'idle';
             stageCurrentSpokenIndex = stageStartWordIndex;
+            stageLastScrolledLine = -1;
             highlightStageWords();
             updateStageSpeechStatusUI();
         };
 
         utterance.onerror = () => {
+            stopStageTracker();
             if (myId !== stageUtteranceId || stageManualPaused) return;
             stageSpeechState = 'idle';
             highlightStageWords();
@@ -4921,11 +5095,13 @@
     }
 
     function stopStageSpeech() {
+        stopStageTracker();
         stageManualPaused = false;
         stageUtteranceId++;
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         stageSpeechState = 'idle';
         stageCurrentSpokenIndex = stageStartWordIndex;
+        stageLastScrolledLine = -1;
         highlightStageWords();
         updateStageSpeechStatusUI();
     }
@@ -4938,7 +5114,9 @@
         if (stageSpeechState === 'idle') {
             speakStageFromIndex(stageStartWordIndex);
         } else if (stageSpeechState === 'playing') {
+            if (stageWordTracker) stageWordTracker.setPaused(true);
             if (ttsActiveVoiceObj && !ttsActiveVoiceObj.localService) {
+                stopStageTracker();
                 stageManualPaused = true;
                 stageUtteranceId++;
                 window.speechSynthesis.cancel();
@@ -4957,6 +5135,7 @@
                 speakStageFromIndex(stageCurrentSpokenIndex);
             } else {
                 window.speechSynthesis.resume();
+                if (stageWordTracker) stageWordTracker.setPaused(false);
                 stageSpeechState = 'playing';
                 highlightStageWords();
                 updateStageSpeechStatusUI();
@@ -5054,6 +5233,8 @@
         }
 
         indexStageDomWords(collectedLineNotes);
+        setRhymesVisible(rhymesVisible, false);
+        setRhythmsVisible(rhythmsVisible, false);
         stageModal.classList.add('active');
     });
 
@@ -5152,7 +5333,7 @@
         document.getElementById('searchInput').value = '';
         document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
         document.querySelector('#posFilterContainer [data-pos="all"]').classList.add('active');
-        document.querySelector('#rhythmFilterContainer [data-rhythm="all"]').classList.add('active');
+                document.querySelector('#rhythmFilterContainer [data-rhythm="all"]').classList.add('active');
         document.querySelector('#rhymeFilterContainer [data-rime="all"]').classList.add('active');
         renderWordGrid();
     });
@@ -5388,12 +5569,16 @@
     });
 
     window.addEventListener('beforeunload', () => {
+        stopMainTracker();
+        stopStageTracker();
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     });
 
     /* =====================================================================
        INITIALIZATION
        ===================================================================== */
+    setRhymesVisible(true, false);
+    setRhythmsVisible(true, false);
     renderWordGrid();
     renderArrangementUI();
     randomizeFullTrack();
@@ -5401,3 +5586,4 @@
 </script>
 </body>
 </html>
+
