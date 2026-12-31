@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -248,6 +249,204 @@
             font-weight: 700;
         }
 
+        /* VOICE SYNTHESIZER (TEXT-TO-SPEECH) DECK */
+        .tts-deck {
+            background: linear-gradient(145deg, #0d162d 0%, #140f26 100%);
+            border: 2px solid #3c4d88;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(157, 78, 221, 0.08);
+        }
+
+        .tts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tts-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tts-status-pill {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #0a1226;
+            border: 1px solid #2c4375;
+            color: var(--neon-amber);
+        }
+
+        .tts-status-pill.speaking {
+            border-color: #00ff88;
+            color: #00ff88;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+        }
+
+        .tts-controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            background: #090e1e;
+            padding: 0.8rem 1rem;
+            border-radius: 14px;
+            border: 1px solid #243763;
+        }
+
+        .btn-tts-play {
+            background: linear-gradient(135deg, #00f0ff, #0099ff);
+            border-color: #00f0ff;
+            color: #050a14;
+            font-weight: 800;
+            min-width: 145px;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 240, 255, 0.35);
+        }
+
+        .btn-tts-play.is-playing {
+            background: linear-gradient(135deg, #ffbe0b, #ff8c00);
+            border-color: #ffd9a8;
+            color: #160c02;
+            box-shadow: 0 4px 16px rgba(255, 190, 11, 0.45);
+        }
+
+        .btn-tts-stop {
+            background: #2b1320;
+            border-color: #ff2a85;
+            color: #ff99c2;
+            font-weight: 700;
+        }
+
+        .btn-tts-stop:hover {
+            background: #ff2a85;
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(255, 42, 133, 0.5);
+        }
+
+        .tts-field-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .tts-slider-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: #101933;
+            padding: 4px 10px;
+            border-radius: 10px;
+            border: 1px solid #253966;
+        }
+
+        .tts-slider-group input[type="range"] {
+            width: 75px;
+            accent-color: var(--neon-cyan);
+            cursor: pointer;
+        }
+
+        .tts-start-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            align-items: center;
+            justify-content: space-between;
+            background: #090e1e;
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            border: 1px dashed #2e4880;
+        }
+
+        .tts-word-strip-wrap {
+            background: #070b17;
+            border: 1px solid #1e3158;
+            border-radius: 12px;
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .tts-word-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            max-height: 125px;
+            overflow-y: auto;
+            padding: 2px 0;
+        }
+
+        .tts-word-chip {
+            background: #131d38;
+            border: 1px solid #283c6b;
+            color: #d6e4ff;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            padding: 3px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tts-word-chip .chip-num {
+            font-size: 0.65rem;
+            color: #6781b8;
+        }
+
+        .tts-word-chip:hover {
+            border-color: var(--neon-cyan);
+            background: #1c2d57;
+            color: #ffffff;
+        }
+
+        .tts-word-chip.start-selected {
+            border-color: var(--neon-gold);
+            background: rgba(255, 190, 11, 0.2);
+            color: #ffe8a3;
+            box-shadow: 0 0 10px rgba(255, 190, 11, 0.35);
+            font-weight: 700;
+        }
+
+        .tts-word-chip.start-selected .chip-num {
+            color: var(--neon-gold);
+        }
+
+        .tts-word-chip.currently-speaking {
+            border-color: var(--neon-magenta);
+            background: linear-gradient(135deg, #ff2a85, #9d4edd);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(255, 42, 133, 0.7);
+            transform: scale(1.06);
+            font-weight: 700;
+        }
+
+        .tts-word-chip.currently-speaking .chip-num {
+            color: #ffe4f0;
+        }
+
         /* MASTER / FULL LYRICS BREAKDOWN CARD */
         .master-lyrics-deck {
             background: #0d152a;
@@ -473,6 +672,14 @@
             flex-direction: column;
             align-items: center;
             min-width: 24px;
+            cursor: pointer;
+            border-radius: 6px;
+            padding: 1px 3px;
+            transition: background 0.15s;
+        }
+
+        .word-unit:hover {
+            background: rgba(0, 240, 255, 0.12);
         }
 
         .word-unit .w-text {
@@ -1306,6 +1513,81 @@
     </div>
 
     <!-- =====================================================================
+         ENGLISH TEXT-TO-SPEECH / VOICE SYNTHESIZER DECK
+         ===================================================================== -->
+    <div class="tts-deck">
+        <div class="tts-header">
+            <div class="tts-title">
+                <span>🗣️ ENGLISH VOICE SYNTHESIZER (SPEECH PLAYBACK)</span>
+            </div>
+            <div class="tts-status-pill" id="ttsStatusPill">IDLE &bull; Ready to speak from word #1</div>
+        </div>
+
+        <div class="tts-controls-bar">
+            <button class="btn btn-tts-play" id="btnTtsPlayPause">▶ Play</button>
+            <button class="btn btn-tts-stop" id="btnTtsStop">⏹ Stop</button>
+
+            <div class="tts-field-group">
+                <span>Source:</span>
+                <select id="ttsSourceSelect" class="deck-select">
+                    <option value="master" selected>Master Lyrics Box</option>
+                    <option value="sections">All Song Sections</option>
+                    <option value="active">Active Section Box</option>
+                </select>
+            </div>
+
+            <div class="tts-field-group" style="flex:1; min-width:210px;">
+                <span>Voice:</span>
+                <select id="ttsVoiceSelect" class="deck-select" style="width:100%;">
+                    <option value="">Loading English voices...</option>
+                </select>
+            </div>
+
+            <div class="tts-field-group">
+                <span>Profile:</span>
+                <select id="ttsStylePreset" class="deck-select">
+                    <option value="natural" selected>🎛️ Natural (1.0x / 1.0)</option>
+                    <option value="deep">🕶️ Deep Synthwave (0.9x / 0.72)</option>
+                    <option value="bright">✨ Bright Lead (1.05x / 1.25)</option>
+                    <option value="vocoder">🤖 Cyber Vocoder (0.95x / 0.55)</option>
+                    <option value="slow">🐢 Slow Practice (0.72x / 1.0)</option>
+                    <option value="fast">⚡ Fast Drive (1.28x / 1.05)</option>
+                </select>
+            </div>
+
+            <div class="tts-slider-group">
+                <span>Rate:</span>
+                <input type="range" id="ttsRate" min="0.5" max="1.6" step="0.05" value="1">
+                <span id="ttsRateVal" style="font-family:var(--font-mono); color:var(--neon-cyan);">1.00x</span>
+            </div>
+
+            <div class="tts-slider-group">
+                <span>Pitch:</span>
+                <input type="range" id="ttsPitch" min="0.5" max="1.6" step="0.05" value="1">
+                <span id="ttsPitchVal" style="font-family:var(--font-mono); color:var(--neon-amber);">1.00</span>
+            </div>
+        </div>
+
+        <div class="tts-start-row">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <span style="font-size:0.78rem; color:var(--neon-gold); font-weight:700;">🎯 START FROM WORD:</span>
+                <select id="ttsStartWordSelect" class="deck-select" style="min-width:190px; max-width:280px;"></select>
+                <button class="btn-mini" id="btnTtsFromCursor" title="Set start word from cursor position in Master or Active textarea">📍 From Cursor</button>
+                <button class="btn-mini" id="btnTtsResetStart" title="Reset start to the first word">⏮ Word #1</button>
+            </div>
+            <span style="font-size:0.72rem; color:#7991c4; font-family:var(--font-mono);">Tip: Click any word below or in the cadence breakdown to start speaking from that word.</span>
+        </div>
+
+        <div class="tts-word-strip-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.68rem; color:#6076a3; font-family:var(--font-mono);">CLICKABLE WORD FLOW (GOLD = START WORD &bull; MAGENTA = CURRENTLY SPOKEN):</span>
+                <span id="ttsWordCountLabel" style="font-size:0.68rem; color:#8ea2cf; font-family:var(--font-mono);">0 words</span>
+            </div>
+            <div class="tts-word-strip" id="ttsWordStrip"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          NEW FEATURE 1: GENERAL SONG / FULL LYRICS BREAKDOWN SECTION
          ===================================================================== -->
     <div class="master-lyrics-deck">
@@ -1796,6 +2078,9 @@
         if (container) {
             container.innerHTML = Cadence.renderInterlinearHTML(textarea.value);
         }
+        if (typeof refreshTtsWordList === 'function') {
+            refreshTtsWordList();
+        }
     }
 
     /* =====================================================================
@@ -1844,6 +2129,512 @@
     });
 
     /* =====================================================================
+       ENGLISH TEXT-TO-SPEECH (PLAY/PAUSE, STOP, START WORD, VOICE OPTIONS)
+       ===================================================================== */
+    const btnTtsPlayPause = document.getElementById('btnTtsPlayPause');
+    const btnTtsStop = document.getElementById('btnTtsStop');
+    const ttsSourceSelect = document.getElementById('ttsSourceSelect');
+    const ttsVoiceSelect = document.getElementById('ttsVoiceSelect');
+    const ttsStylePreset = document.getElementById('ttsStylePreset');
+    const ttsRate = document.getElementById('ttsRate');
+    const ttsRateVal = document.getElementById('ttsRateVal');
+    const ttsPitch = document.getElementById('ttsPitch');
+    const ttsPitchVal = document.getElementById('ttsPitchVal');
+    const ttsStartWordSelect = document.getElementById('ttsStartWordSelect');
+    const btnTtsFromCursor = document.getElementById('btnTtsFromCursor');
+    const btnTtsResetStart = document.getElementById('btnTtsResetStart');
+    const ttsWordStrip = document.getElementById('ttsWordStrip');
+    const ttsWordCountLabel = document.getElementById('ttsWordCountLabel');
+    const ttsStatusPill = document.getElementById('ttsStatusPill');
+
+    let ttsVoicesList = [];
+    let ttsTokens = [];
+    let ttsCleanText = '';
+    let ttsStartWordIndex = 0;
+    let ttsCurrentSpokenIndex = 0;
+    let ttsState = 'idle'; // 'idle' | 'playing' | 'paused'
+    let ttsManualPaused = false;
+    let ttsCurrentUtteranceId = 0;
+    let ttsActiveVoiceObj = null;
+
+    function populateTtsVoices() {
+        if (!('speechSynthesis' in window)) {
+            ttsVoiceSelect.innerHTML = '<option value="">Speech Synthesis not supported in this browser</option>';
+            return;
+        }
+        const voices = window.speechSynthesis.getVoices() || [];
+        const previousVal = ttsVoiceSelect.value;
+
+        ttsVoicesList = voices.slice().sort((a, b) => {
+            const aEn = a.lang.toLowerCase().startsWith('en') ? 0 : 1;
+            const bEn = b.lang.toLowerCase().startsWith('en') ? 0 : 1;
+            if (aEn !== bEn) return aEn - bEn;
+            return a.name.localeCompare(b.name);
+        });
+
+        ttsVoiceSelect.innerHTML = '';
+
+        if (ttsVoicesList.length === 0) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'Default English Voice (en-US)';
+            ttsVoiceSelect.appendChild(opt);
+            return;
+        }
+
+        const enVoices = ttsVoicesList.filter(v => v.lang.toLowerCase().startsWith('en'));
+        const otherVoices = ttsVoicesList.filter(v => !v.lang.toLowerCase().startsWith('en'));
+
+        if (enVoices.length > 0) {
+            const enGroup = document.createElement('optgroup');
+            enGroup.label = 'English Voices';
+            enVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.voiceURI;
+                opt.textContent = `${v.name} (${v.lang})${v.localService ? '' : ' [Cloud]'}`;
+                enGroup.appendChild(opt);
+            });
+            ttsVoiceSelect.appendChild(enGroup);
+        }
+
+        if (otherVoices.length > 0) {
+            const otherGroup = document.createElement('optgroup');
+            otherGroup.label = 'Other System Voices';
+            otherVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.voiceURI;
+                opt.textContent = `${v.name} (${v.lang})`;
+                otherGroup.appendChild(opt);
+            });
+            ttsVoiceSelect.appendChild(otherGroup);
+        }
+
+        if (previousVal && ttsVoicesList.some(v => v.voiceURI === previousVal)) {
+            ttsVoiceSelect.value = previousVal;
+        } else if (enVoices.length > 0) {
+            const preferred = enVoices.find(v => v.default) || enVoices[0];
+            ttsVoiceSelect.value = preferred.voiceURI;
+        }
+    }
+
+    if ('speechSynthesis' in window) {
+        populateTtsVoices();
+        if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+            window.speechSynthesis.onvoiceschanged = populateTtsVoices;
+        }
+    }
+
+    function getTtsRawSourceText() {
+        const mode = ttsSourceSelect.value;
+        if (mode === 'master') {
+            return masterLyricsInput.value || '';
+        }
+        if (mode === 'active') {
+            return activeSectionBox ? activeSectionBox.querySelector('.section-textarea').value : '';
+        }
+        return getFullSongLyrics();
+    }
+
+    function tokenizeForTts(rawText) {
+        // Strip bracketed section headers like [VERSE 1], [CHORUS] so they are not spoken
+        const clean = String(rawText || '').replace(/^[ \t]*\[[^\]]*\][ \t]*\r?\n?/gm, '');
+        const tokens = [];
+        const regex = /\S+/g;
+        let match;
+        let idx = 0;
+        while ((match = regex.exec(clean)) !== null) {
+            tokens.push({
+                index: idx++,
+                word: match[0],
+                charStart: match.index,
+                charEnd: match.index + match[0].length
+            });
+        }
+        return { clean, tokens };
+    }
+
+    function updateTtsStatusUI() {
+        if (ttsTokens.length === 0) {
+            ttsStatusPill.classList.remove('speaking');
+            ttsStatusPill.textContent = 'IDLE • No words loaded';
+            btnTtsPlayPause.textContent = '▶ Play';
+            btnTtsPlayPause.classList.remove('is-playing');
+            return;
+        }
+
+        const startTok = ttsTokens[ttsStartWordIndex] || ttsTokens[0];
+        if (ttsState === 'playing') {
+            const curTok = ttsTokens[ttsCurrentSpokenIndex] || startTok;
+            ttsStatusPill.classList.add('speaking');
+            ttsStatusPill.textContent = `SPEAKING • #${curTok.index + 1} "${curTok.word}"`;
+            btnTtsPlayPause.textContent = '⏸ Pause';
+            btnTtsPlayPause.classList.add('is-playing');
+        } else if (ttsState === 'paused') {
+            const curTok = ttsTokens[ttsCurrentSpokenIndex] || startTok;
+            ttsStatusPill.classList.remove('speaking');
+            ttsStatusPill.textContent = `PAUSED • At #${curTok.index + 1} "${curTok.word}"`;
+            btnTtsPlayPause.textContent = '▶ Resume';
+            btnTtsPlayPause.classList.remove('is-playing');
+        } else {
+            ttsStatusPill.classList.remove('speaking');
+            ttsStatusPill.textContent = `IDLE • Ready from #${startTok.index + 1} "${startTok.word}"`;
+            btnTtsPlayPause.textContent = '▶ Play';
+            btnTtsPlayPause.classList.remove('is-playing');
+        }
+    }
+
+    function highlightTtsChips() {
+        const chips = ttsWordStrip.querySelectorAll('.tts-word-chip');
+        chips.forEach(chip => {
+            const idx = parseInt(chip.dataset.idx, 10);
+            chip.classList.toggle('start-selected', idx === ttsStartWordIndex);
+            const isSpeakingWord = (ttsState === 'playing' || ttsState === 'paused') && idx === ttsCurrentSpokenIndex;
+            chip.classList.toggle('currently-speaking', isSpeakingWord);
+            if (isSpeakingWord && ttsState === 'playing') {
+                chip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+    }
+
+    function refreshTtsWordList() {
+        const raw = getTtsRawSourceText();
+        const parsed = tokenizeForTts(raw);
+        ttsCleanText = parsed.clean;
+        ttsTokens = parsed.tokens;
+
+        if (ttsStartWordIndex >= ttsTokens.length) {
+            ttsStartWordIndex = 0;
+        }
+        if (ttsCurrentSpokenIndex >= ttsTokens.length) {
+            ttsCurrentSpokenIndex = ttsStartWordIndex;
+        }
+
+        ttsWordCountLabel.textContent = `${ttsTokens.length} words`;
+
+        ttsStartWordSelect.innerHTML = '';
+        ttsWordStrip.innerHTML = '';
+
+        if (ttsTokens.length === 0) {
+            const opt = document.createElement('option');
+            opt.value = '0';
+            opt.textContent = '(No lyrics available)';
+            ttsStartWordSelect.appendChild(opt);
+            ttsWordStrip.innerHTML = '<span style="font-size:0.78rem; color:#5e729e; font-style:italic;">Write or generate English lyrics to select starting word...</span>';
+            updateTtsStatusUI();
+            return;
+        }
+
+        ttsTokens.forEach((tok) => {
+            const opt = document.createElement('option');
+            opt.value = String(tok.index);
+            opt.textContent = `#${tok.index + 1} — ${tok.word}`;
+            ttsStartWordSelect.appendChild(opt);
+
+            const chip = document.createElement('span');
+            chip.className = 'tts-word-chip';
+            chip.dataset.idx = String(tok.index);
+            chip.title = `Click to start speaking from word #${tok.index + 1}: "${tok.word}"`;
+            chip.innerHTML = `<span class="chip-num">${tok.index + 1}</span><span>${escapeHtml(tok.word)}</span>`;
+            chip.addEventListener('click', () => {
+                setTtsStartWord(tok.index, ttsState === 'playing');
+            });
+            ttsWordStrip.appendChild(chip);
+        });
+
+        ttsStartWordSelect.value = String(ttsStartWordIndex);
+        highlightTtsChips();
+        updateTtsStatusUI();
+    }
+
+    function setTtsStartWord(idx, speakImmediately = false) {
+        if (ttsTokens.length === 0) return;
+        const clamped = Math.max(0, Math.min(idx, ttsTokens.length - 1));
+        ttsStartWordIndex = clamped;
+        ttsStartWordSelect.value = String(clamped);
+        highlightTtsChips();
+        updateTtsStatusUI();
+
+        if (speakImmediately) {
+            speakTtsFromIndex(clamped);
+        } else {
+            showToast(`Start word set to #${clamped + 1}: "${ttsTokens[clamped].word}"`);
+        }
+    }
+
+    function speakTtsFromIndex(startIdx) {
+        if (!('speechSynthesis' in window)) {
+            showToast("Web Speech Synthesis is not supported in this browser.");
+            return;
+        }
+
+        refreshTtsWordList();
+        if (ttsTokens.length === 0) {
+            showToast("No English lyrics to speak!");
+            return;
+        }
+
+        const clampedStart = Math.max(0, Math.min(startIdx, ttsTokens.length - 1));
+        const textToSpeak = ttsCleanText.slice(ttsTokens[clampedStart].charStart);
+        if (!textToSpeak.trim()) {
+            showToast("Nothing left to speak from this word.");
+            return;
+        }
+
+        ttsManualPaused = false;
+        const myId = ++ttsCurrentUtteranceId;
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        const selectedURI = ttsVoiceSelect.value;
+        const chosenVoice = ttsVoicesList.find(v => v.voiceURI === selectedURI) || null;
+        ttsActiveVoiceObj = chosenVoice;
+
+        if (chosenVoice) {
+            utterance.voice = chosenVoice;
+            utterance.lang = chosenVoice.lang || 'en-US';
+        } else {
+            utterance.lang = 'en-US';
+        }
+
+        utterance.rate = parseFloat(ttsRate.value) || 1.0;
+        utterance.pitch = parseFloat(ttsPitch.value) || 1.0;
+
+        ttsCurrentSpokenIndex = clampedStart;
+        ttsState = 'playing';
+        highlightTtsChips();
+        updateTtsStatusUI();
+
+        utterance.onstart = () => {
+            if (myId !== ttsCurrentUtteranceId) return;
+            ttsState = 'playing';
+            ttsCurrentSpokenIndex = clampedStart;
+            highlightTtsChips();
+            updateTtsStatusUI();
+        };
+
+        utterance.onboundary = (event) => {
+            if (myId !== ttsCurrentUtteranceId) return;
+            if (event.name === 'word' || typeof event.charIndex === 'number') {
+                const absChar = ttsTokens[clampedStart].charStart + event.charIndex;
+                let foundIdx = ttsCurrentSpokenIndex;
+                for (let i = clampedStart; i < ttsTokens.length; i++) {
+                    if (absChar >= ttsTokens[i].charStart && absChar <= ttsTokens[i].charEnd) {
+                        foundIdx = i;
+                        break;
+                    }
+                    if (ttsTokens[i].charStart <= absChar) {
+                        foundIdx = i;
+                    } else {
+                        break;
+                    }
+                }
+                if (foundIdx !== ttsCurrentSpokenIndex) {
+                    ttsCurrentSpokenIndex = foundIdx;
+                    highlightTtsChips();
+                    updateTtsStatusUI();
+                }
+            }
+        };
+
+        utterance.onend = () => {
+            if (myId !== ttsCurrentUtteranceId) return;
+            if (ttsManualPaused) return;
+            ttsState = 'idle';
+            ttsCurrentSpokenIndex = ttsStartWordIndex;
+            highlightTtsChips();
+            updateTtsStatusUI();
+        };
+
+        utterance.onerror = () => {
+            if (myId !== ttsCurrentUtteranceId) return;
+            if (ttsManualPaused) return;
+            ttsState = 'idle';
+            highlightTtsChips();
+            updateTtsStatusUI();
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopTtsSpeech() {
+        ttsManualPaused = false;
+        ttsCurrentUtteranceId++;
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        ttsState = 'idle';
+        ttsCurrentSpokenIndex = ttsStartWordIndex;
+        highlightTtsChips();
+        updateTtsStatusUI();
+    }
+
+    btnTtsPlayPause.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) {
+            showToast("Web Speech Synthesis is not supported in this browser.");
+            return;
+        }
+
+        if (ttsState === 'idle') {
+            speakTtsFromIndex(ttsStartWordIndex);
+        } else if (ttsState === 'playing') {
+            // For cloud/remote voices, Chrome's native pause() can freeze; fall back to pause-at-word-index
+            if (ttsActiveVoiceObj && !ttsActiveVoiceObj.localService) {
+                ttsManualPaused = true;
+                ttsCurrentUtteranceId++;
+                window.speechSynthesis.cancel();
+                ttsState = 'paused';
+                highlightTtsChips();
+                updateTtsStatusUI();
+            } else {
+                window.speechSynthesis.pause();
+                ttsState = 'paused';
+                highlightTtsChips();
+                updateTtsStatusUI();
+            }
+        } else if (ttsState === 'paused') {
+            if (ttsManualPaused) {
+                ttsManualPaused = false;
+                speakTtsFromIndex(ttsCurrentSpokenIndex);
+            } else {
+                window.speechSynthesis.resume();
+                ttsState = 'playing';
+                highlightTtsChips();
+                updateTtsStatusUI();
+            }
+        }
+    });
+
+    btnTtsStop.addEventListener('click', () => {
+        stopTtsSpeech();
+        showToast("Speech stopped.");
+    });
+
+    ttsSourceSelect.addEventListener('change', () => {
+        stopTtsSpeech();
+        ttsStartWordIndex = 0;
+        refreshTtsWordList();
+    });
+
+    ttsStartWordSelect.addEventListener('change', () => {
+        const idx = parseInt(ttsStartWordSelect.value, 10) || 0;
+        setTtsStartWord(idx, ttsState === 'playing');
+    });
+
+    btnTtsResetStart.addEventListener('click', () => {
+        setTtsStartWord(0, ttsState === 'playing');
+    });
+
+    btnTtsFromCursor.addEventListener('click', () => {
+        let targetTextarea = null;
+        if (ttsSourceSelect.value === 'master') {
+            targetTextarea = masterLyricsInput;
+        } else if (ttsSourceSelect.value === 'active' && activeSectionBox) {
+            targetTextarea = activeSectionBox.querySelector('.section-textarea');
+        } else {
+            ttsSourceSelect.value = 'master';
+            refreshTtsWordList();
+            targetTextarea = masterLyricsInput;
+        }
+
+        if (!targetTextarea || ttsTokens.length === 0) {
+            showToast("Place cursor inside lyrics text first!");
+            return;
+        }
+
+        const cursorPos = targetTextarea.selectionStart || 0;
+        const rawBefore = targetTextarea.value.slice(0, cursorPos);
+        const strippedBefore = rawBefore.replace(/^[ \t]*\[[^\]]*\][ \t]*\r?\n?/gm, '');
+        const cleanPos = strippedBefore.length;
+
+        let chosenIdx = 0;
+        for (let i = 0; i < ttsTokens.length; i++) {
+            if (ttsTokens[i].charStart <= cleanPos) {
+                chosenIdx = i;
+            } else {
+                break;
+            }
+        }
+        setTtsStartWord(chosenIdx, false);
+    });
+
+    ttsStylePreset.addEventListener('change', () => {
+        const preset = ttsStylePreset.value;
+        const map = {
+            natural: { rate: 1.0, pitch: 1.0 },
+            deep: { rate: 0.9, pitch: 0.72 },
+            bright: { rate: 1.05, pitch: 1.25 },
+            vocoder: { rate: 0.95, pitch: 0.55 },
+            slow: { rate: 0.72, pitch: 1.0 },
+            fast: { rate: 1.28, pitch: 1.05 }
+        };
+        const cfg = map[preset] || map.natural;
+        ttsRate.value = cfg.rate;
+        ttsPitch.value = cfg.pitch;
+        ttsRateVal.textContent = cfg.rate.toFixed(2) + 'x';
+        ttsPitchVal.textContent = cfg.pitch.toFixed(2);
+        if (ttsState === 'playing') {
+            speakTtsFromIndex(ttsCurrentSpokenIndex);
+        }
+    });
+
+    ttsRate.addEventListener('input', () => {
+        ttsRateVal.textContent = parseFloat(ttsRate.value).toFixed(2) + 'x';
+    });
+    ttsRate.addEventListener('change', () => {
+        if (ttsState === 'playing') speakTtsFromIndex(ttsCurrentSpokenIndex);
+    });
+
+    ttsPitch.addEventListener('input', () => {
+        ttsPitchVal.textContent = parseFloat(ttsPitch.value).toFixed(2);
+    });
+    ttsPitch.addEventListener('change', () => {
+        if (ttsState === 'playing') speakTtsFromIndex(ttsCurrentSpokenIndex);
+    });
+
+    ttsVoiceSelect.addEventListener('change', () => {
+        if (ttsState === 'playing') {
+            speakTtsFromIndex(ttsCurrentSpokenIndex);
+        } else {
+            showToast("Voice option updated!");
+        }
+    });
+
+    // Allow clicking any word inside interlinear cadence blocks to set starting word
+    document.addEventListener('click', (e) => {
+        const wordUnit = e.target.closest('.interlinear-block .word-unit');
+        if (!wordUnit) return;
+
+        const block = wordUnit.closest('.interlinear-block');
+        if (!block) return;
+
+        if (block.id === 'masterInterlinearOutput') {
+            if (ttsSourceSelect.value !== 'master') {
+                ttsSourceSelect.value = 'master';
+                refreshTtsWordList();
+            }
+            const allUnits = Array.from(block.querySelectorAll('.word-unit'));
+            const unitIdx = allUnits.indexOf(wordUnit);
+            if (unitIdx >= 0 && unitIdx < ttsTokens.length) {
+                setTtsStartWord(unitIdx, ttsState === 'playing');
+            }
+        } else if (block.classList.contains('section-interlinear')) {
+            const box = block.closest('.section-box');
+            if (box) {
+                setActiveSection(box);
+                if (ttsSourceSelect.value !== 'active') {
+                    ttsSourceSelect.value = 'active';
+                    refreshTtsWordList();
+                }
+                const allUnits = Array.from(block.querySelectorAll('.word-unit'));
+                const unitIdx = allUnits.indexOf(wordUnit);
+                if (unitIdx >= 0 && unitIdx < ttsTokens.length) {
+                    setTtsStartWord(unitIdx, ttsState === 'playing');
+                }
+            }
+        }
+    });
+
+    /* =====================================================================
        FEATURE 1: GENERAL SONG SECTION CADENCE BREAKDOWN
        ===================================================================== */
     const masterLyricsInput = document.getElementById('masterLyricsInput');
@@ -1857,6 +2648,9 @@
         const words = text.trim() ? text.trim().split(/\s+/).length : 0;
         const lines = text.trim() ? text.split('\n').filter(l => l.trim().length > 0).length : 0;
         masterStatsCounter.textContent = `${words} words • ${lines} lines`;
+        if (typeof refreshTtsWordList === 'function') {
+            refreshTtsWordList();
+        }
     }
 
     masterLyricsInput.addEventListener('input', updateMasterCadenceBreakdown);
@@ -2335,6 +3129,9 @@
         activeSectionBox = box;
         const name = box.querySelector('.section-badge').textContent.trim();
         activeIndicator.textContent = `TARGET: ${name.toUpperCase()}`;
+        if (typeof refreshTtsWordList === 'function' && ttsSourceSelect.value === 'active') {
+            refreshTtsWordList();
+        }
     }
 
     function updateSectionStats(textarea, counterElem) {
@@ -2391,6 +3188,7 @@
                 const prev = box.previousElementSibling;
                 if (prev) {
                     sectionsContainer.insertBefore(box, prev);
+                    refreshTtsWordList();
                     showToast('Section moved up');
                 }
             };
@@ -2403,6 +3201,7 @@
                 const next = box.nextElementSibling;
                 if (next) {
                     sectionsContainer.insertBefore(next, box);
+                    refreshTtsWordList();
                     showToast('Section moved down');
                 }
             };
@@ -2435,7 +3234,10 @@
         }
 
         box.addEventListener('dragstart', () => box.classList.add('dragging'));
-        box.addEventListener('dragend', () => box.classList.remove('dragging'));
+        box.addEventListener('dragend', () => {
+            box.classList.remove('dragging');
+            refreshTtsWordList();
+        });
 
         syncSectionInterlinear(box);
     }
@@ -2958,6 +3760,7 @@
 
         newBox.querySelector('.btn-del-sec').onclick = () => {
             newBox.remove();
+            refreshTtsWordList();
             showToast("Section removed.");
         };
 
@@ -2973,6 +3776,7 @@
 
     document.getElementById('btnClearAll').addEventListener('click', () => {
         if (confirm("Clear all section text and master lyrics?")) {
+            stopTtsSpeech();
             document.querySelectorAll('.section-textarea').forEach(ta => {
                 ta.value = '';
                 const box = ta.closest('.section-box');
@@ -2994,6 +3798,12 @@
         }
     });
 
+    window.addEventListener('beforeunload', () => {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+    });
+
     /* =====================================================================
        INITIALIZATION
        ===================================================================== */
@@ -3004,6 +3814,7 @@
     // Initialize master box with initial track
     masterLyricsInput.value = getFullSongLyrics();
     updateMasterCadenceBreakdown();
+    refreshTtsWordList();
 </script>
 </body>
 </html>
